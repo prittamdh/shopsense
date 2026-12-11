@@ -1,0 +1,57 @@
+name: extract
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max new products to extract (blank = all). Try 40 first."
+        required: false
+      stores:
+        description: "Comma-separated store ids (blank = all)"
+        required: false
+  workflow_run:
+    workflows: [scrape]
+    types: [completed]
+
+permissions:
+  contents: write
+
+concurrency: data-write
+
+jobs:
+  extract:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash-lite' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - uses: actions/cache@v4
+        with:
+          path: .cache/llm
+          key: llm-cache-${{ github.run_id }}
+          restore-keys: llm-cache-
+      - name: Extract
+        run: |
+          ARGS=""
+          [ -n "${{ inputs.limit }}" ] && ARGS="$ARGS --limit ${{ inputs.limit }}"
+          [ -n "${{ inputs.stores }}" ] && ARGS="$ARGS --stores ${{ inputs.stores }}"
+          python -m shopsense.extract $ARGS
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "shopsense-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/extracted.jsonl.gz data/extract_report.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "data: extract $(date -u +%Y-%m-%d)"
+          git pull --rebase -q && git push

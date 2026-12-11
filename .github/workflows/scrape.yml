@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
 
-concurrency: scrape
+concurrency: data-write
 
 jobs:
   scrape:

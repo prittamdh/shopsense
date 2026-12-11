@@ -7,7 +7,7 @@ data ingestion, LLM extraction, hybrid RAG, entity matching, a tool-calling agen
 | Stage | What it does | Status |
 |---|---|---|
 | 1. Scrape | Polite crawler for public Shopify `/products.json` feeds of 7 brands, raw pages kept, typed catalog, weekly price snapshots via GitHub Actions | ✅ |
-| 2. Extract | LLM turns titles and descriptions into a validated attribute schema (battery, ANC, driver size, wattage...) with provider fallback and caching | ⏳ |
+| 2. Extract | LLM maps every product into one 22-category taxonomy and a validated spec schema (battery, ANC, driver size, wattage...): batched calls, Pydantic validation with per-item retry, Gemini → Groq fallback, content-hash cache so re-runs are incremental | 🛠 |
 | 3. Retrieve | Hybrid search: Qdrant dense + BM25, reranker, metadata filters, cited answers | ⏳ |
 | 4. Match | Find the same/equivalent product across stores (embedding candidates + LLM verification) | ⏳ |
 | 5. Agent | Tool-calling assistant: search, filter, compare, price history | ⏳ |
@@ -38,4 +38,11 @@ python -m shopsense.scrape                 # all stores
 python -m shopsense.scrape --stores boat   # one store
 ```
 
-Or trigger the **scrape** workflow from the Actions tab (it also runs every Monday).
+LLM extraction (needs `GEMINI_API_KEY` and/or `GROQ_API_KEY`):
+
+```bash
+python -m shopsense.extract --limit 40   # trial run
+python -m shopsense.extract              # everything new or changed
+```
+
+Or trigger the **scrape** workflow from the Actions tab (it also runs every Monday). The **extract** workflow runs after every successful scrape, or by hand.
