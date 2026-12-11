@@ -1,11 +1,17 @@
 {
   "extracted_total": 0,
   "this_run": 40,
-  "failed_this_run": 40,
-  "seconds": 102,
+  "failed_this_run": 8,
+  "model": [
+    "gemini:gemini-2.5-flash-lite"
+  ],
+  "dead_providers": {
+    "gemini": "404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+  },
+  "seconds": 0,
   "llm_calls": {
     "cache_hits": 0,
-    "api_calls": 20,
+    "api_calls": 1,
     "fallbacks": 0
   },
   "categories": [],
@@ -32,15 +38,13 @@
     "summary": 0.0
   },
   "sample_errors": {
-    "boat:10436921065570": "all providers failed",
-    "boat:10402183086178": "all providers failed",
-    "boat:10441837215842": "all providers failed",
-    "boat:10406407241826": "all providers failed",
-    "boat:10406400327778": "all providers failed",
-    "boat:10402024783970": "all providers failed",
-    "boat:7339898470498": "all providers failed",
-    "boat:10406395838562": "all providers failed",
-    "boat:10423287185506": "all providers failed",
-    "boat:10396802711650": "all providers failed"
+    "boat:10406395838562": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
+    "boat:7339898470498": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
+    "boat:10441837215842": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
+    "boat:10436921065570": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
+    "boat:10402183086178": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
+    "boat:10406407241826": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
+    "boat:10402024783970": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
+    "boat:10406400327778": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}"
   }
 }
