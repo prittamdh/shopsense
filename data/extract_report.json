@@ -1,0 +1,46 @@
+{
+  "extracted_total": 0,
+  "this_run": 40,
+  "failed_this_run": 40,
+  "seconds": 102,
+  "llm_calls": {
+    "cache_hits": 0,
+    "api_calls": 20,
+    "fallbacks": 0
+  },
+  "categories": [],
+  "fill_rate_pct": {
+    "category": 0.0,
+    "brand_model": 0.0,
+    "battery_hours_total": 0.0,
+    "battery_days": 0.0,
+    "anc": 0.0,
+    "anc_db": 0.0,
+    "enc_mics": 0.0,
+    "driver_mm": 0.0,
+    "bluetooth_version": 0.0,
+    "latency_ms": 0.0,
+    "ip_rating": 0.0,
+    "fast_charge": 0.0,
+    "display_inch": 0.0,
+    "display_type": 0.0,
+    "bt_calling": 0.0,
+    "output_watts": 0.0,
+    "capacity_mah": 0.0,
+    "ports": 0.0,
+    "use_cases": 0.0,
+    "summary": 0.0
+  },
+  "sample_errors": {
+    "boat:10436921065570": "all providers failed",
+    "boat:10402183086178": "all providers failed",
+    "boat:10441837215842": "all providers failed",
+    "boat:10406407241826": "all providers failed",
+    "boat:10406400327778": "all providers failed",
+    "boat:10402024783970": "all providers failed",
+    "boat:7339898470498": "all providers failed",
+    "boat:10406395838562": "all providers failed",
+    "boat:10423287185506": "all providers failed",
+    "boat:10396802711650": "all providers failed"
+  }
+}
