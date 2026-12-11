@@ -82,6 +82,8 @@ def main() -> None:
     }
     (data / "extract_report.json").write_text(json.dumps(report, indent=2))
     print(json.dumps({k: v for k, v in report.items() if k != "fill_rate_pct"}, indent=2))
+    if llm.dead and len(llm.dead) == len(llm.providers):
+        raise SystemExit(f"no usable LLM provider: {llm.dead}")
     if todo and len(errors) > len(todo) / 2:
         raise SystemExit(f"{len(errors)}/{len(todo)} products failed extraction")
 

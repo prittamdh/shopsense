@@ -47,33 +47,39 @@ def _check(r: requests.Response) -> None:
 _SKIP = re.compile(r"preview|exp|tts|image|live|audio|embedding|thinking|learnlm|gemma", re.I)
 
 
-def pick_gemini_model(model_names: list[str], wanted: str | None = None) -> str:
-    """Choose a stable Gemini text model the key can use.
+def rank_gemini_models(model_names: list[str], wanted: str | None = None) -> list[str]:
+    """Stable Gemini text models the key can list, best first.
 
-    Model ids get retired, so instead of hard-coding one we ask the API which exist:
-    the requested model if available, else the newest stable flash-lite, else flash.
+    Model ids get retired (and listed models can still 404 for new keys), so instead of
+    hard-coding one we rank what the API offers: the requested model if listed, then
+    stable flash-lite models newest first, then flash models newest first.
     """
     names = [n.removeprefix("models/") for n in model_names]
-    if wanted and wanted in names:
-        return wanted
 
     def version(n: str) -> tuple:
         m = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
         return (float(m.group(1)) if m else 0.0, -len(n))
 
+    ranked: list[str] = [wanted] if wanted and wanted in names else []
     for family in ("flash-lite", "flash"):
         cands = [n for n in names if re.fullmatch(rf"gemini-[\d.]+-{family}(-\d+)?", n) and not _SKIP.search(n)]
-        if cands:
-            return max(cands, key=version)
-    raise Fatal(f"no usable Gemini flash model among {names[:20]}")
+        ranked += [n for n in sorted(cands, key=version, reverse=True) if n not in ranked]
+    if not ranked:
+        raise Fatal(f"no usable Gemini flash model among {names[:20]}")
+    return ranked
+
+
+def pick_gemini_model(model_names: list[str], wanted: str | None = None) -> str:
+    return rank_gemini_models(model_names, wanted)[0]
 
 
 @dataclass
 class Gemini:
-    model: str = field(default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite"))
+    model: str = field(default_factory=lambda: os.getenv("GEMINI_MODEL", ""))  # blank = newest available
     api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", ""))
     name: str = "gemini"
     _resolved: bool = False
+    _candidates: list[str] = field(default_factory=list)
 
     def resolve_model(self) -> None:
         if self._resolved:
@@ -83,9 +89,11 @@ class Gemini:
         _check(r)
         usable = [m["name"] for m in r.json().get("models", [])
                   if "generateContent" in m.get("supportedGenerationMethods", [])]
-        chosen = pick_gemini_model(usable, self.model)
-        if chosen != self.model:
+        self._candidates = rank_gemini_models(usable, self.model or None)
+        chosen = self._candidates.pop(0)
+        if self.model and chosen != self.model:
             log.warning("Gemini model %s not available, using %s", self.model, chosen)
+        log.info("Gemini model: %s", chosen)
         self.model, self._resolved = chosen, True
 
     def complete_json(self, system: str, prompt: str) -> str:
@@ -97,6 +105,12 @@ class Gemini:
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0},
         }
         r = requests.post(url, json=body, headers={"x-goog-api-key": self.api_key}, timeout=120)
+        if r.status_code == 404 and self._candidates:
+            # listed but retired for this key: move to the next-best model and retry
+            log.warning("Gemini model %s unavailable (%s), trying %s",
+                        self.model, r.text[:120].replace("\n", " "), self._candidates[0])
+            self.model = self._candidates.pop(0)
+            return self.complete_json(system, prompt)
         _check(r)
         return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 

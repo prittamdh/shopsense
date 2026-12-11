@@ -87,3 +87,32 @@ def test_fatal_error_disables_provider_without_retries():
     llm = LLM([nf], cache_dir=None)
     ok, err = extract_batch(llm, [product("a:1")])
     assert not ok and "404" in err["a:1"] and len(nf.prompts) == 1
+
+
+def test_gemini_moves_to_next_model_on_404(monkeypatch):
+    import shopsense.llm as llm_mod
+
+    class Resp:
+        def __init__(self, code, payload=None, text=""):
+            self.status_code, self._p, self.text = code, payload, text
+        def json(self):
+            return self._p
+        def raise_for_status(self):
+            pass
+
+    listed = {"models": [{"name": f"models/{n}", "supportedGenerationMethods": ["generateContent"]}
+                         for n in ("gemini-2.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash")]}
+    tried = []
+    monkeypatch.setattr(llm_mod.requests, "get", lambda *a, **k: Resp(200, listed))
+
+    def post(url, **k):
+        tried.append(url.split("/models/")[1].split(":")[0])
+        if tried[-1] == "gemini-3.5-flash-lite":
+            return Resp(404, text="no longer available to new users")
+        return Resp(200, {"candidates": [{"content": {"parts": [{"text": "{}"}]}}]})
+    monkeypatch.setattr(llm_mod.requests, "post", post)
+
+    g = llm_mod.Gemini(model="", api_key="k")
+    assert g.complete_json("s", "p") == "{}"
+    assert tried == ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite"] or tried == ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
+    assert g.model == tried[-1]
