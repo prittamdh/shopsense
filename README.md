@@ -8,7 +8,7 @@ data ingestion, LLM extraction, hybrid RAG, entity matching, a tool-calling agen
 |---|---|---|
 | 1. Scrape | Polite crawler for public Shopify `/products.json` feeds of 7 brands, raw pages kept, typed catalog, weekly price snapshots via GitHub Actions | ✅ |
 | 2. Extract | LLM maps every product into one 22-category taxonomy and a validated spec schema (battery, ANC, driver size, wattage...): batched calls, Pydantic validation with per-item retry, Gemini → Groq fallback, content-hash cache so re-runs are incremental | 🛠 |
-| 3. Retrieve | Hybrid search: Gemini embeddings in Qdrant + BM25, fused with Reciprocal Rank Fusion; typed filters (price, category, ANC, battery, wattage, stock) applied identically to both; price phrases like "under 2k" parsed from the query. Cited answers next | 🛠 |
+| 3. Retrieve | Hybrid search: Gemini embeddings in Qdrant + BM25, fused with Reciprocal Rank Fusion; typed filters (price, category, ANC, battery, wattage, stock) applied identically to both; price phrases like "under 2k" parsed from the query. Answers cite products as [n]; markers are checked against the retrieved set and an uncited answer falls back to a plain listing | ✅ |
 | 4. Match | Find the same/equivalent product across stores (embedding candidates + LLM verification) | ⏳ |
 | 5. Agent | Tool-calling assistant: search, filter, compare, price history | ⏳ |
 | 6. Evals | Golden set, recall@k, MRR, LLM-judge faithfulness, latency and cost per query | ⏳ |
@@ -50,6 +50,7 @@ Search:
 ```bash
 python -m shopsense.search build                           # embed (uses HashEmbedder offline if no key)
 python -m shopsense.search query "anc earbuds under 3000"  # --mode hybrid|dense|bm25
+python -m shopsense.rag "best anc earbuds under 3000 for travel"   # cited answer
 ```
 
 Or trigger the **scrape** workflow from the Actions tab (it also runs every Monday). The **extract** workflow runs after every successful scrape, or by hand.
