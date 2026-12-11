@@ -59,3 +59,11 @@ def test_modes():
     s = searcher()
     for mode in ("dense", "bm25", "hybrid"):
         assert s.search("bluetooth speaker", mode=mode)[0].uid == "c"
+
+
+def test_collapse_groups_shows_product_once():
+    s = searcher()
+    s.index.set_groups([["a", "d"]])  # pretend both ANC earbuds are one product
+    hits = s.search("anc earbuds", filters=SearchFilters(anc=True))
+    assert len(hits) == 1 and hits[0].other_listings[0]["uid"] in {"a", "d"}
+    assert len(s.search("anc earbuds", filters=SearchFilters(anc=True), collapse=False)) == 2

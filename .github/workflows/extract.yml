@@ -51,11 +51,14 @@ jobs:
       - name: Build search index (Gemini embeddings, only new/changed products are embedded)
         if: always()
         run: python -m shopsense.search build
+      - name: Group duplicate listings (rules + vectors + LLM check of ambiguous pairs)
+        if: always()
+        run: python -m shopsense.match --llm
       - name: Commit
         if: always()
         run: |
           git config user.name "shopsense-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/extracted.jsonl.gz data/extract_report.json data/index 2>/dev/null || true
+          git add data/extracted.jsonl.gz data/extract_report.json data/index data/groups.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "data: extract $(date -u +%Y-%m-%d)"
           git pull --rebase -q && git push

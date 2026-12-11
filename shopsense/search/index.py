@@ -80,6 +80,13 @@ class HybridIndex:
                 qm.PointStruct(id=i, vector=vectors[i].astype(np.float32).tolist(), payload=docs[i]["payload"])
                 for i in chunk])
         self.bm25 = BM25Okapi([tokenize(d["text"]) for d in docs])
+        self.group_of: dict[str, int] = {}
+        self.groups: list[list[str]] = []
+
+    def set_groups(self, groups: list[list[str]]) -> None:
+        """Listings of the same product (see shopsense.match); search shows each product once."""
+        self.groups = [[u for u in g if u in self.by_uid] for g in groups]
+        self.group_of = {u: gi for gi, g in enumerate(self.groups) for u in g}
 
     @classmethod
     def load(cls, data: Path = Path("data"), embedder: Embedder | None = None) -> "HybridIndex":
@@ -90,4 +97,7 @@ class HybridIndex:
         keep = [i for i, u in enumerate(meta["uids"]) if u in docs]
         if embedder is not None and embedder.name != meta["embedder"]:
             raise ValueError(f"index built with {meta['embedder']}, query embedder is {embedder.name}")
-        return cls([docs[meta["uids"][i]] for i in keep], vecs[keep])
+        index = cls([docs[meta["uids"][i]] for i in keep], vecs[keep])
+        if (data / "groups.json").exists():
+            index.set_groups(json.loads((data / "groups.json").read_text())["groups"])
+        return index

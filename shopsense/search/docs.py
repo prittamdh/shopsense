@@ -3,7 +3,12 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
 from pathlib import Path
+
+# Listings that are not products you can use: pre-booking passes, gift cards, add-on warranties
+NON_PRODUCT = re.compile(r"prebook|pre-book|gift card|e-?gift|extended warranty|protection plan|insurance|"
+                         r"\bvoucher\b|\bcoupon\b", re.I)
 
 SPEC_LABELS = {
     "battery_hours_total": "{:g} hours playback", "battery_days": "{:g} days battery",
@@ -39,6 +44,8 @@ def build_docs(data: Path = Path("data"), desc_chars: int = 700) -> list[dict]:
     attrs = {r["uid"]: r["attributes"] for r in _load(data / "extracted.jsonl.gz")}
     docs = []
     for p in _load(data / "catalog.jsonl.gz"):
+        if NON_PRODUCT.search(p["title"]):
+            continue
         a = attrs.get(p["uid"], {})
         category = a.get("category", "unknown")
         text = "\n".join(x for x in [
