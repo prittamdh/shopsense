@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopSense</title>
+<style>
+  :root { --bg:#f7f7f5; --panel:#fff; --ink:#1c1c1a; --muted:#6b6b66; --line:#e4e3df; --accent:#2f5bd3; --ok:#1d7a46; --chip:#eef1fb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141413; --panel:#1e1e1c; --ink:#ecebe7; --muted:#9b9a94; --line:#30302d; --accent:#7c9bff; --ok:#5cc98a; --chip:#262b3d; } }
+  * { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif }
+  header { padding:20px 16px 8px; max-width:980px; margin:auto } h1 { margin:0; font-size:22px } header p { margin:4px 0 0; color:var(--muted) }
+  main { max-width:980px; margin:auto; padding:8px 16px 48px }
+  form { display:flex; gap:8px; flex-wrap:wrap } input[type=text] { flex:1 1 320px; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--ink); font-size:15px }
+  button, select { padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:14px; cursor:pointer }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent) }
+  .examples { margin:10px 0 18px; display:flex; gap:6px; flex-wrap:wrap } .examples button { font-size:13px; padding:6px 10px; background:var(--chip); border-color:transparent }
+  .answer { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; white-space:pre-wrap; margin-bottom:14px }
+  .meta { color:var(--muted); font-size:13px; margin:-6px 0 12px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:12px }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:6px }
+  .card img { width:100%; aspect-ratio:1; object-fit:contain; background:#fff; border-radius:8px }
+  .card a { color:var(--ink); text-decoration:none; font-weight:600; font-size:14px } .card a:hover { color:var(--accent) }
+  .price { font-weight:700 } .off { color:var(--ok); font-size:13px; margin-left:6px } .store { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em }
+  .specs { display:flex; flex-wrap:wrap; gap:4px } .specs span { background:var(--chip); border-radius:6px; padding:1px 6px; font-size:12px }
+  details { margin-top:16px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px } summary { cursor:pointer; color:var(--muted) }
+  details ol { padding-left:20px; font-size:13px } code { font-size:12px; word-break:break-word }
+  .err { color:#c0392b }
+</style>
+</head>
+<body>
+<header>
+  <h1>ShopSense</h1>
+  <p id="info">Shopping assistant over real products scraped from Indian electronics stores.</p>
+</header>
+<main>
+  <form id="f">
+    <input type="text" id="q" placeholder="e.g. ANC earbuds under ₹3,000 for travel, compare the top 3" autocomplete="off" required>
+    <select id="mode" aria-label="Mode">
+      <option value="agent">Agent</option>
+      <option value="answer">Cited answer</option>
+      <option value="search">Search only</option>
+    </select>
+    <button class="primary" type="submit">Ask</button>
+  </form>
+  <div class="examples" id="ex"></div>
+  <div id="out"></div>
+</main>
+<script>
+const EXAMPLES = ["Best earbuds for the gym under ₹2,500, compare the top 3",
+  "Smartwatch with Bluetooth calling and AMOLED under 3k", "Is the boAt Stone 1800 a good deal right now?",
+  "20000mAh power bank with fast charging", "Party speaker with karaoke above 100W"];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+let history = [];
+
+EXAMPLES.forEach((e) => { const b = document.createElement("button"); b.type = "button"; b.textContent = e;
+  b.onclick = () => { $("q").value = e; $("f").requestSubmit(); }; $("ex").appendChild(b); });
+
+fetch("/health").then(r => r.json()).then(h => { if (h.products)
+  $("info").textContent = `${h.products.toLocaleString()} products · ${h.groups.toLocaleString()} grouped relistings · embeddings ${h.embedder} · LLM ${h.llm.join(", ") || "none"}`; });
+
+function specs(p) {
+  const s = [];
+  if (p.battery_hours_total) s.push(p.battery_hours_total + "h battery");
+  if (p.battery_days) s.push(p.battery_days + " days");
+  if (p.anc) s.push(p.anc_db ? p.anc_db + "dB ANC" : "ANC");
+  if (p.bt_calling) s.push("BT calling");
+  if (p.display_inch) s.push(p.display_inch + '" display');
+  if (p.output_watts) s.push(p.output_watts + "W");
+  if (p.capacity_mah) s.push(p.capacity_mah + "mAh");
+  if (p.ip_rating) s.push(p.ip_rating);
+  return s.map(x => `<span>${esc(x)}</span>`).join("");
+}
+function cards(list) {
+  return `<div class="grid">${list.map((p, i) => `<div class="card">
+    ${p.image ? `<img src="${esc(p.image + (p.image.includes("?") ? "&" : "?") + "width=300")}" alt="" loading="lazy">` : ""}
+    <div class="store">[${i + 1}] ${esc(p.store)} · ${esc((p.category || "").replace("_", " "))}</div>
+    <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>
+    <div><span class="price">${inr(p.price)}</span>${p.discount_pct ? `<span class="off">${Math.round(p.discount_pct)}% off</span>` : ""}</div>
+    <div class="specs">${specs(p)}</div></div>`).join("")}</div>`;
+}
+
+$("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const q = $("q").value.trim(), mode = $("mode").value;
+  $("out").innerHTML = `<p class="meta">Thinking…</p>`;
+  try {
+    const body = mode === "search" ? {query: q, understand: true} : {question: q, history};
+    const r = await fetch("/" + mode, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || r.statusText);
+    if (mode === "search") {
+      $("out").innerHTML = `<p class="meta">${d.results.length} results in ${d.ms} ms · understood as “${esc(d.query)}” ${esc(JSON.stringify(d.filters || {}))}</p>` + cards(d.results);
+      return;
+    }
+    const prods = mode === "agent" ? d.products : d.sources;
+    $("out").innerHTML = `<div class="answer">${esc(d.answer)}</div><p class="meta">${(d.ms / 1000).toFixed(1)} s${d.grounded === false ? " · no citations, showing closest matches" : ""}</p>` + cards(prods) +
+      (d.trace ? `<details><summary>Agent trace: ${d.trace.filter(s => s.tool).length} tool calls</summary><ol>${d.trace.map(s =>
+        `<li>${esc(s.thought)}${s.tool ? ` → <code>${esc(s.tool)}(${esc(JSON.stringify(s.args))})</code>` : " → answer"} <span class="meta">${s.ms} ms</span></li>`).join("")}</ol></details>` : "");
+    if (mode === "agent") history = history.concat([{role: "user", content: q}, {role: "assistant", content: d.answer}]).slice(-6);
+  } catch (err) { $("out").innerHTML = `<p class="err">${esc(err.message)}</p>`; }
+};
+</script>
+</body>
+</html>

@@ -1,57 +1,70 @@
 # ShopSense
 
-A shopping assistant built on **real product data scraped from Indian D2C electronics stores**.
-It's a hands-on, end-to-end build of the stack a Forward Deployed / AI engineer ships for customers:
-data ingestion, LLM extraction, hybrid RAG, entity matching, a tool-calling agent and evals.
+A shopping assistant built end to end on **real product data scraped from Indian D2C electronics stores**:
+polite scraping, LLM attribute extraction, hybrid RAG with citations, duplicate-listing matching,
+a tool-calling agent, an evaluation suite, and a FastAPI + web UI you can deploy for free.
 
-| Stage | What it does | Status |
-|---|---|---|
-| 1. Scrape | Polite crawler for public Shopify `/products.json` feeds of 7 brands, raw pages kept, typed catalog, weekly price snapshots via GitHub Actions | ✅ |
-| 2. Extract | LLM maps every product into one 22-category taxonomy and a validated spec schema (battery, ANC, driver size, wattage...): batched calls, Pydantic validation with per-item retry, Gemini → Groq fallback, content-hash cache so re-runs are incremental | 🛠 |
-| 3. Retrieve | Hybrid search: Gemini embeddings in Qdrant + BM25, fused with Reciprocal Rank Fusion; typed filters (price, category, ANC, battery, wattage, stock) applied identically to both; price phrases like "under 2k" parsed from the query. Answers cite products as [n]; markers are checked against the retrieved set and an uncited answer falls back to a plain listing | ✅ |
-| 4. Match | Collapse relisted products (sales-channel copies like "- ABHI Marketplace", colour pages, deal copies): normalized model keys + embedding similarity within store/category blocks, model numbers must agree, LLM verifies the ambiguous band; union-find groups. 4,725 listings → 3,715 products on rules alone. Search shows each product once with its other listings | ✅ |
-| 5. Agent | Provider-agnostic JSON tool-calling loop (same on Gemini/Groq/NVIDIA) with tools `search_products`, `get_product`, `compare`, `price_history`, `alternatives`; step budget, tool errors fed back to the model, and only products actually returned by a tool can be cited | ✅ |
-| 6. Evals | Constraint precision@5 on 25 golden queries (labels come from extracted attributes, no hand labelling), known-item recall@k/MRR on LLM-written shopper queries, per mode (BM25 / dense / hybrid / hybrid + LLM query understanding), LLM-judge faithfulness of cited answers, agent task success and steps; report committed to `data/evals/report.md` by the **eval** workflow | ✅ |
-| 7. Ship | FastAPI, small UI, Docker, deploy, demo video | ⏳ |
+It is built the way a Forward Deployed / AI engineer would ship for a customer: messy real data,
+free-tier models that get retired or overloaded, and numbers to prove each design choice.
 
-## Data
+```mermaid
+flowchart LR
+  A[7 Shopify stores<br/>public products.json] -->|scrape weekly<br/>robots.txt, 2s delay| B[(catalog.jsonl<br/>+ price history)]
+  B -->|Gemini → Groq → NVIDIA<br/>batched, validated| C[(attributes:<br/>22 categories, specs)]
+  B & C --> D[search docs]
+  D -->|Gemini embeddings| E[(Qdrant)]
+  D --> F[(BM25)]
+  D -->|rules + vectors + LLM check| G[(listing groups)]
+  E & F & G --> H[Hybrid search<br/>RRF + typed filters]
+  H --> I[Cited answers]
+  H --> J[Agent: search, compare,<br/>price_history, alternatives]
+  I & J --> K[FastAPI + UI]
+  H & I & J --> L[Evals]
+```
 
-Stores (`config/stores.yaml`): boAt, Noise, Boult, Portronics, Fire-Boltt, Mivi, pTron.
+## What's in it
 
-Scraping rules the crawler follows:
-- reads only the public `products.json` feed, never checkout, account or search pages
-- checks `robots.txt` first and skips a store that disallows it
-- identifies itself with a User-Agent linking to this repo
-- one request at a time, 2 s between pages, backs off on 429/5xx
+| Stage | What it does |
+|---|---|
+| **Scrape** `shopsense/scrape` | Reads only the public Shopify `products.json` feed of boAt, Noise, Boult, Portronics, Fire-Boltt, Mivi, pTron. Checks robots.txt first (Mivi disallows it, so it is skipped), identifies itself, one request at a time with backoff. Raw pages kept; typed `Product` catalog; per-variant price snapshot each run. GitHub Actions runs it every Monday. |
+| **Extract** `shopsense/extract` | Store categories are inconsistent ("TWS", "Wireless Earbuds", blank for 90% of pTron), so an LLM maps every product to a closed 22-category taxonomy and a Pydantic spec schema (battery, ANC dB, driver, BT version, IP rating, display, wattage, mAh...). Batches of 10, per-item validation with single-item retry, null-not-guess rules, content-hash incremental runs, on-disk cache. |
+| **LLM layer** `shopsense/llm.py` | Provider chain Gemini → Groq → NVIDIA NIM. Models are discovered at runtime (hard-coded ids get retired: `gemini-2.5-flash-lite` 404s for new keys), 4xx disables a provider for the run, 429/503 back off with jitter. |
+| **Search** `shopsense/search` | Dense (Gemini embeddings in Qdrant) + BM25, fused with Reciprocal Rank Fusion. One `SearchFilters` model is applied identically to both (Qdrant payload filter and Python predicate). Price phrases ("under 2k") parsed by rules; LLM query understanding turns free text into typed filters. |
+| **Match** `shopsense/match` | Brands relist one product many times (channel copies like "- ABHI Marketplace", "Flipkart Partner Exclusive", colour pages, deal copies). Normalized model keys + embedding similarity inside store/category blocks, model numbers must agree ("VS102" ≠ "VS102+"), LLM verifies the ambiguous band, union-find groups. 4,725 listings → 3,715 products on rules alone. Search shows each product once. |
+| **RAG** `shopsense/rag` | Answers only from numbered sources; every `[n]` is validated against the retrieved set, invalid markers removed, an uncited answer falls back to a plain listing. |
+| **Agent** `shopsense/agent` | Provider-agnostic JSON tool loop (works the same on all three providers, easy to log and replay): `search_products`, `get_product`, `compare`, `price_history`, `alternatives`. Step budget, tool errors returned to the model, and only products a tool actually returned can be cited. |
+| **Evals** `shopsense/evals.py` | Constraint precision@5 on 25 golden queries (labels come from extracted attributes, no hand labelling); known-item recall@k / MRR on LLM-written shopper queries; per mode: BM25, dense, hybrid, hybrid + LLM filters; LLM-judge faithfulness of cited answers; agent task success, tool calls, latency. Report: [`data/evals/report.md`](data/evals/report.md). |
+| **Serve** `shopsense/api` | FastAPI (`/search`, `/answer`, `/agent`, `/product/{uid}`, `/health`) and a dependency-free web UI with product cards and the agent trace. Dockerfile ready for Hugging Face Spaces / Render. |
 
-Output:
-- `data/catalog.jsonl.gz`: one normalized `Product` per line (see `shopsense/models.py`)
-- `data/price_history/<date>.csv.gz`: per-variant price snapshot each run
-- `data/scrape_report.json`: per-store counts and errors
-
-## Run
+## Run locally
 
 ```bash
 pip install -r requirements.txt
 pytest -q
-python -m shopsense.scrape                 # all stores
-python -m shopsense.scrape --stores boat   # one store
-```
+export GEMINI_API_KEY=...            # optional GROQ_API_KEY, NVIDIA_API_KEY as fallbacks
 
-LLM extraction (needs `GEMINI_API_KEY` and/or `GROQ_API_KEY`):
-
-```bash
-python -m shopsense.extract --limit 40   # trial run
-python -m shopsense.extract              # everything new or changed
-```
-
-Search:
-
-```bash
-python -m shopsense.search build                           # embed (uses HashEmbedder offline if no key)
-python -m shopsense.search query "anc earbuds under 3000"  # --mode hybrid|dense|bm25
-python -m shopsense.rag "best anc earbuds under 3000 for travel"   # cited answer
+python -m shopsense.scrape --stores boat         # scrape (all stores without --stores)
+python -m shopsense.extract --limit 40           # LLM extraction, incremental
+python -m shopsense.search build                 # embeddings (offline hash embedder if no key)
+python -m shopsense.match --llm                  # group duplicate listings
+python -m shopsense.search query "anc earbuds under 3000" --mode hybrid
+python -m shopsense.rag "best anc earbuds under 3000 for travel"
 python -m shopsense.agent --trace "best earbuds for gym under 2500, compare top 3"
+python -m shopsense.evals --known-items 100 --judge 15 --agent 10
+
+uvicorn shopsense.api.app:app --reload           # http://localhost:8000
 ```
 
-Or trigger the **scrape** workflow from the Actions tab (it also runs every Monday). The **extract** workflow runs after every successful scrape, or by hand.
+In CI: **scrape** (Mondays or manual) → **extract** (after each scrape: extraction, index, matching) → **eval** (manual). Keys live in repo secrets `GEMINI_API_KEY`, `GROQ_API_KEY`, `NVIDIA_API_KEY`.
+
+## Deploy (free)
+
+Hugging Face Spaces → New Space → Docker → push this repo; add `GEMINI_API_KEY` (and fallbacks) as Space secrets.
+The index loads in memory (~1 s for ~4.7k products), so no external vector DB is needed; set `QDRANT_URL` to use a Qdrant server instead.
+
+## Design notes
+
+- **Why scrape brand stores, not marketplaces:** their product feeds are public and robots-permitted; Amazon/Flipkart terms forbid scraping.
+- **Why a JSON tool loop instead of native function calling:** one code path across three providers, and the full trace is data the eval suite scores.
+- **Why constraint-labelled evals:** thousands of products can't be hand-labelled, but "ANC earbuds under ₹3,000" has an objective answer once attributes are extracted.
+- **What doesn't apply here:** each store sells only its own brand, so "same product across stores" is really duplicate listings inside a store; cross-brand comparison is handled by the `alternatives` tool.

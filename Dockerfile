@@ -1,0 +1,12 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY shopsense shopsense
+COPY data/catalog.jsonl.gz data/extracted.jsonl.gz data/groups.json data/
+COPY data/index data/index
+COPY data/price_history data/price_history
+# Hugging Face Spaces expects 7860; override PORT elsewhere (Render, Fly, Cloud Run)
+ENV PORT=7860
+EXPOSE 7860
+CMD uvicorn shopsense.api.app:app --host 0.0.0.0 --port ${PORT}
