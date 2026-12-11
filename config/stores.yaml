@@ -1,0 +1,10 @@
+# Indian D2C electronics brands whose storefronts run on Shopify.
+# Only the public /products.json feed is read; robots.txt is checked first.
+stores:
+  - {id: boat,       name: boAt,       base_url: https://www.boat-lifestyle.com}
+  - {id: noise,      name: Noise,      base_url: https://www.gonoise.com}
+  - {id: boult,      name: Boult,      base_url: https://www.boultaudio.com}
+  - {id: portronics, name: Portronics, base_url: https://www.portronics.com}
+  - {id: fireboltt,  name: Fire-Boltt, base_url: https://www.fireboltt.com}
+  - {id: mivi,       name: Mivi,       base_url: https://www.mivi.in}
+  - {id: ptron,      name: pTron,      base_url: https://www.ptron.in}

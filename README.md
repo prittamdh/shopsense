@@ -1,0 +1,41 @@
+# ShopSense
+
+A shopping assistant built on **real product data scraped from Indian D2C electronics stores**.
+It's a hands-on, end-to-end build of the stack a Forward Deployed / AI engineer ships for customers:
+data ingestion, LLM extraction, hybrid RAG, entity matching, a tool-calling agent and evals.
+
+| Stage | What it does | Status |
+|---|---|---|
+| 1. Scrape | Polite crawler for public Shopify `/products.json` feeds of 7 brands, raw pages kept, typed catalog, weekly price snapshots via GitHub Actions | ✅ |
+| 2. Extract | LLM turns titles and descriptions into a validated attribute schema (battery, ANC, driver size, wattage...) with provider fallback and caching | ⏳ |
+| 3. Retrieve | Hybrid search: Qdrant dense + BM25, reranker, metadata filters, cited answers | ⏳ |
+| 4. Match | Find the same/equivalent product across stores (embedding candidates + LLM verification) | ⏳ |
+| 5. Agent | Tool-calling assistant: search, filter, compare, price history | ⏳ |
+| 6. Evals | Golden set, recall@k, MRR, LLM-judge faithfulness, latency and cost per query | ⏳ |
+| 7. Ship | FastAPI, small UI, Docker, deploy, demo video | ⏳ |
+
+## Data
+
+Stores (`config/stores.yaml`): boAt, Noise, Boult, Portronics, Fire-Boltt, Mivi, pTron.
+
+Scraping rules the crawler follows:
+- reads only the public `products.json` feed, never checkout, account or search pages
+- checks `robots.txt` first and skips a store that disallows it
+- identifies itself with a User-Agent linking to this repo
+- one request at a time, 2 s between pages, backs off on 429/5xx
+
+Output:
+- `data/catalog.jsonl.gz`: one normalized `Product` per line (see `shopsense/models.py`)
+- `data/price_history/<date>.csv.gz`: per-variant price snapshot each run
+- `data/scrape_report.json`: per-store counts and errors
+
+## Run
+
+```bash
+pip install -r requirements.txt
+pytest -q
+python -m shopsense.scrape                 # all stores
+python -m shopsense.scrape --stores boat   # one store
+```
+
+Or trigger the **scrape** workflow from the Actions tab (it also runs every Monday).
