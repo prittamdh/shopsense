@@ -1,0 +1,29 @@
+# Constraint-labelled queries: a result is relevant if its extracted attributes satisfy `expect`.
+# Objective labels with no hand-labelling of thousands of products; precision@5 measures whether
+# retrieval + query understanding respect what the user asked for.
+queries:
+  - {q: "anc earbuds under 3000",                          expect: {category: [tws_earbuds], anc: true, max_price: 3000}}
+  - {q: "noise cancelling earbuds under 2k",                expect: {category: [tws_earbuds], anc: true, max_price: 2000}}
+  - {q: "earbuds with 50 hours battery",                    expect: {category: [tws_earbuds], min_battery_hours: 50}}
+  - {q: "cheap wired earphones with mic under 500",         expect: {category: [wired_earphones], max_price: 500}}
+  - {q: "neckband under 1500",                              expect: {category: [neckband], max_price: 1500}}
+  - {q: "over ear headphones with ANC",                     expect: {category: [headphones], anc: true}}
+  - {q: "wireless headphones under 2000",                   expect: {category: [headphones], max_price: 2000}}
+  - {q: "smartwatch with bluetooth calling under 2500",     expect: {category: [smartwatch], bt_calling: true, max_price: 2500}}
+  - {q: "amoled smartwatch",                                expect: {category: [smartwatch], text: amoled}}
+  - {q: "smartwatch with 7 day battery",                    expect: {category: [smartwatch], min_battery_days: 7}}
+  - {q: "party speaker above 100W",                         expect: {category: [speaker], min_output_watts: 100}}
+  - {q: "portable bluetooth speaker under 2000",            expect: {category: [speaker], max_price: 2000}}
+  - {q: "waterproof speaker for the pool",                  expect: {category: [speaker], text: ipx}}
+  - {q: "dolby soundbar with subwoofer",                    expect: {category: [soundbar], text: subwoofer}}
+  - {q: "soundbar under 5000",                              expect: {category: [soundbar], max_price: 5000}}
+  - {q: "20000mah power bank",                              expect: {category: [power_bank], min_capacity_mah: 20000}}
+  - {q: "magnetic wireless power bank",                     expect: {category: [power_bank], text: magnetic}}
+  - {q: "65W fast charger",                                 expect: {category: [charger], min_output_watts: 65}}
+  - {q: "usb c to c cable",                                 expect: {category: [cable], text: "type-c|usb-c|type c|usb c"}}
+  - {q: "car charger",                                      expect: {category: [car_accessory, charger], text: car}}
+  - {q: "dashcam",                                          expect: {category: [car_accessory], text: dash}}
+  - {q: "wireless mouse under 800",                         expect: {category: [mouse], max_price: 800}}
+  - {q: "usb hub with hdmi",                                expect: {category: [usb_hub], text: hdmi}}
+  - {q: "gaming earbuds low latency",                       expect: {category: [tws_earbuds], text: "latency|gaming"}}
+  - {q: "smart ring",                                       expect: {category: [smart_ring]}}

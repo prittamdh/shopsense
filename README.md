@@ -11,7 +11,7 @@ data ingestion, LLM extraction, hybrid RAG, entity matching, a tool-calling agen
 | 3. Retrieve | Hybrid search: Gemini embeddings in Qdrant + BM25, fused with Reciprocal Rank Fusion; typed filters (price, category, ANC, battery, wattage, stock) applied identically to both; price phrases like "under 2k" parsed from the query. Answers cite products as [n]; markers are checked against the retrieved set and an uncited answer falls back to a plain listing | ✅ |
 | 4. Match | Collapse relisted products (sales-channel copies like "- ABHI Marketplace", colour pages, deal copies): normalized model keys + embedding similarity within store/category blocks, model numbers must agree, LLM verifies the ambiguous band; union-find groups. 4,725 listings → 3,715 products on rules alone. Search shows each product once with its other listings | ✅ |
 | 5. Agent | Provider-agnostic JSON tool-calling loop (same on Gemini/Groq/NVIDIA) with tools `search_products`, `get_product`, `compare`, `price_history`, `alternatives`; step budget, tool errors fed back to the model, and only products actually returned by a tool can be cited | ✅ |
-| 6. Evals | Golden set, recall@k, MRR, LLM-judge faithfulness, latency and cost per query | ⏳ |
+| 6. Evals | Constraint precision@5 on 25 golden queries (labels come from extracted attributes, no hand labelling), known-item recall@k/MRR on LLM-written shopper queries, per mode (BM25 / dense / hybrid / hybrid + LLM query understanding), LLM-judge faithfulness of cited answers, agent task success and steps; report committed to `data/evals/report.md` by the **eval** workflow | ✅ |
 | 7. Ship | FastAPI, small UI, Docker, deploy, demo video | ⏳ |
 
 ## Data

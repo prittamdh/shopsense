@@ -1,0 +1,42 @@
+name: eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      known_items: {description: "Known-item queries to generate/score", default: "100"}
+      judge: {description: "Golden queries for RAG faithfulness judging", default: "15"}
+      agent: {description: "Golden queries for agent tasks", default: "10"}
+
+permissions:
+  contents: write
+
+concurrency: data-write
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: .cache/llm
+          key: llm-cache-${{ github.run_id }}
+          restore-keys: llm-cache-
+      - run: python -m shopsense.evals --known-items ${{ inputs.known_items }} --judge ${{ inputs.judge }} --agent ${{ inputs.agent }}
+      - run: cat data/evals/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "shopsense-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/evals
+          git diff --cached --quiet || git commit -m "evals: $(date -u +%Y-%m-%d)"
+          git pull --rebase -q && git push
