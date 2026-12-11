@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
 
+import random
 import re
 
 import requests
@@ -37,7 +38,7 @@ class Fatal(Exception):
 
 
 def _check(r: requests.Response) -> None:
-    if r.status_code == 429:
+    if r.status_code in (429, 503):  # quota or "model overloaded": wait and retry
         raise RateLimited(r.text[:200])
     if 400 <= r.status_code < 500:
         raise Fatal(f"{r.status_code}: {r.text[:300]}")
@@ -150,7 +151,7 @@ def default_providers() -> list[Provider]:
 
 class LLM:
     def __init__(self, providers: list[Provider], cache_dir: Path | None = Path(".cache/llm"),
-                 max_retries: int = 4):
+                 max_retries: int = 6):
         if not providers:
             raise RuntimeError("No LLM provider configured: set GEMINI_API_KEY or GROQ_API_KEY")
         self.providers = providers
@@ -185,8 +186,8 @@ class LLM:
                     self.dead[p.name] = str(e)
                     break
                 except RateLimited:
-                    wait = 10 * 2**attempt
-                    log.warning("%s rate limited, sleeping %ss", p.name, wait)
+                    wait = min(120, 5 * 2**attempt) + random.uniform(0, 3)
+                    log.warning("%s busy or rate limited, sleeping %.0fs", p.name, wait)
                     time.sleep(wait)
                 except (requests.RequestException, json.JSONDecodeError, KeyError) as e:
                     log.warning("%s attempt %d failed: %s", p.name, attempt + 1, e)

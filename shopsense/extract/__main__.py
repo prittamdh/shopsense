@@ -28,7 +28,7 @@ def load_jsonl(path: Path) -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data")
-    ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--batch", type=int, default=10)
     ap.add_argument("--limit", type=int, help="extract at most N new products (for a trial run)")
     ap.add_argument("--stores")
     ap.add_argument("--min-interval", type=float, default=4.5,

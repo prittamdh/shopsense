@@ -22,6 +22,8 @@ Rules:
 - Use only facts stated in the title, description, tags or options. If a value is not stated, use null. Never guess.
 - Numbers only, no units, in the unit the field name implies (hours, mm, watts, mAh, inches, ms, dB).
 - battery_hours_total is the maximum total playback the product claims (with case for earbuds).
+- output_watts: speaker/soundbar sound output, or for chargers and power banks the highest charging output.
+- use_cases: only uses the text explicitly names or markets for (e.g. "gaming mode" -> gaming). Empty list if none.
 - summary: one plain factual sentence (max 30 words) naming the product type and its 2-3 key specs."""
 
 DESC_CHARS = 1500
