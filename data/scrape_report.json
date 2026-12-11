@@ -1,0 +1,33 @@
+{
+  "scraped_at": "2026-12-11T15:38:26.999659+00:00",
+  "stores": {
+    "boat": {
+      "raw": 1050,
+      "normalized": 1050
+    },
+    "noise": {
+      "raw": 958,
+      "normalized": 945
+    },
+    "boult": {
+      "raw": 417,
+      "normalized": 414
+    },
+    "portronics": {
+      "raw": 792,
+      "normalized": 792
+    },
+    "fireboltt": {
+      "raw": 278,
+      "normalized": 278
+    },
+    "mivi": {
+      "error": "robots.txt disallows /products.json on https://www.mivi.in"
+    },
+    "ptron": {
+      "raw": 1343,
+      "normalized": 1335
+    }
+  },
+  "catalog_size": 4814
+}
