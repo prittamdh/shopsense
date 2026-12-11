@@ -15,6 +15,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
 
+import re
+
 import requests
 
 log = logging.getLogger(__name__)
@@ -30,13 +32,64 @@ class RateLimited(Exception):
     pass
 
 
+class Fatal(Exception):
+    """A request that will never succeed as sent (bad model name, bad key): don't retry it."""
+
+
+def _check(r: requests.Response) -> None:
+    if r.status_code == 429:
+        raise RateLimited(r.text[:200])
+    if 400 <= r.status_code < 500:
+        raise Fatal(f"{r.status_code}: {r.text[:300]}")
+    r.raise_for_status()
+
+
+_SKIP = re.compile(r"preview|exp|tts|image|live|audio|embedding|thinking|learnlm|gemma", re.I)
+
+
+def pick_gemini_model(model_names: list[str], wanted: str | None = None) -> str:
+    """Choose a stable Gemini text model the key can use.
+
+    Model ids get retired, so instead of hard-coding one we ask the API which exist:
+    the requested model if available, else the newest stable flash-lite, else flash.
+    """
+    names = [n.removeprefix("models/") for n in model_names]
+    if wanted and wanted in names:
+        return wanted
+
+    def version(n: str) -> tuple:
+        m = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
+        return (float(m.group(1)) if m else 0.0, -len(n))
+
+    for family in ("flash-lite", "flash"):
+        cands = [n for n in names if re.fullmatch(rf"gemini-[\d.]+-{family}(-\d+)?", n) and not _SKIP.search(n)]
+        if cands:
+            return max(cands, key=version)
+    raise Fatal(f"no usable Gemini flash model among {names[:20]}")
+
+
 @dataclass
 class Gemini:
     model: str = field(default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite"))
     api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", ""))
     name: str = "gemini"
+    _resolved: bool = False
+
+    def resolve_model(self) -> None:
+        if self._resolved:
+            return
+        r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                         params={"pageSize": 1000}, headers={"x-goog-api-key": self.api_key}, timeout=30)
+        _check(r)
+        usable = [m["name"] for m in r.json().get("models", [])
+                  if "generateContent" in m.get("supportedGenerationMethods", [])]
+        chosen = pick_gemini_model(usable, self.model)
+        if chosen != self.model:
+            log.warning("Gemini model %s not available, using %s", self.model, chosen)
+        self.model, self._resolved = chosen, True
 
     def complete_json(self, system: str, prompt: str) -> str:
+        self.resolve_model()
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
         body = {
             "systemInstruction": {"parts": [{"text": system}]},
@@ -44,9 +97,7 @@ class Gemini:
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0},
         }
         r = requests.post(url, json=body, headers={"x-goog-api-key": self.api_key}, timeout=120)
-        if r.status_code == 429:
-            raise RateLimited(r.text[:200])
-        r.raise_for_status()
+        _check(r)
         return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
@@ -68,9 +119,7 @@ class OpenAICompatible:
                                {"role": "user", "content": prompt}]},
             timeout=120,
         )
-        if r.status_code == 429:
-            raise RateLimited(r.text[:200])
-        r.raise_for_status()
+        _check(r)
         return r.json()["choices"][0]["message"]["content"]
 
 
@@ -94,6 +143,7 @@ class LLM:
         self.cache_dir = cache_dir
         self.max_retries = max_retries
         self.calls = {"cache_hits": 0, "api_calls": 0, "fallbacks": 0}
+        self.dead: dict[str, str] = {}  # provider -> fatal error; skipped for the rest of the run
         if cache_dir:
             cache_dir.mkdir(parents=True, exist_ok=True)
 
@@ -102,6 +152,8 @@ class LLM:
 
     def complete_json(self, system: str, prompt: str) -> dict | list:
         for i, p in enumerate(self.providers):
+            if p.name in self.dead:
+                continue
             key = hashlib.sha256(f"{p.name}:{p.model}\n{system}\n{prompt}".encode()).hexdigest()
             path = self._cache_path(key)
             if path and path.exists():
@@ -114,6 +166,10 @@ class LLM:
                     if path:
                         path.write_text(json.dumps(data))
                     return data
+                except Fatal as e:
+                    log.error("%s unusable, disabling it for this run: %s", p.name, e)
+                    self.dead[p.name] = str(e)
+                    break
                 except RateLimited:
                     wait = 10 * 2**attempt
                     log.warning("%s rate limited, sleeping %ss", p.name, wait)
@@ -124,4 +180,4 @@ class LLM:
             if i + 1 < len(self.providers):
                 self.calls["fallbacks"] += 1
                 log.warning("falling back from %s to %s", p.name, self.providers[i + 1].name)
-        raise RuntimeError("all providers failed")
+        raise RuntimeError(f"all providers failed {self.dead or ''}")

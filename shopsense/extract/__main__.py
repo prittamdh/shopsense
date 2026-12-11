@@ -61,6 +61,9 @@ def main() -> None:
                                   "attributes": json.loads(ok[p["uid"]].model_dump_json())}
         logging.info("batch %d: %d ok, %d failed (%d/%d done)", i, len(ok), len(err),
                      min(i * args.batch, len(todo)), len(todo))
+        if len(llm.dead) == len(llm.providers):
+            logging.error("every LLM provider is unusable, stopping: %s", llm.dead)
+            break
         if i % 10 == 0:
             _write(out_path, done)
         if llm.calls["api_calls"]:
@@ -71,13 +74,16 @@ def main() -> None:
     fill = {f: round(100 * sum(1 for a in rows if getattr(a, f) not in (None, [])) / max(len(rows), 1), 1)
             for f in Attributes.model_fields}
     report = {
-        "extracted_total": len(done), "this_run": len(todo), "failed_this_run": len(errors),
+        "extracted_total": len(done), "this_run": len(todo), "failed_this_run": len(errors), "model": [f"{p.name}:{p.model}" for p in llm.providers],
+        "dead_providers": llm.dead,
         "seconds": round(time.time() - t0), "llm_calls": llm.calls,
         "categories": Counter(a.category.value for a in rows).most_common(),
         "fill_rate_pct": fill, "sample_errors": dict(list(errors.items())[:10]),
     }
     (data / "extract_report.json").write_text(json.dumps(report, indent=2))
     print(json.dumps({k: v for k, v in report.items() if k != "fill_rate_pct"}, indent=2))
+    if todo and len(errors) > len(todo) / 2:
+        raise SystemExit(f"{len(errors)}/{len(todo)} products failed extraction")
 
 
 def _write(path: Path, done: dict) -> None:

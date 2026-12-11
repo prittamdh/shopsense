@@ -65,3 +65,25 @@ def test_schema_rejects_unknown_category():
     import pytest
     with pytest.raises(Exception):
         Attributes.model_validate({**GOOD, "category": "fridge"})
+
+
+def test_pick_gemini_model_skips_previews_and_prefers_newest_lite():
+    from shopsense.llm import pick_gemini_model
+    names = ["models/gemini-2.5-flash", "models/gemini-3.0-flash-lite-preview", "models/gemini-3.0-flash-lite",
+             "models/gemini-3.0-pro", "models/gemini-2.5-flash-lite", "models/text-embedding-004"]
+    assert pick_gemini_model(names, "gemini-1.5-flash") == "gemini-3.0-flash-lite"
+    assert pick_gemini_model(names, "gemini-2.5-flash") == "gemini-2.5-flash"
+    assert pick_gemini_model(["models/gemini-3.1-flash"]) == "gemini-3.1-flash"
+
+
+def test_fatal_error_disables_provider_without_retries():
+    from shopsense.llm import Fatal
+
+    class NotFound(FakeProvider):
+        def complete_json(self, system, prompt):
+            self.prompts.append(prompt)
+            raise Fatal("404 model not found")
+    nf = NotFound(None)
+    llm = LLM([nf], cache_dir=None)
+    ok, err = extract_batch(llm, [product("a:1")])
+    assert not ok and "404" in err["a:1"] and len(nf.prompts) == 1
