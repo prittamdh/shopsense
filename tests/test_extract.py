@@ -116,3 +116,11 @@ def test_gemini_moves_to_next_model_on_404(monkeypatch):
     assert g.complete_json("s", "p") == "{}"
     assert tried == ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite"] or tried == ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
     assert g.model == tried[-1]
+
+
+def test_pick_groq_model():
+    from shopsense.llm import GROQ_PREFERENCE, pick_openai_model
+    ids = ["whisper-large-v3", "llama-3.1-8b-instant", "llama-3.3-70b-versatile", "openai/gpt-oss-120b"]
+    assert pick_openai_model(ids, None, GROQ_PREFERENCE) == "llama-3.3-70b-versatile"
+    assert pick_openai_model(ids, "llama-3.1-8b-instant", GROQ_PREFERENCE) == "llama-3.1-8b-instant"
+    assert pick_openai_model(["whisper-large-v3", "openai/gpt-oss-120b"], "gone", GROQ_PREFERENCE) == "openai/gpt-oss-120b"

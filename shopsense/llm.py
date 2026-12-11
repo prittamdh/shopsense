@@ -116,6 +116,22 @@ class Gemini:
         return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
+GROQ_PREFERENCE = [r"llama-?4.*maverick", r"llama-3\.3-70b", r"gpt-oss-120b", r"qwen.*32b", r"llama.*70b"]
+
+
+def pick_openai_model(ids: list[str], wanted: str | None, preference: list[str]) -> str:
+    if wanted and wanted in ids:
+        return wanted
+    usable = [i for i in ids if not re.search(r"whisper|tts|guard|embed|vision|audio|playai", i, re.I)]
+    for pat in preference:
+        hits = sorted(i for i in usable if re.search(pat, i, re.I))
+        if hits:
+            return hits[-1]
+    if not usable:
+        raise Fatal(f"no usable chat model among {ids[:20]}")
+    return usable[0]
+
+
 @dataclass
 class OpenAICompatible:
     """Groq, Mistral, OpenRouter... anything speaking /chat/completions."""
@@ -123,8 +139,21 @@ class OpenAICompatible:
     base_url: str
     model: str
     api_key: str
+    preference: list[str] = field(default_factory=list)
+    _resolved: bool = False
+
+    def resolve_model(self) -> None:
+        if self._resolved:
+            return
+        r = requests.get(f"{self.base_url}/models", headers={"Authorization": f"Bearer {self.api_key}"}, timeout=30)
+        _check(r)
+        ids = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
+        chosen = pick_openai_model(ids, self.model or None, self.preference)
+        log.info("%s model: %s", self.name, chosen)
+        self.model, self._resolved = chosen, True
 
     def complete_json(self, system: str, prompt: str) -> str:
+        self.resolve_model()
         r = requests.post(
             f"{self.base_url}/chat/completions",
             headers={"Authorization": f"Bearer {self.api_key}"},
@@ -144,8 +173,8 @@ def default_providers() -> list[Provider]:
         providers.append(Gemini())
     if os.getenv("GROQ_API_KEY"):
         providers.append(OpenAICompatible("groq", "https://api.groq.com/openai/v1",
-                                          os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
-                                          os.environ["GROQ_API_KEY"]))
+                                          os.getenv("GROQ_MODEL", ""), os.environ["GROQ_API_KEY"],
+                                          preference=GROQ_PREFERENCE))
     return providers
 
 
