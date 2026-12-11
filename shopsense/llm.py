@@ -116,6 +116,7 @@ class Gemini:
         return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
+NVIDIA_PREFERENCE = [r"llama-3\.3-70b-instruct", r"llama-4.*maverick", r"qwen.*instruct", r"llama.*70b.*instruct"]
 GROQ_PREFERENCE = [r"llama-?4.*maverick", r"llama-3\.3-70b", r"gpt-oss-120b", r"qwen.*32b", r"llama.*70b"]
 
 
@@ -140,6 +141,7 @@ class OpenAICompatible:
     model: str
     api_key: str
     preference: list[str] = field(default_factory=list)
+    json_mode: bool = True   # some hosts reject response_format; then we parse the text
     _resolved: bool = False
 
     def resolve_model(self) -> None:
@@ -158,13 +160,22 @@ class OpenAICompatible:
             f"{self.base_url}/chat/completions",
             headers={"Authorization": f"Bearer {self.api_key}"},
             json={"model": self.model, "temperature": 0,
-                  "response_format": {"type": "json_object"},
+                  **({"response_format": {"type": "json_object"}} if self.json_mode else {}),
                   "messages": [{"role": "system", "content": system},
                                {"role": "user", "content": prompt}]},
             timeout=120,
         )
         _check(r)
-        return r.json()["choices"][0]["message"]["content"]
+        text = r.json()["choices"][0]["message"]["content"]
+        return text if self.json_mode else _strip_fences(text)
+
+
+def _strip_fences(text: str) -> str:
+    """Pull the JSON object out of a reply that may wrap it in prose or ```json fences."""
+    m = re.search(r"```(?:json)?\s*(.*?)```", text, re.S)
+    text = m.group(1) if m else text
+    start = min((i for i in (text.find("{"), text.find("[")) if i >= 0), default=0)
+    return text[start:].strip()
 
 
 def default_providers() -> list[Provider]:
@@ -175,6 +186,10 @@ def default_providers() -> list[Provider]:
         providers.append(OpenAICompatible("groq", "https://api.groq.com/openai/v1",
                                           os.getenv("GROQ_MODEL", ""), os.environ["GROQ_API_KEY"],
                                           preference=GROQ_PREFERENCE))
+    if os.getenv("NVIDIA_API_KEY"):
+        providers.append(OpenAICompatible("nvidia", "https://integrate.api.nvidia.com/v1",
+                                          os.getenv("NVIDIA_MODEL", ""), os.environ["NVIDIA_API_KEY"],
+                                          preference=NVIDIA_PREFERENCE, json_mode=False))
     return providers
 
 

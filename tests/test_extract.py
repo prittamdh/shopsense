@@ -124,3 +124,9 @@ def test_pick_groq_model():
     assert pick_openai_model(ids, None, GROQ_PREFERENCE) == "llama-3.3-70b-versatile"
     assert pick_openai_model(ids, "llama-3.1-8b-instant", GROQ_PREFERENCE) == "llama-3.1-8b-instant"
     assert pick_openai_model(["whisper-large-v3", "openai/gpt-oss-120b"], "gone", GROQ_PREFERENCE) == "openai/gpt-oss-120b"
+
+
+def test_strip_fences():
+    from shopsense.llm import _strip_fences
+    assert _strip_fences('Sure!\n```json\n{"items": []}\n```') == '{"items": []}'
+    assert _strip_fences('Here you go: {"a": 1}') == '{"a": 1}'
