@@ -1,50 +1,81 @@
 {
-  "extracted_total": 0,
+  "extracted_total": 32,
   "this_run": 40,
   "failed_this_run": 8,
   "model": [
-    "gemini:gemini-2.5-flash-lite"
+    "gemini:gemini-3.5-flash-lite"
   ],
-  "dead_providers": {
-    "gemini": "404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
-  },
-  "seconds": 0,
+  "dead_providers": {},
+  "seconds": 103,
   "llm_calls": {
     "cache_hits": 0,
-    "api_calls": 1,
+    "api_calls": 15,
     "fallbacks": 0
   },
-  "categories": [],
+  "categories": [
+    [
+      "speaker",
+      10
+    ],
+    [
+      "tws_earbuds",
+      5
+    ],
+    [
+      "smartwatch",
+      4
+    ],
+    [
+      "soundbar",
+      4
+    ],
+    [
+      "headphones",
+      3
+    ],
+    [
+      "power_bank",
+      3
+    ],
+    [
+      "car_accessory",
+      2
+    ],
+    [
+      "wired_earphones",
+      1
+    ]
+  ],
   "fill_rate_pct": {
-    "category": 0.0,
-    "brand_model": 0.0,
-    "battery_hours_total": 0.0,
-    "battery_days": 0.0,
-    "anc": 0.0,
-    "anc_db": 0.0,
+    "category": 100.0,
+    "brand_model": 100.0,
+    "battery_hours_total": 40.6,
+    "battery_days": 3.1,
+    "anc": 9.4,
+    "anc_db": 9.4,
     "enc_mics": 0.0,
-    "driver_mm": 0.0,
-    "bluetooth_version": 0.0,
+    "driver_mm": 9.4,
+    "bluetooth_version": 9.4,
     "latency_ms": 0.0,
-    "ip_rating": 0.0,
+    "ip_rating": 3.1,
     "fast_charge": 0.0,
-    "display_inch": 0.0,
-    "display_type": 0.0,
-    "bt_calling": 0.0,
-    "output_watts": 0.0,
-    "capacity_mah": 0.0,
-    "ports": 0.0,
-    "use_cases": 0.0,
-    "summary": 0.0
+    "display_inch": 9.4,
+    "display_type": 6.2,
+    "bt_calling": 9.4,
+    "output_watts": 53.1,
+    "capacity_mah": 9.4,
+    "ports": 9.4,
+    "use_cases": 43.8,
+    "summary": 100.0
   },
   "sample_errors": {
-    "boat:10406395838562": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
-    "boat:7339898470498": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
-    "boat:10441837215842": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
-    "boat:10436921065570": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
-    "boat:10402183086178": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
-    "boat:10406407241826": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
-    "boat:10402024783970": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}",
-    "boat:10406400327778": "all providers failed {'gemini': '404: {\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com'}"
+    "boat:10402024783970": "all providers failed ",
+    "boat:10441837215842": "all providers failed ",
+    "boat:10406395838562": "all providers failed ",
+    "boat:10436921065570": "all providers failed ",
+    "boat:10406400327778": "all providers failed ",
+    "boat:7339898470498": "all providers failed ",
+    "boat:10406407241826": "all providers failed ",
+    "boat:10402183086178": "all providers failed "
   }
 }
