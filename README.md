@@ -10,7 +10,7 @@ data ingestion, LLM extraction, hybrid RAG, entity matching, a tool-calling agen
 | 2. Extract | LLM maps every product into one 22-category taxonomy and a validated spec schema (battery, ANC, driver size, wattage...): batched calls, Pydantic validation with per-item retry, Gemini → Groq fallback, content-hash cache so re-runs are incremental | 🛠 |
 | 3. Retrieve | Hybrid search: Gemini embeddings in Qdrant + BM25, fused with Reciprocal Rank Fusion; typed filters (price, category, ANC, battery, wattage, stock) applied identically to both; price phrases like "under 2k" parsed from the query. Answers cite products as [n]; markers are checked against the retrieved set and an uncited answer falls back to a plain listing | ✅ |
 | 4. Match | Collapse relisted products (sales-channel copies like "- ABHI Marketplace", colour pages, deal copies): normalized model keys + embedding similarity within store/category blocks, model numbers must agree, LLM verifies the ambiguous band; union-find groups. 4,725 listings → 3,715 products on rules alone. Search shows each product once with its other listings | ✅ |
-| 5. Agent | Tool-calling assistant: search, filter, compare, price history | ⏳ |
+| 5. Agent | Provider-agnostic JSON tool-calling loop (same on Gemini/Groq/NVIDIA) with tools `search_products`, `get_product`, `compare`, `price_history`, `alternatives`; step budget, tool errors fed back to the model, and only products actually returned by a tool can be cited | ✅ |
 | 6. Evals | Golden set, recall@k, MRR, LLM-judge faithfulness, latency and cost per query | ⏳ |
 | 7. Ship | FastAPI, small UI, Docker, deploy, demo video | ⏳ |
 
@@ -51,6 +51,7 @@ Search:
 python -m shopsense.search build                           # embed (uses HashEmbedder offline if no key)
 python -m shopsense.search query "anc earbuds under 3000"  # --mode hybrid|dense|bm25
 python -m shopsense.rag "best anc earbuds under 3000 for travel"   # cited answer
+python -m shopsense.agent --trace "best earbuds for gym under 2500, compare top 3"
 ```
 
 Or trigger the **scrape** workflow from the Actions tab (it also runs every Monday). The **extract** workflow runs after every successful scrape, or by hand.
