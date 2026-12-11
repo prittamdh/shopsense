@@ -47,6 +47,8 @@ def test_bad_item_is_retried_alone():
 
 def test_fallback_to_second_provider_and_cache(tmp_path):
     class Broken(FakeProvider):
+        name = "broken"
+
         def complete_json(self, system, prompt):
             raise KeyError("no candidates")
     good = FakeProvider(lambda items: {"items": [{"uid": items[0]["uid"], "attributes": GOOD}]})
@@ -130,3 +132,24 @@ def test_strip_fences():
     from shopsense.llm import _strip_fences
     assert _strip_fences('Sure!\n```json\n{"items": []}\n```') == '{"items": []}'
     assert _strip_fences('Here you go: {"a": 1}') == '{"a": 1}'
+
+
+def test_busy_provider_rotates_instead_of_sleeping():
+    import time
+    from shopsense.llm import RateLimited
+
+    class Busy(FakeProvider):
+        name = "busy"
+        def complete_json(self, system, prompt):
+            self.prompts.append(prompt)
+            raise RateLimited("503 overloaded")
+    busy = Busy(None)
+    good = FakeProvider(lambda items: {"items": [{"uid": i["uid"], "attributes": GOOD} for i in items]})
+    llm = LLM([busy, good], cache_dir=None, min_intervals={"fake": 0, "busy": 0})
+    t0 = time.time()
+    for n in range(3):
+        ok, _ = extract_batch(llm, [product(f"a:{n}")])
+        assert ok
+    assert time.time() - t0 < 2              # never slept on the busy one
+    assert len(busy.prompts) == 1            # cooling: not retried while cooling down
+    assert llm.by_provider == {"fake": 3}

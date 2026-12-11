@@ -22,7 +22,7 @@ jobs:
   extract:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 200
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -44,7 +44,8 @@ jobs:
           restore-keys: llm-cache-
       - name: Extract
         run: |
-          ARGS=""
+          # stop cleanly well before the job timeout so progress, index and commit always happen
+          ARGS="--max-minutes 140"
           [ -n "${{ inputs.limit }}" ] && ARGS="$ARGS --limit ${{ inputs.limit }}"
           [ -n "${{ inputs.stores }}" ] && ARGS="$ARGS --stores ${{ inputs.stores }}"
           python -m shopsense.extract $ARGS

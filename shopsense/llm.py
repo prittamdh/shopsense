@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Protocol
 
 import random
+import threading
 import re
 
 import requests
@@ -194,49 +195,107 @@ def default_providers() -> list[Provider]:
 
 
 class LLM:
+    """Provider router.
+
+    Providers are tried in preference order, but a busy one (429/503) is put on a cooldown
+    and the call moves straight to the next provider instead of sleeping, so with several
+    keys throughput adds up. Each provider is also paced to its free-tier rate
+    (min_interval seconds between requests) and is safe to call from several threads.
+    """
+
     def __init__(self, providers: list[Provider], cache_dir: Path | None = Path(".cache/llm"),
-                 max_retries: int = 6):
+                 max_retries: int = 6, min_intervals: dict[str, float] | None = None):
         if not providers:
-            raise RuntimeError("No LLM provider configured: set GEMINI_API_KEY or GROQ_API_KEY")
+            raise RuntimeError("No LLM provider configured: set GEMINI_API_KEY, GROQ_API_KEY or NVIDIA_API_KEY")
         self.providers = providers
         self.cache_dir = cache_dir
-        self.max_retries = max_retries
-        self.calls = {"cache_hits": 0, "api_calls": 0, "fallbacks": 0}
+        self.max_retries = max_retries  # per call, counted across providers
+        self.calls = {"cache_hits": 0, "api_calls": 0, "fallbacks": 0, "busy": 0}
+        self.by_provider: dict[str, int] = {}
         self.dead: dict[str, str] = {}  # provider -> fatal error; skipped for the rest of the run
+        self.min_interval = {"gemini": 4.2, "groq": 2.1, "nvidia": 1.6, **(min_intervals or {})}
+        self._cool_until: dict[str, float] = {}
+        self._strikes: dict[str, int] = {}
+        self._next_slot: dict[str, float] = {}
+        self._lock = threading.Lock()
         if cache_dir:
             cache_dir.mkdir(parents=True, exist_ok=True)
 
-    def _cache_path(self, key: str) -> Path | None:
-        return self.cache_dir / f"{key}.json" if self.cache_dir else None
+    def _cache_path(self, p: Provider, system: str, prompt: str) -> Path | None:
+        if not self.cache_dir:
+            return None
+        key = hashlib.sha256(f"{p.name}:{p.model}\n{system}\n{prompt}".encode()).hexdigest()
+        return self.cache_dir / f"{key}.json"
+
+    def _live(self) -> list[Provider]:
+        return [p for p in self.providers if p.name not in self.dead]
+
+    def _pace(self, p: Provider) -> None:
+        """Reserve the provider's next request slot and sleep until it."""
+        with self._lock:
+            now = time.time()
+            slot = max(now, self._next_slot.get(p.name, 0.0))
+            self._next_slot[p.name] = slot + self.min_interval.get(p.name, 0.0)
+        if slot > now:
+            time.sleep(slot - now)
+
+    def _cool(self, p: Provider) -> float:
+        with self._lock:
+            n = self._strikes[p.name] = self._strikes.get(p.name, 0) + 1
+            wait = min(120.0, 5 * 2 ** (n - 1)) + random.uniform(0, 2)
+            self._cool_until[p.name] = time.time() + wait
+            self.calls["busy"] += 1
+        return wait
 
     def complete_json(self, system: str, prompt: str) -> dict | list:
-        for i, p in enumerate(self.providers):
-            if p.name in self.dead:
-                continue
-            key = hashlib.sha256(f"{p.name}:{p.model}\n{system}\n{prompt}".encode()).hexdigest()
-            path = self._cache_path(key)
+        for p in self._live():  # cache hit on any provider wins
+            if hasattr(p, "resolve_model") and p.name not in self.dead:
+                try:
+                    p.resolve_model()
+                except Fatal as e:
+                    self.dead[p.name] = str(e)
+                    continue
+                except (RateLimited, requests.RequestException):
+                    pass
+            path = self._cache_path(p, system, prompt)
             if path and path.exists():
                 self.calls["cache_hits"] += 1
                 return json.loads(path.read_text())
-            for attempt in range(self.max_retries):
-                try:
-                    self.calls["api_calls"] += 1
-                    data = json.loads(p.complete_json(system, prompt))
-                    if path:
-                        path.write_text(json.dumps(data))
-                    return data
-                except Fatal as e:
-                    log.error("%s unusable, disabling it for this run: %s", p.name, e)
-                    self.dead[p.name] = str(e)
-                    break
-                except RateLimited:
-                    wait = min(120, 5 * 2**attempt) + random.uniform(0, 3)
-                    log.warning("%s busy or rate limited, sleeping %.0fs", p.name, wait)
-                    time.sleep(wait)
-                except (requests.RequestException, json.JSONDecodeError, KeyError) as e:
-                    log.warning("%s attempt %d failed: %s", p.name, attempt + 1, e)
-                    time.sleep(2 * (attempt + 1))
-            if i + 1 < len(self.providers):
+
+        errors = 0
+        while True:
+            live = self._live()
+            if not live:
+                break
+            now = time.time()
+            ready = [p for p in live if self._cool_until.get(p.name, 0) <= now]
+            if not ready:  # everyone is busy: wait for the first cooldown to end
+                time.sleep(max(0.5, min(self._cool_until[p.name] for p in live) - now))
+                continue
+            p = ready[0]
+            if p is not self.providers[0]:
                 self.calls["fallbacks"] += 1
-                log.warning("falling back from %s to %s", p.name, self.providers[i + 1].name)
+            self._pace(p)
+            try:
+                self.calls["api_calls"] += 1
+                data = json.loads(p.complete_json(system, prompt))
+                with self._lock:
+                    self._strikes[p.name] = 0
+                    self.by_provider[p.name] = self.by_provider.get(p.name, 0) + 1
+                path = self._cache_path(p, system, prompt)
+                if path:
+                    path.write_text(json.dumps(data))
+                return data
+            except Fatal as e:
+                log.error("%s unusable, disabling it for this run: %s", p.name, e)
+                self.dead[p.name] = str(e)
+            except RateLimited:
+                wait = self._cool(p)
+                log.warning("%s busy, cooling %.0fs", p.name, wait)
+            except (requests.RequestException, json.JSONDecodeError, KeyError, IndexError) as e:
+                errors += 1
+                log.warning("%s failed (%d): %s", p.name, errors, e)
+                self._cool(p)
+                if errors >= self.max_retries * len(self.providers):
+                    break
         raise RuntimeError(f"all providers failed {self.dead or ''}")
