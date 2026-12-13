@@ -1,81 +1,145 @@
 {
-  "extracted_total": 32,
-  "this_run": 40,
-  "failed_this_run": 8,
+  "extracted_total": 4721,
+  "this_run": 4693,
+  "failed_this_run": 4,
+  "remaining": 4,
+  "stopped_early": null,
+  "by_provider": {
+    "groq": 16,
+    "gemini": 497
+  },
   "model": [
-    "gemini:gemini-3.5-flash-lite"
+    "gemini:gemini-3.5-flash-lite",
+    "groq:openai/gpt-oss-120b",
+    "nvidia:bigcode/starcoder2-15b"
   ],
-  "dead_providers": {},
-  "seconds": 103,
+  "dead_providers": {
+    "nvidia": "404: 404 page not found\n",
+    "groq": "400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid document\"}}\n"
+  },
+  "seconds": 4255,
   "llm_calls": {
     "cache_hits": 0,
-    "api_calls": 15,
-    "fallbacks": 0
+    "api_calls": 666,
+    "fallbacks": 37,
+    "busy": 151
   },
   "categories": [
     [
-      "speaker",
-      10
-    ],
-    [
       "tws_earbuds",
-      5
+      1150
     ],
     [
       "smartwatch",
-      4
+      1106
+    ],
+    [
+      "speaker",
+      364
+    ],
+    [
+      "neckband",
+      286
+    ],
+    [
+      "cable",
+      278
+    ],
+    [
+      "other",
+      225
+    ],
+    [
+      "charger",
+      216
     ],
     [
       "soundbar",
-      4
-    ],
-    [
-      "headphones",
-      3
+      197
     ],
     [
       "power_bank",
-      3
+      184
     ],
     [
-      "car_accessory",
-      2
+      "headphones",
+      170
     ],
     [
       "wired_earphones",
-      1
+      147
+    ],
+    [
+      "car_accessory",
+      106
+    ],
+    [
+      "watch_strap",
+      76
+    ],
+    [
+      "mouse",
+      52
+    ],
+    [
+      "usb_hub",
+      50
+    ],
+    [
+      "keyboard",
+      27
+    ],
+    [
+      "projector",
+      22
+    ],
+    [
+      "gaming_accessory",
+      21
+    ],
+    [
+      "microphone",
+      15
+    ],
+    [
+      "smart_glasses",
+      11
+    ],
+    [
+      "smart_ring",
+      9
+    ],
+    [
+      "fitness_band",
+      9
     ]
   ],
   "fill_rate_pct": {
     "category": 100.0,
-    "brand_model": 100.0,
-    "battery_hours_total": 40.6,
-    "battery_days": 3.1,
-    "anc": 9.4,
-    "anc_db": 9.4,
-    "enc_mics": 0.0,
-    "driver_mm": 9.4,
-    "bluetooth_version": 9.4,
-    "latency_ms": 0.0,
-    "ip_rating": 3.1,
-    "fast_charge": 0.0,
-    "display_inch": 9.4,
-    "display_type": 6.2,
-    "bt_calling": 9.4,
-    "output_watts": 53.1,
-    "capacity_mah": 9.4,
-    "ports": 9.4,
-    "use_cases": 43.8,
+    "brand_model": 99.6,
+    "battery_hours_total": 39.5,
+    "battery_days": 8.2,
+    "anc": 15.3,
+    "anc_db": 4.9,
+    "enc_mics": 12.4,
+    "driver_mm": 29.5,
+    "bluetooth_version": 32.4,
+    "latency_ms": 8.2,
+    "ip_rating": 26.1,
+    "fast_charge": 5.3,
+    "display_inch": 20.4,
+    "display_type": 17.3,
+    "bt_calling": 21.0,
+    "output_watts": 23.3,
+    "capacity_mah": 15.5,
+    "ports": 38.3,
+    "use_cases": 45.5,
     "summary": 100.0
   },
   "sample_errors": {
-    "boat:10402024783970": "all providers failed ",
-    "boat:10441837215842": "all providers failed ",
-    "boat:10406395838562": "all providers failed ",
-    "boat:10436921065570": "all providers failed ",
-    "boat:10406400327778": "all providers failed ",
-    "boat:7339898470498": "all providers failed ",
-    "boat:10406407241826": "all providers failed ",
-    "boat:10402183086178": "all providers failed "
+    "boat:7750353518690": "1 validation error for Attributes",
+    "boat:7354251149410": "1 validation error for Attributes",
+    "boat:7337077145698": "1 validation error for Attributes",
+    "boat:6542542405730": "1 validation error for Attributes"
   }
 }
