@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-13 19:51 UTC",
+  "run_at": "2026-12-13 20:16 UTC",
   "catalog": 4725,
   "embedder": "local:BAAI/bge-small-en-v1.5:384",
   "constraints": {
@@ -10,17 +10,27 @@
     },
     "dense": {
       "precision@5": 0.896,
-      "p50_ms": 67,
+      "p50_ms": 56,
       "queries": 25
     },
     "hybrid": {
       "precision@5": 0.928,
-      "p50_ms": 51,
+      "p50_ms": 54,
+      "queries": 25
+    },
+    "hybrid_bm25x2": {
+      "precision@5": 0.896,
+      "p50_ms": 54,
+      "queries": 25
+    },
+    "rerank": {
+      "precision@5": 0.912,
+      "p50_ms": 966,
       "queries": 25
     },
     "hybrid+llm_filters": {
       "precision@5": 0.912,
-      "p50_ms": 4928,
+      "p50_ms": 70,
       "queries": 25
     }
   },
@@ -45,12 +55,26 @@
       "recall@5": 0.51,
       "recall@10": 0.65,
       "n": 100
+    },
+    "hybrid_bm25x2": {
+      "MRR": 0.414,
+      "recall@1": 0.3,
+      "recall@5": 0.58,
+      "recall@10": 0.69,
+      "n": 100
+    },
+    "rerank": {
+      "MRR": 0.484,
+      "recall@1": 0.38,
+      "recall@5": 0.63,
+      "recall@10": 0.7,
+      "n": 100
     }
   },
   "rag": {
     "faithfulness": 1.0,
     "grounded_rate": 1.0,
-    "p50_ms": 4589,
+    "p50_ms": 67,
     "n": 15,
     "unsupported_examples": []
   },
@@ -58,13 +82,13 @@
     "task_success": 1.0,
     "no_citation_rate": 0.0,
     "avg_tool_calls": 1.7,
-    "p50_seconds": 12.6,
+    "p50_seconds": 0.1,
     "n": 10
   },
   "llm_calls": {
-    "cache_hits": 0,
-    "api_calls": 186,
-    "fallbacks": 16,
-    "busy": 4
+    "cache_hits": 82,
+    "api_calls": 0,
+    "fallbacks": 0,
+    "busy": 0
   }
 }
