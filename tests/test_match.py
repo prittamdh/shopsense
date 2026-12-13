@@ -40,10 +40,17 @@ def test_llm_verifies_ambiguous_pairs():
             p = json.loads(prompt)
             return json.dumps({"same": "Pro" not in p["listing_b"]})
     ls = [L("1", "Rockerz 450"), L("2", "Rockerz 450 Wireless Headphone"), L("3", "Rockerz 450 Pro")]
-    vecs = np.array([[1.0, 0.0], [0.9, 0.436], [0.9, 0.436]])
+    vecs = np.array([[1.0, 0.0], [0.955, 0.2966], [0.955, 0.2966]])
     groups, stats = group_listings(ls, vecs, LLM([Judge()], cache_dir=None))
-    assert sorted(map(sorted, groups)) == [["1", "2"], ["3"]] or stats["llm_merged"] >= 1
+    assert sorted(map(sorted, groups)) == [["1", "2"], ["3"]] and stats["llm_merged"] == 1
 
 
 def test_plus_models_stay_separate():
     assert normalize_title("Noise Buds VS102+ Truly Wireless") != normalize_title("Noise Buds VS102 Truly Wireless")
+
+
+def test_model_words_block_merges():
+    from shopsense.match.dedupe import _numbers_agree
+    assert not _numbers_agree("firepods aero lite", "firepods aero luxe")
+    assert not _numbers_agree("ninja call pro plus", "ninja call pro")
+    assert _numbers_agree("phoenix aura regal", "phoenix aura slate")

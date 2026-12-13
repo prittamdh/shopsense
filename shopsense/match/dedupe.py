@@ -78,7 +78,7 @@ does NOT). Return JSON {"same": true|false, "reason": "short"}"""
 
 
 def candidate_pairs(listings: list[Listing], vectors: np.ndarray | None,
-                    sim_high: float = 0.95, sim_low: float = 0.88) -> tuple[list, list]:
+                    sim_high: float = 0.97, sim_low: float = 0.94) -> tuple[list, list]:
     """Return (sure pairs, ambiguous pairs) within each (store, category) block."""
     sure, maybe = [], []
     blocks: dict[tuple, list[int]] = {}
@@ -106,9 +106,17 @@ def candidate_pairs(listings: list[Listing], vectors: np.ndarray | None,
     return sure, maybe
 
 
+# words that name a different model in a product line: "Aero Lite" vs "Aero Luxe", "Call Pro" vs "Call Pro Plus"
+MODEL_WORDS = {"pro", "plus", "max", "lite", "luxe", "fit", "mini", "ultra", "neo", "prime", "air", "go", "sport",
+               "active", "elite", "edge", "nano", "x", "s", "se", "gt", "turbo", "call", "anc", "pods", "buds",
+               "classic", "smart", "flex", "hybrid", "gen", "mark", "ii", "iii", "iv", "evo", "z", "r", "v", "a"}
+
+
 def _numbers_agree(a: str, b: str) -> bool:
-    """Model numbers decide identity: 'airdopes 141' vs 'airdopes 161' are different products."""
-    return set(re.findall(r"\d+", a)) == set(re.findall(r"\d+", b))
+    """Model numbers and model words decide identity: 'airdopes 141' vs '161', 'aero lite' vs 'aero luxe'."""
+    if set(re.findall(r"\d+", a)) != set(re.findall(r"\d+", b)):
+        return False
+    return not (set(a.split()) ^ set(b.split())) & MODEL_WORDS
 
 
 def verify(llm: LLM, a: Listing, b: Listing) -> bool:
