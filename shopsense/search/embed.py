@@ -89,12 +89,12 @@ class GeminiEmbedder:
             return _normalize(np.array([e["values"] for e in r.json()["embeddings"]], dtype=np.float32))
         raise RuntimeError("embedding failed after retries")
 
-    def embed_docs(self, texts, batch: int = 100):
+    def embed_docs(self, texts, batch: int = 20):
         out = []
         for i in range(0, len(texts), batch):
             out.append(self._call(texts[i:i + batch], "RETRIEVAL_DOCUMENT"))
             log.info("embedded %d/%d", min(i + batch, len(texts)), len(texts))
-            time.sleep(1)
+            time.sleep(4)  # free tier is tokens-per-minute limited
         return np.vstack(out)
 
     @lru_cache(maxsize=2048)
@@ -102,5 +102,33 @@ class GeminiEmbedder:
         return self._call([text], "RETRIEVAL_QUERY")[0]
 
 
+class LocalEmbedder:
+    """Open-source embeddings on CPU via fastembed (ONNX). No API key, no quota, ~1-2 min for
+    5k products on a laptop or CI runner; the same model embeds queries at serving time."""
+
+    def __init__(self, model: str | None = None):
+        from fastembed import TextEmbedding  # optional dependency
+        self.model_name = model or os.getenv("LOCAL_EMBED_MODEL", "BAAI/bge-small-en-v1.5")
+        self.model = TextEmbedding(self.model_name, cache_dir=os.getenv("FASTEMBED_CACHE", ".cache/fastembed"))
+        self.dim = len(next(iter(self.model.embed(["probe"]))))
+        self.name = f"local:{self.model_name}:{self.dim}"
+
+    def embed_docs(self, texts):
+        return _normalize(np.array(list(self.model.embed(texts, batch_size=64)), dtype=np.float32))
+
+    @lru_cache(maxsize=2048)
+    def embed_query(self, text):
+        return _normalize(np.array(next(iter(self.model.query_embed(text))), dtype=np.float32))
+
+
 def default_embedder() -> Embedder:
-    return GeminiEmbedder() if os.getenv("GEMINI_API_KEY") else HashEmbedder()
+    """SHOPSENSE_EMBEDDER = local (default) | gemini | hash."""
+    kind = os.getenv("SHOPSENSE_EMBEDDER", "local")
+    if kind == "gemini":
+        return GeminiEmbedder()
+    if kind == "local":
+        try:
+            return LocalEmbedder()
+        except Exception as e:  # fastembed missing or model download blocked
+            log.warning("local embedder unavailable (%s); using hash embedder", e)
+    return HashEmbedder()

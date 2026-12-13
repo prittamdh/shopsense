@@ -38,9 +38,15 @@ class Fatal(Exception):
     """A request that will never succeed as sent (bad model name, bad key): don't retry it."""
 
 
+class Retryable(Exception):
+    """A bad answer for this request only (e.g. the model ran out of tokens mid-JSON)."""
+
+
 def _check(r: requests.Response) -> None:
     if r.status_code in (429, 503):  # quota or "model overloaded": wait and retry
         raise RateLimited(r.text[:200])
+    if r.status_code == 400 and re.search(r"json_validate_failed|failed_generation|max.*tokens", r.text):
+        raise Retryable(r.text[:200])
     if 400 <= r.status_code < 500:
         raise Fatal(f"{r.status_code}: {r.text[:300]}")
     r.raise_for_status()
@@ -117,21 +123,28 @@ class Gemini:
         return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
-NVIDIA_PREFERENCE = [r"llama-3\.3-70b-instruct", r"llama-4.*maverick", r"qwen.*instruct", r"llama.*70b.*instruct"]
+NVIDIA_PREFERENCE = [r"llama-3\.3-70b-instruct", r"llama-3\.1-70b-instruct", r"llama-4.*maverick", r"qwen.*instruct", r"llama.*70b.*instruct"]
 GROQ_PREFERENCE = [r"llama-?4.*maverick", r"llama-3\.3-70b", r"gpt-oss-120b", r"qwen.*32b", r"llama.*70b"]
 
 
 def pick_openai_model(ids: list[str], wanted: str | None, preference: list[str]) -> str:
     if wanted and wanted in ids:
         return wanted
-    usable = [i for i in ids if not re.search(r"whisper|tts|guard|embed|vision|audio|playai", i, re.I)]
+    usable = [i for i in ids if not re.search(r"whisper|tts|guard|embed|rerank|vision|-vl|audio|playai|"
+                                              r"code|coder|starcoder|reward|parse|translat|safety", i, re.I)]
     for pat in preference:
         hits = sorted(i for i in usable if re.search(pat, i, re.I))
         if hits:
             return hits[-1]
-    if not usable:
-        raise Fatal(f"no usable chat model among {ids[:20]}")
-    return usable[0]
+    # no preferred model listed: biggest instruction-tuned chat model up to ~405B
+    chat = [i for i in usable if re.search(r"instruct|chat|-it\b|gpt-oss", i, re.I)]
+
+    def size(i: str) -> float:
+        m = re.search(r"(\d+(?:\.\d+)?)b\b", i, re.I)
+        return float(m.group(1)) if m and float(m.group(1)) <= 405 else 0.0
+    if chat:
+        return max(chat, key=size)
+    raise Fatal(f"no usable chat model among {ids[:30]}")
 
 
 @dataclass
@@ -152,7 +165,7 @@ class OpenAICompatible:
         _check(r)
         ids = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
         chosen = pick_openai_model(ids, self.model or None, self.preference)
-        log.info("%s model: %s", self.name, chosen)
+        log.info("%s model: %s (of %d listed)", self.name, chosen, len(ids))
         self.model, self._resolved = chosen, True
 
     def complete_json(self, system: str, prompt: str) -> str:
@@ -160,7 +173,8 @@ class OpenAICompatible:
         r = requests.post(
             f"{self.base_url}/chat/completions",
             headers={"Authorization": f"Bearer {self.api_key}"},
-            json={"model": self.model, "temperature": 0,
+            json={"model": self.model, "temperature": 0, "max_tokens": 8192,
+                  **({"reasoning_effort": "low"} if "gpt-oss" in self.model else {}),
                   **({"response_format": {"type": "json_object"}} if self.json_mode else {}),
                   "messages": [{"role": "system", "content": system},
                                {"role": "user", "content": prompt}]},
@@ -292,7 +306,7 @@ class LLM:
             except RateLimited:
                 wait = self._cool(p)
                 log.warning("%s busy, cooling %.0fs", p.name, wait)
-            except (requests.RequestException, json.JSONDecodeError, KeyError, IndexError) as e:
+            except (Retryable, requests.RequestException, json.JSONDecodeError, KeyError, IndexError) as e:
                 errors += 1
                 log.warning("%s failed (%d): %s", p.name, errors, e)
                 self._cool(p)

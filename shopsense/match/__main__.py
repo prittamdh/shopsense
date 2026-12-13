@@ -34,7 +34,7 @@ def main() -> None:
 
     vectors = None
     meta_path = data / "index" / "meta.json"
-    if meta_path.exists() and json.loads(meta_path.read_text())["embedder"].startswith("gemini"):
+    if meta_path.exists() and not json.loads(meta_path.read_text())["embedder"].startswith("hash"):
         meta = json.loads(meta_path.read_text())
         with gzip.open(data / "index" / "vectors.npy.gz") as f:
             vecs = np.load(f)

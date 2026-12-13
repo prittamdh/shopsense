@@ -2,6 +2,8 @@ FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+ENV FASTEMBED_CACHE=/app/.cache/fastembed
+RUN python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5', cache_dir='/app/.cache/fastembed')"
 COPY shopsense shopsense
 COPY data/catalog.jsonl.gz data/extracted.jsonl.gz data/groups.json data/
 COPY data/index data/index

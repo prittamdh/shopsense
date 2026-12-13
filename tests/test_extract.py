@@ -153,3 +153,21 @@ def test_busy_provider_rotates_instead_of_sleeping():
     assert time.time() - t0 < 2              # never slept on the busy one
     assert len(busy.prompts) == 1            # cooling: not retried while cooling down
     assert llm.by_provider == {"fake": 3}
+
+
+def test_pick_openai_model_never_picks_code_models():
+    from shopsense.llm import NVIDIA_PREFERENCE, pick_openai_model
+    ids = ["bigcode/starcoder2-15b", "nvidia/nv-embedqa-e5-v5", "mistralai/mixtral-8x7b-instruct-v0.1",
+           "google/gemma-2-27b-it", "deepseek-ai/deepseek-coder-6.7b-instruct"]
+    assert pick_openai_model(ids, None, NVIDIA_PREFERENCE) == "google/gemma-2-27b-it"
+    assert pick_openai_model(ids + ["meta/llama-3.3-70b-instruct"], None, NVIDIA_PREFERENCE) == "meta/llama-3.3-70b-instruct"
+
+
+def test_groq_token_overflow_is_retryable_not_fatal():
+    from shopsense.llm import Retryable, _check
+
+    class R:
+        status_code, text = 400, '{"error":{"code":"json_validate_failed","failed_generation":"max completion tokens"}}'
+    import pytest
+    with pytest.raises(Retryable):
+        _check(R())

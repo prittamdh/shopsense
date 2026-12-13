@@ -12,7 +12,7 @@ flowchart LR
   A[7 Shopify stores<br/>public products.json] -->|scrape weekly<br/>robots.txt, 2s delay| B[(catalog.jsonl<br/>+ price history)]
   B -->|Gemini → Groq → NVIDIA<br/>batched, validated| C[(attributes:<br/>22 categories, specs)]
   B & C --> D[search docs]
-  D -->|Gemini embeddings| E[(Qdrant)]
+  D -->|bge-small embeddings<br/>local, no quota| E[(Qdrant)]
   D --> F[(BM25)]
   D -->|rules + vectors + LLM check| G[(listing groups)]
   E & F & G --> H[Hybrid search<br/>RRF + typed filters]
@@ -29,7 +29,7 @@ flowchart LR
 | **Scrape** `shopsense/scrape` | Reads only the public Shopify `products.json` feed of boAt, Noise, Boult, Portronics, Fire-Boltt, Mivi, pTron. Checks robots.txt first (Mivi disallows it, so it is skipped), identifies itself, one request at a time with backoff. Raw pages kept; typed `Product` catalog; per-variant price snapshot each run. GitHub Actions runs it every Monday. |
 | **Extract** `shopsense/extract` | Store categories are inconsistent ("TWS", "Wireless Earbuds", blank for 90% of pTron), so an LLM maps every product to a closed 22-category taxonomy and a Pydantic spec schema (battery, ANC dB, driver, BT version, IP rating, display, wattage, mAh...). Batches of 10, per-item validation with single-item retry, null-not-guess rules, content-hash incremental runs, on-disk cache. |
 | **LLM layer** `shopsense/llm.py` | Provider chain Gemini → Groq → NVIDIA NIM. Models are discovered at runtime (hard-coded ids get retired: `gemini-2.5-flash-lite` 404s for new keys), 4xx disables a provider for the run, 429/503 back off with jitter. |
-| **Search** `shopsense/search` | Dense (Gemini embeddings in Qdrant) + BM25, fused with Reciprocal Rank Fusion. One `SearchFilters` model is applied identically to both (Qdrant payload filter and Python predicate). Price phrases ("under 2k") parsed by rules; LLM query understanding turns free text into typed filters. |
+| **Search** `shopsense/search` | Dense (open-source `bge-small-en-v1.5` embeddings run locally with fastembed, stored in Qdrant; Gemini embeddings optional) + BM25, fused with Reciprocal Rank Fusion. One `SearchFilters` model is applied identically to both (Qdrant payload filter and Python predicate). Price phrases ("under 2k") parsed by rules; LLM query understanding turns free text into typed filters. |
 | **Match** `shopsense/match` | Brands relist one product many times (channel copies like "- ABHI Marketplace", "Flipkart Partner Exclusive", colour pages, deal copies). Normalized model keys + embedding similarity inside store/category blocks, model numbers must agree ("VS102" ≠ "VS102+"), LLM verifies the ambiguous band, union-find groups. 4,725 listings → 3,715 products on rules alone. Search shows each product once. |
 | **RAG** `shopsense/rag` | Answers only from numbered sources; every `[n]` is validated against the retrieved set, invalid markers removed, an uncited answer falls back to a plain listing. |
 | **Agent** `shopsense/agent` | Provider-agnostic JSON tool loop (works the same on all three providers, easy to log and replay): `search_products`, `get_product`, `compare`, `price_history`, `alternatives`. Step budget, tool errors returned to the model, and only products a tool actually returned can be cited. |
@@ -65,6 +65,7 @@ The index loads in memory (~1 s for ~4.7k products), so no external vector DB is
 ## Design notes
 
 - **Why scrape brand stores, not marketplaces:** their product feeds are public and robots-permitted; Amazon/Flipkart terms forbid scraping.
+- **Why local embeddings:** the Gemini embedding free tier rate-limited a 4.7k-product index build into failure; a 33M-parameter ONNX model embeds the catalog in about a minute on CPU, costs nothing, and serves queries without a key.
 - **Why a JSON tool loop instead of native function calling:** one code path across three providers, and the full trace is data the eval suite scores.
 - **Why constraint-labelled evals:** thousands of products can't be hand-labelled, but "ANC earbuds under ₹3,000" has an objective answer once attributes are extracted.
 - **What doesn't apply here:** each store sells only its own brand, so "same product across stores" is really duplicate listings inside a store; cross-brand comparison is handled by the `alternatives` tool.
