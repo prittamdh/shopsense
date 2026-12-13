@@ -13,6 +13,7 @@ if not token or not space:
     sys.exit(0)
 
 api = HfApi(token=token)
+# Note: since late 2026 Hugging Face only hosts Docker Spaces on free CPU for PRO accounts (HTTP 402 otherwise).
 api.create_repo(space, repo_type="space", space_sdk="docker", exist_ok=True)
 for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "NVIDIA_API_KEY"):
     if os.getenv(key):
