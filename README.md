@@ -59,10 +59,12 @@ In CI: **scrape** (Mondays or manual) → **extract** (after each scrape: extrac
 
 ## Deploy (free)
 
-The **deploy** workflow publishes the app as a Hugging Face Space (Docker, free CPU) after every successful
-extract run: it creates the Space if needed, copies the LLM keys into the Space's secrets and uploads the code and data.
-Set a repo secret `HF_TOKEN` (Hugging Face write token) and a repo variable `HF_SPACE` (`yourname/shopsense`).
-The index loads in memory (~1 s for ~4.7k products), so no external vector DB is needed; set `QDRANT_URL` to use a Qdrant server instead.
+**Render** (free web service, `render.yaml` blueprint): Dashboard → New → Blueprint → this repo, paste the LLM keys
+when asked. It redeploys automatically whenever the weekly scrape/extract commits new data. The free plan sleeps
+after 15 idle minutes, so the first request after a pause takes about a minute.
+
+The index loads in memory (~1 s for ~4.7k products), so no external vector DB is needed; set `QDRANT_URL` to use a
+Qdrant server instead. A Hugging Face Space workflow (`deploy.yml`, manual) also exists, but Docker Spaces need PRO.
 
 ## Results (eval run 2026-12-13, 4,725 products)
 

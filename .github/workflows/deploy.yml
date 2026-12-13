@@ -4,17 +4,14 @@ name: deploy
 # into the Space's secrets. Needs repo secret HF_TOKEN (a write token) and repo variable
 # HF_SPACE, e.g. "yourname/shopsense". Creates the Space on the first run.
 
+# Manual only: Hugging Face Docker Spaces need a PRO account. The live demo runs on Render (render.yaml).
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: [extract]
-    types: [completed]
 
 concurrency: deploy
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
