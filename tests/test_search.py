@@ -67,3 +67,17 @@ def test_collapse_groups_shows_product_once():
     hits = s.search("anc earbuds", filters=SearchFilters(anc=True))
     assert len(hits) == 1 and hits[0].other_listings[0]["uid"] in {"a", "d"}
     assert len(s.search("anc earbuds", filters=SearchFilters(anc=True), collapse=False)) == 2
+
+
+def test_weighted_rrf_and_rerank_mode():
+    fused = rrf({"dense": ["x", "y"], "bm25": ["y", "x"]}, weights={"bm25": 2.0, "dense": 1.0})
+    assert fused[0][0] == "y"
+    s = searcher()
+
+    class LengthReranker:  # prefers shorter texts, just to prove the order comes from the reranker
+        def scores(self, query, texts):
+            return [-len(t) for t in texts]
+    s.reranker = LengthReranker()
+    hits = s.search("earbuds", mode="rerank", filters=SearchFilters())
+    texts = [s.index.by_uid[h.uid]["text"] for h in hits]
+    assert texts == sorted(texts, key=len) and "rerank" in hits[0].ranks

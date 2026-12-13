@@ -25,7 +25,20 @@ from shopsense.search.filters import SearchFilters, parse_price
 from shopsense.search.hybrid import Searcher
 from shopsense.search.index import HybridIndex
 
-MODES = ("bm25", "dense", "hybrid")
+MODES = ("bm25", "dense", "hybrid", "hybrid_bm25x2", "rerank")
+# label -> (search mode, RRF weights)
+CONFIGS = {"bm25": ("bm25", None), "dense": ("dense", None), "hybrid": ("hybrid", {"bm25": 1, "dense": 1}),
+           "hybrid_bm25x2": ("hybrid", {"bm25": 2, "dense": 1}), "rerank": ("rerank", {"bm25": 1, "dense": 1})}
+
+
+def run_config(s: Searcher, label: str, query: str, filters=None, k: int = 10):
+    mode, weights = CONFIGS[label]
+    s.weights = weights or {"bm25": 1, "dense": 1}
+    return s.search(query, filters=filters, k=k, mode=mode)
+
+
+def available(s: Searcher) -> list[str]:
+    return [m for m in MODES if m != "rerank" or s.reranker is not None]
 OUT = Path("data/evals")
 
 
@@ -46,7 +59,7 @@ def eval_constraints(s: Searcher, k: int = 5, llm: LLM | None = None) -> dict:
     from shopsense.search.understand import understand
     golden = yaml.safe_load(open("evals/golden.yaml"))["queries"]
     out = {}
-    for mode in MODES + (("hybrid+llm_filters",) if llm else ()):
+    for mode in available(s) + (["hybrid+llm_filters"] if llm else []):
         precs, lat = [], []
         for g in golden:
             t0 = time.time()
@@ -54,7 +67,7 @@ def eval_constraints(s: Searcher, k: int = 5, llm: LLM | None = None) -> dict:
                 q, f = understand(g["q"], llm)
                 hits = s.search(q, filters=f, k=k)
             else:
-                hits = s.search(g["q"], k=k, mode=mode)
+                hits = run_config(s, mode, g["q"], k=k)
             lat.append((time.time() - t0) * 1000)
             precs.append(sum(satisfies(h.payload, g["expect"]) for h in hits) / k)
         out[mode] = {"precision@5": round(statistics.mean(precs), 3),
@@ -95,14 +108,14 @@ def known_items(s: Searcher, llm: LLM, n: int, seed: int = 7) -> list[dict]:
 
 def eval_known_items(s: Searcher, items: list[dict]) -> dict:
     out = {}
-    for mode in MODES:
+    for mode in available(s):
         rr, at = [], {1: 0, 5: 0, 10: 0}
         for it in items:
             target = s.index.groups[s.index.group_of[it["uid"]]] if it["uid"] in s.index.group_of else [it["uid"]]
             # in_stock_only off so the target is always findable; price parsing still applies
             q, f = parse_price(it["query"])
             f.in_stock_only = False
-            hits = s.search(q, filters=f, k=10, mode=mode)
+            hits = run_config(s, mode, q, filters=f, k=10)
             rank = next((i for i, h in enumerate(hits, 1) if h.uid in target), None)
             rr.append(1 / rank if rank else 0)
             for kk in at:
@@ -186,6 +199,11 @@ def main() -> None:
     emb = default_embedder()
     index = HybridIndex.load(embedder=emb)
     s = Searcher(index, emb)
+    try:
+        from shopsense.search.hybrid import CrossEncoderReranker
+        s.reranker = CrossEncoderReranker()
+    except Exception as e:  # optional: model download may be unavailable
+        print(f"reranker unavailable: {e}")
     report = {"run_at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "catalog": len(index.docs),
               "embedder": emb.name}
     llm = LLM(default_providers()) if (args.known_items or args.judge or args.agent) else None
