@@ -1,28 +1,24 @@
 {
-  "extracted_total": 4721,
-  "this_run": 4693,
-  "failed_this_run": 4,
-  "remaining": 4,
+  "extracted_total": 4725,
+  "this_run": 4,
+  "failed_this_run": 0,
+  "remaining": 0,
   "stopped_early": null,
   "by_provider": {
-    "groq": 16,
-    "gemini": 497
+    "gemini": 1
   },
   "model": [
     "gemini:gemini-3.5-flash-lite",
     "groq:openai/gpt-oss-120b",
-    "nvidia:bigcode/starcoder2-15b"
+    "nvidia:google/gemma-3-12b-it"
   ],
-  "dead_providers": {
-    "nvidia": "404: 404 page not found\n",
-    "groq": "400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid document\"}}\n"
-  },
-  "seconds": 4255,
+  "dead_providers": {},
+  "seconds": 2,
   "llm_calls": {
     "cache_hits": 0,
-    "api_calls": 666,
-    "fallbacks": 37,
-    "busy": 151
+    "api_calls": 1,
+    "fallbacks": 0,
+    "busy": 0
   },
   "categories": [
     [
@@ -31,11 +27,11 @@
     ],
     [
       "smartwatch",
-      1106
+      1107
     ],
     [
       "speaker",
-      364
+      365
     ],
     [
       "neckband",
@@ -55,7 +51,7 @@
     ],
     [
       "soundbar",
-      197
+      198
     ],
     [
       "power_bank",
@@ -63,7 +59,7 @@
     ],
     [
       "headphones",
-      170
+      171
     ],
     [
       "wired_earphones",
@@ -117,15 +113,15 @@
   "fill_rate_pct": {
     "category": 100.0,
     "brand_model": 99.6,
-    "battery_hours_total": 39.5,
+    "battery_hours_total": 39.6,
     "battery_days": 8.2,
-    "anc": 15.3,
+    "anc": 15.2,
     "anc_db": 4.9,
     "enc_mics": 12.4,
     "driver_mm": 29.5,
     "bluetooth_version": 32.4,
     "latency_ms": 8.2,
-    "ip_rating": 26.1,
+    "ip_rating": 26.0,
     "fast_charge": 5.3,
     "display_inch": 20.4,
     "display_type": 17.3,
@@ -136,10 +132,5 @@
     "use_cases": 45.5,
     "summary": 100.0
   },
-  "sample_errors": {
-    "boat:7750353518690": "1 validation error for Attributes",
-    "boat:7354251149410": "1 validation error for Attributes",
-    "boat:7337077145698": "1 validation error for Attributes",
-    "boat:6542542405730": "1 validation error for Attributes"
-  }
+  "sample_errors": {}
 }
