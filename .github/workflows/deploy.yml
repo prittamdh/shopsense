@@ -1,0 +1,33 @@
+name: deploy
+
+# Publishes the app as a Hugging Face Space (Docker, free CPU tier) and copies the LLM keys
+# into the Space's secrets. Needs repo secret HF_TOKEN (a write token) and repo variable
+# HF_SPACE, e.g. "yourname/shopsense". Creates the Space on the first run.
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [extract]
+    types: [completed]
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_SPACE: ${{ vars.HF_SPACE }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install huggingface_hub
+      - run: python scripts/deploy_space.py
