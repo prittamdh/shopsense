@@ -71,6 +71,14 @@ def health():
 @app.post("/search")
 def search(req: SearchReq):
     t0 = time.time()
+    if req.mode == "rerank" and STATE["searcher"].reranker is None:
+        try:  # loaded on first use: costs ~1 s per query, see data/evals/report.md
+            from shopsense.search.hybrid import CrossEncoderReranker
+            STATE["searcher"].reranker = CrossEncoderReranker()
+        except Exception as e:
+            raise HTTPException(400, f"rerank unavailable: {e}")
+    if req.mode not in ("hybrid", "dense", "bm25", "rerank"):
+        raise HTTPException(400, "mode must be hybrid, dense, bm25 or rerank")
     q, f = (understand(req.query, _llm()) if req.understand else (req.query, req.filters))
     hits = STATE["searcher"].search(q, filters=f, k=req.k, mode=req.mode)
     return {"query": q, "filters": f.model_dump(exclude_none=True) if f else None,

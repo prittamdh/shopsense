@@ -64,6 +64,21 @@ extract run: it creates the Space if needed, copies the LLM keys into the Space'
 Set a repo secret `HF_TOKEN` (Hugging Face write token) and a repo variable `HF_SPACE` (`yourname/shopsense`).
 The index loads in memory (~1 s for ~4.7k products), so no external vector DB is needed; set `QDRANT_URL` to use a Qdrant server instead.
 
+## Results (eval run 2026-12-13, 4,725 products)
+
+| retrieval mode | constraint precision@5 | known-item MRR | recall@5 | p50 latency |
+|---|---|---|---|---|
+| BM25 | 0.816 | **0.489** | 0.60 | 3 ms |
+| dense (bge-small) | 0.896 | 0.284 | 0.41 | 56 ms |
+| **hybrid (RRF), default** | **0.928** | 0.375 | 0.51 | 54 ms |
+| hybrid, BM25 weighted ×2 | 0.896 | 0.414 | 0.58 | 54 ms |
+| hybrid + cross-encoder rerank | 0.912 | 0.484 | **0.63** | 966 ms |
+
+Cited answers: LLM-judge faithfulness 1.0 (15 answers). Agent: 10/10 tasks met the constraints, 1.7 tool calls on average.
+No mode wins everything: dense retrieval helps "what fits my needs" queries, while spec-heavy queries for one product
+("13mm drivers, 25 hours") favour exact terms; reranking recovers most of that at ~1 s per query. Hybrid stays the
+default for the latency, rerank is available as `mode: "rerank"`. Full report: [`data/evals/report.md`](data/evals/report.md).
+
 ## Design notes
 
 - **Why scrape brand stores, not marketplaces:** their product feeds are public and robots-permitted; Amazon/Flipkart terms forbid scraping.
