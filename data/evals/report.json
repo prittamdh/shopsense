@@ -1,0 +1,70 @@
+{
+  "run_at": "2026-12-13 19:51 UTC",
+  "catalog": 4725,
+  "embedder": "local:BAAI/bge-small-en-v1.5:384",
+  "constraints": {
+    "bm25": {
+      "precision@5": 0.816,
+      "p50_ms": 3,
+      "queries": 25
+    },
+    "dense": {
+      "precision@5": 0.896,
+      "p50_ms": 67,
+      "queries": 25
+    },
+    "hybrid": {
+      "precision@5": 0.928,
+      "p50_ms": 51,
+      "queries": 25
+    },
+    "hybrid+llm_filters": {
+      "precision@5": 0.912,
+      "p50_ms": 4928,
+      "queries": 25
+    }
+  },
+  "known_items": {
+    "bm25": {
+      "MRR": 0.489,
+      "recall@1": 0.38,
+      "recall@5": 0.6,
+      "recall@10": 0.76,
+      "n": 100
+    },
+    "dense": {
+      "MRR": 0.284,
+      "recall@1": 0.2,
+      "recall@5": 0.41,
+      "recall@10": 0.46,
+      "n": 100
+    },
+    "hybrid": {
+      "MRR": 0.375,
+      "recall@1": 0.26,
+      "recall@5": 0.51,
+      "recall@10": 0.65,
+      "n": 100
+    }
+  },
+  "rag": {
+    "faithfulness": 1.0,
+    "grounded_rate": 1.0,
+    "p50_ms": 4589,
+    "n": 15,
+    "unsupported_examples": []
+  },
+  "agent": {
+    "task_success": 1.0,
+    "no_citation_rate": 0.0,
+    "avg_tool_calls": 1.7,
+    "p50_seconds": 12.6,
+    "n": 10
+  },
+  "llm_calls": {
+    "cache_hits": 0,
+    "api_calls": 186,
+    "fallbacks": 16,
+    "busy": 4
+  }
+}
