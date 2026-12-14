@@ -1,24 +1,27 @@
 {
-  "extracted_total": 4725,
-  "this_run": 4,
-  "failed_this_run": 0,
-  "remaining": 0,
+  "extracted_total": 4726,
+  "this_run": 97,
+  "failed_this_run": 6,
+  "remaining": 6,
   "stopped_early": null,
   "by_provider": {
-    "gemini": 1
+    "gemini": 26,
+    "groq": 11
   },
   "model": [
     "gemini:gemini-3.5-flash-lite",
     "groq:openai/gpt-oss-120b",
     "nvidia:google/gemma-3-12b-it"
   ],
-  "dead_providers": {},
-  "seconds": 2,
+  "dead_providers": {
+    "nvidia": "404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account '4uwb3MfZW41i2iLRhXE5KT7Rv9-GAQrxmCQz8VtVTxo'\"}"
+  },
+  "seconds": 173,
   "llm_calls": {
     "cache_hits": 0,
-    "api_calls": 1,
-    "fallbacks": 0,
-    "busy": 0
+    "api_calls": 56,
+    "fallbacks": 20,
+    "busy": 18
   },
   "categories": [
     [
@@ -43,7 +46,7 @@
     ],
     [
       "other",
-      225
+      226
     ],
     [
       "charger",
@@ -71,7 +74,7 @@
     ],
     [
       "watch_strap",
-      76
+      77
     ],
     [
       "mouse",
@@ -102,22 +105,22 @@
       11
     ],
     [
-      "smart_ring",
+      "fitness_band",
       9
     ],
     [
-      "fitness_band",
-      9
+      "smart_ring",
+      8
     ]
   ],
   "fill_rate_pct": {
     "category": 100.0,
     "brand_model": 99.6,
-    "battery_hours_total": 39.6,
+    "battery_hours_total": 39.5,
     "battery_days": 8.2,
-    "anc": 15.2,
+    "anc": 15.3,
     "anc_db": 4.9,
-    "enc_mics": 12.4,
+    "enc_mics": 12.5,
     "driver_mm": 29.5,
     "bluetooth_version": 32.4,
     "latency_ms": 8.2,
@@ -128,9 +131,16 @@
     "bt_calling": 21.0,
     "output_watts": 23.3,
     "capacity_mah": 15.5,
-    "ports": 38.3,
-    "use_cases": 45.5,
+    "ports": 38.4,
+    "use_cases": 45.6,
     "summary": 100.0
   },
-  "sample_errors": {}
+  "sample_errors": {
+    "boult:8466614779973": "1 validation error for Attributes",
+    "boult:8466570346565": "1 validation error for Attributes",
+    "boult:8466535972933": "1 validation error for Attributes",
+    "boult:8430021476421": "1 validation error for Attributes",
+    "boult:8430101332037": "1 validation error for Attributes",
+    "boult:8430100217925": "1 validation error for Attributes"
+  }
 }
