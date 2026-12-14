@@ -1,5 +1,7 @@
 # ShopSense
 
+**Live demo:** https://shopsense-bdc5.onrender.com (free tier: the first request after ~15 min idle takes about a minute to wake up)
+
 A shopping assistant built end to end on **real product data scraped from Indian D2C electronics stores**:
 polite scraping, LLM attribute extraction, hybrid RAG with citations, duplicate-listing matching,
 a tool-calling agent, an evaluation suite, and a FastAPI + web UI you can deploy for free.
