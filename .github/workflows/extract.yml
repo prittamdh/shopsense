@@ -65,3 +65,9 @@ jobs:
           git add data/extracted.jsonl.gz data/extract_report.json data/index data/groups.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "data: extract $(date -u +%Y-%m-%d)"
           git pull --rebase -q && git push
+      - name: Redeploy the live demo (Render deploy hook)
+        if: success()
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK" > /dev/null && echo "redeploy triggered"; else echo "no deploy hook set"; fi

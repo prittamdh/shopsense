@@ -60,7 +60,8 @@ In CI: **scrape** (Mondays or manual) → **extract** (after each scrape: extrac
 ## Deploy (free)
 
 **Render** (free web service, `render.yaml` blueprint): Dashboard → New → Blueprint → this repo, paste the LLM keys
-when asked. It redeploys automatically whenever the weekly scrape/extract commits new data. The free plan sleeps
+when asked. Store the service's deploy hook URL as repo secret `RENDER_DEPLOY_HOOK` and the extract workflow
+redeploys the site after each weekly data refresh. The free plan sleeps
 after 15 idle minutes, so the first request after a pause takes about a minute.
 
 The index loads in memory (~1 s for ~4.7k products), so no external vector DB is needed; set `QDRANT_URL` to use a

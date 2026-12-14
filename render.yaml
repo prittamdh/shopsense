@@ -7,7 +7,7 @@ services:
     plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
-    autoDeploy: true          # redeploys when the weekly scrape/extract commits new data
+    autoDeploy: true          # with the GitHub app; otherwise the extract workflow calls the deploy hook
     envVars:
       - key: PORT
         value: "10000"
