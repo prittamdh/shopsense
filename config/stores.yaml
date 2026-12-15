@@ -8,3 +8,23 @@ stores:
   - {id: fireboltt,  name: Fire-Boltt, base_url: https://www.fireboltt.com}
   - {id: mivi,       name: Mivi,       base_url: https://www.mivi.in}
   - {id: ptron,      name: pTron,      base_url: https://www.ptron.in}
+  # 2026-12-15 widening the funnel: more Indian electronics D2C brands believed to run on Shopify.
+  # The scraper checks robots.txt and the feed first; any store that fails is just reported and skipped.
+  - {id: ambrane,    name: Ambrane,    base_url: https://ambraneindia.com}
+  - {id: wings,      name: Wings,      base_url: https://wingslifestyle.in}
+  - {id: truke,      name: Truke,      base_url: https://truke.in}
+  - {id: crossbeats, name: Crossbeats, base_url: https://crossbeats.com}
+  - {id: govo,       name: GOVO,       base_url: https://govo.life}
+  - {id: beatxp,     name: beatXP,     base_url: https://www.beatxp.com}
+  - {id: hammer,     name: Hammer,     base_url: https://hammeronline.in}
+  - {id: pebble,     name: Pebble,     base_url: https://pebblecart.com}
+  - {id: zebronics,  name: Zebronics,  base_url: https://zebronics.com}
+  - {id: gizmore,    name: Gizmore,    base_url: https://gizmore.in}
+  - {id: urbn,       name: URBN,       base_url: https://urbn.in}
+  - {id: stuffcool,  name: Stuffcool,  base_url: https://stuffcool.com}
+  - {id: cosmicbyte, name: Cosmic Byte, base_url: https://thecosmicbyte.com}
+  - {id: amkette,    name: Amkette,    base_url: https://amkette.com}
+  - {id: inbase,     name: Inbase,     base_url: https://inbase.in}
+  - {id: leaf,       name: Leaf Studios, base_url: https://leafstudios.in}
+  - {id: tagg,       name: Tagg,       base_url: https://taggdigital.com}
+  - {id: dyazo,      name: Dyazo,      base_url: https://dyazo.com}
