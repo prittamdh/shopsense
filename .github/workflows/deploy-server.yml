@@ -1,0 +1,29 @@
+name: deploy-server
+
+# Redeploys the self-hosted stack after new data lands (or on demand) over SSH.
+# Needs repo secrets: SERVER_HOST, SERVER_USER, SERVER_SSH_KEY (a private key whose public half is in the
+# server's ~/.ssh/authorized_keys). Skips quietly until they exist.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [extract, audit]
+    types: [completed]
+
+concurrency: deploy-server
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HOST: ${{ secrets.SERVER_HOST }}
+      USER_: ${{ secrets.SERVER_USER }}
+      KEY: ${{ secrets.SERVER_SSH_KEY }}
+    steps:
+      - name: Deploy
+        run: |
+          if [ -z "$HOST" ] || [ -z "$KEY" ]; then echo "server secrets not set, skipping"; exit 0; fi
+          mkdir -p ~/.ssh && echo "$KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+          ssh -i ~/.ssh/id -o StrictHostKeyChecking=accept-new "${USER_:-ubuntu}@$HOST" \
+            'cd ~/shopsense && git pull -q && docker compose up -d --build && docker image prune -f >/dev/null'

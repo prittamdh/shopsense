@@ -10,7 +10,8 @@ from dataclasses import asdict
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
 from shopsense.agent.loop import run_agent
@@ -41,7 +42,10 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="ShopSense", version="0.1", lifespan=lifespan)
+app = FastAPI(title="ShopSense", version="0.2", lifespan=lifespan)
+# The widget runs on brands' own domains and only reads public catalog data
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
+STATIC = Path(__file__).parent / "static"
 
 
 def _llm() -> LLM:
@@ -135,4 +139,47 @@ def audit_report(store: str):
 
 @app.get("/")
 def ui():
-    return FileResponse(Path(__file__).parent / "static" / "index.html")
+    return FileResponse(STATIC / "index.html")
+
+
+# ---- per-store API for the embeddable widget ----------------------------------------------
+
+def _store_or_404(store: str) -> str:
+    if store not in {d["payload"]["store"] for d in STATE["searcher"].index.docs}:
+        raise HTTPException(404, "unknown store")
+    return store
+
+
+@app.get("/v1/{store}/search")
+def store_search(store: str, q: str, k: int = 8, in_stock: bool = True):
+    """Search one store's catalog. Price phrases in English or Hinglish become filters."""
+    from shopsense.search.filters import parse_price
+    _store_or_404(store)
+    t0 = time.time()
+    query, f = parse_price(q[:200])
+    f.stores, f.in_stock_only = [store], in_stock
+    hits = STATE["searcher"].search(query or q, filters=f, k=min(k, 20))
+    return {"query": query, "max_price": f.max_price, "min_price": f.min_price,
+            "ms": round((time.time() - t0) * 1000),
+            "results": [card(h.payload) | {"image": h.payload.get("image"),
+                                           "colours_or_versions": len(h.other_listings) + 1} for h in hits]}
+
+
+@app.get("/v1/{store}/fixes.csv", response_class=PlainTextResponse)
+def store_fixes(store: str):
+    """Suggested product type + spec tags per product, ready for a Shopify bulk edit."""
+    from shopsense.audit.fixes import fixes_csv
+    _store_or_404(store)
+    return PlainTextResponse(fixes_csv(store, STATE["searcher"].index),
+                             headers={"Content-Disposition": f'attachment; filename="{store}-fixes.csv"'})
+
+
+@app.get("/widget.js")
+def widget():
+    return FileResponse(STATIC / "widget.js", media_type="application/javascript")
+
+
+@app.get("/demo/{store}")
+def widget_demo(store: str):
+    _store_or_404(store)
+    return FileResponse(STATIC / "demo.html")

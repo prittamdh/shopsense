@@ -66,19 +66,34 @@ class HybridIndex:
         self.by_uid = {d["uid"]: d for d in docs}
         server = bool(os.getenv("QDRANT_URL")) and client is None
         self.client = client or (QdrantClient(url=os.environ["QDRANT_URL"]) if server else QdrantClient(":memory:"))
-        if self.client.collection_exists(COLLECTION):
-            self.client.delete_collection(COLLECTION)
-        self.client.create_collection(
-            COLLECTION, vectors_config=qm.VectorParams(size=vectors.shape[1], distance=qm.Distance.COSINE))
-        for field, schema in [] if not server else [("price", "float"), ("category", "keyword"), ("store", "keyword"),
-                              ("in_stock", "bool"), ("anc", "bool"), ("bt_calling", "bool"),
-                              ("battery_hours_total", "float"), ("output_watts", "float")]:
-            self.client.create_payload_index(COLLECTION, field, field_schema=schema)
-        for start in range(0, len(docs), 512):
-            chunk = range(start, min(start + 512, len(docs)))
-            self.client.upsert(COLLECTION, points=[
-                qm.PointStruct(id=i, vector=vectors[i].astype(np.float32).tolist(), payload=docs[i]["payload"])
-                for i in chunk])
+        self.collection = COLLECTION
+        if server:
+            # Persistent server: one collection per catalog version, so a restart with unchanged data
+            # reuses the stored vectors instead of re-uploading them (startup in seconds at any size).
+            fp = hash_text("|".join(d["uid"] + hash_text(d["text"]) for d in docs) + str(vectors.shape))
+            self.collection = f"{COLLECTION}_{fp}"
+        if server and self.client.collection_exists(self.collection) \
+                and self.client.count(self.collection, exact=True).count == len(docs):
+            log.info("reusing Qdrant collection %s", self.collection)
+        else:
+            if self.client.collection_exists(self.collection):
+                self.client.delete_collection(self.collection)
+            self.client.create_collection(
+                self.collection, vectors_config=qm.VectorParams(size=vectors.shape[1], distance=qm.Distance.COSINE))
+            if server:
+                for field, schema in [("price", "float"), ("category", "keyword"), ("store", "keyword"),
+                                      ("in_stock", "bool"), ("anc", "bool"), ("bt_calling", "bool"),
+                                      ("battery_hours_total", "float"), ("output_watts", "float")]:
+                    self.client.create_payload_index(self.collection, field, field_schema=schema)
+            for start in range(0, len(docs), 512):
+                chunk = range(start, min(start + 512, len(docs)))
+                self.client.upsert(self.collection, points=[
+                    qm.PointStruct(id=i, vector=vectors[i].astype(np.float32).tolist(), payload=docs[i]["payload"])
+                    for i in chunk])
+            if server:  # drop collections of older catalog versions
+                for c in self.client.get_collections().collections:
+                    if c.name.startswith(COLLECTION + "_") and c.name != self.collection:
+                        self.client.delete_collection(c.name)
         self.bm25 = BM25Okapi([tokenize(d["text"]) for d in docs])
         self.group_of: dict[str, int] = {}
         self.groups: list[list[str]] = []

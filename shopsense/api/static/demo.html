@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopSense widget demo</title>
+<style>
+  body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;background:#f7f7f5;color:#1c1c1a}
+  .bar{background:#1c1c1a;color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .bar b{font-size:18px}.bar input{flex:1;min-width:220px;max-width:420px;padding:9px 12px;border-radius:8px;border:0;font-size:15px}
+  main{max-width:820px;margin:auto;padding:28px 20px}code{background:#eee;padding:2px 6px;border-radius:5px;font-size:13px;word-break:break-all}
+  .note{color:#6b6b66;font-size:14px}a{color:#2f5bd3}
+</style>
+</head>
+<body>
+<div class="bar"><b id="name">Demo store</b><input id="store-search" placeholder="Search products (try it, this is the store's own search box)"></div>
+<main>
+  <h1>One script tag, AI search on a Shopify store</h1>
+  <p>This page stands in for a storefront. Click the search box above or the <b>Search smarter</b> button: queries like
+     <i>“gym ke liye earbuds 1500 tak”</i> or <i>“speaker for a pool party”</i> return the right products from the
+     <b id="store2">store</b> catalog, with prices and key specs.</p>
+  <p>Installing it on a real store is one line in the theme:</p>
+  <p><code id="snippet"></code></p>
+  <p class="note">Independent demo built from the store's public product feed. Not affiliated with or endorsed by the brand.
+     See the <a id="report" href="#">catalog health report</a> and the <a id="csv" href="#">suggested fixes (CSV)</a>.</p>
+</main>
+<script>
+  var store = location.pathname.split("/").filter(Boolean).pop();
+  document.getElementById("name").textContent = "Demo store · " + store;
+  document.getElementById("store2").textContent = store;
+  document.getElementById("snippet").textContent = '<script src="' + location.origin + '/widget.js" data-store="' + store + '" data-hijack="input[name=q]" defer><\/script>';
+  document.getElementById("report").href = "/audit/" + store;
+  document.getElementById("csv").href = "/v1/" + store + "/fixes.csv";
+  var s = document.createElement("script");
+  s.src = "/widget.js"; s.dataset.store = store; s.dataset.hijack = "#store-search"; document.body.appendChild(s);
+</script>
+</body>
+</html>

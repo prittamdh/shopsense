@@ -7,7 +7,7 @@ import numpy as np
 
 from shopsense.search.embed import Embedder
 from shopsense.search.filters import SearchFilters, parse_price
-from shopsense.search.index import COLLECTION, HybridIndex, tokenize
+from shopsense.search.index import HybridIndex, tokenize
 
 RRF_K = 60
 
@@ -55,7 +55,7 @@ class Searcher:
 
     def dense(self, query: str, filters: SearchFilters, n: int) -> list[str]:
         vec = np.asarray(self.embedder.embed_query(query), dtype=np.float32).tolist()
-        res = self.index.client.query_points(COLLECTION, query=vec, query_filter=filters.to_qdrant(),
+        res = self.index.client.query_points(self.index.collection, query=vec, query_filter=filters.to_qdrant(),
                                              limit=n, with_payload=["uid"])
         return [p.payload["uid"] for p in res.points]
 

@@ -10,6 +10,7 @@ COPY shopsense shopsense
 COPY data/catalog.jsonl.gz data/extracted.jsonl.gz data/groups.json data/
 COPY data/index data/index
 COPY data/price_history data/price_history
+COPY data/audit data/audit
 # Hugging Face Spaces expects 7860; override PORT elsewhere (Render, Fly, Cloud Run)
 ENV PORT=7860
 EXPOSE 7860
