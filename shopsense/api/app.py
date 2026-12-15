@@ -115,6 +115,24 @@ def product(uid: str):
         raise HTTPException(404, "unknown product")
 
 
+AUDIT = Path("data/audit")
+
+
+@app.get("/audit")
+def audit_index():
+    if not (AUDIT / "index.html").exists():
+        raise HTTPException(404, "no audits yet: python -m shopsense.audit")
+    return FileResponse(AUDIT / "index.html")
+
+
+@app.get("/audit/{store}")
+def audit_report(store: str):
+    page = AUDIT / f"{store}.html"
+    if not store.isalnum() or not page.exists():
+        raise HTTPException(404, "unknown store")
+    return FileResponse(page)
+
+
 @app.get("/")
 def ui():
     return FileResponse(Path(__file__).parent / "static" / "index.html")

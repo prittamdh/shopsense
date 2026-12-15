@@ -57,12 +57,15 @@ jobs:
       - name: Group duplicate listings (rules + vectors + LLM check of ambiguous pairs)
         if: always()
         run: python -m shopsense.match --llm
+      - name: Catalog health reports per store
+        if: always()
+        run: python -m shopsense.audit
       - name: Commit
         if: always()
         run: |
           git config user.name "shopsense-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/extracted.jsonl.gz data/extract_report.json data/index data/groups.json 2>/dev/null || true
+          git add data/extracted.jsonl.gz data/extract_report.json data/index data/groups.json data/audit 2>/dev/null || true
           git diff --cached --quiet || git commit -m "data: extract $(date -u +%Y-%m-%d)"
           git pull --rebase -q && git push
       - name: Redeploy the live demo (Render deploy hook)

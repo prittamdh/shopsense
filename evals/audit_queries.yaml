@@ -1,0 +1,16 @@
+# Shopper queries used by the catalog health report's search test (python -m shopsense.audit).
+# Same `expect` format as golden.yaml; each store is only tested on categories it sells.
+# The golden.yaml queries are added automatically; these add everyday and Hinglish phrasing.
+queries:
+  - {q: "gym ke liye earbuds",                         expect: {category: [tws_earbuds, neckband], text: "gym|sport|sweat|workout|ipx|run"}}
+  - {q: "bass wale earbuds 1500 tak",                   expect: {category: [tws_earbuds], max_price: 1500, text: "bass"}}
+  - {q: "calling wali smartwatch 3000 ke andar",        expect: {category: [smartwatch], bt_calling: true, max_price: 3000}}
+  - {q: "lambi battery wala neckband",                  expect: {category: [neckband], min_battery_hours: 30}}
+  - {q: "earbuds jo pani mein kharab na ho",            expect: {category: [tws_earbuds], text: "ipx|water"}}
+  - {q: "office calls ke liye earbuds",                 expect: {category: [tws_earbuds, neckband, headphones], text: "call|enc|mic"}}
+  - {q: "earbuds that stay in while running",           expect: {category: [tws_earbuds, neckband], text: "sport|gym|run|ear ?hook|secure|wing|sweat|ipx"}}
+  - {q: "loud speaker for a house party",               expect: {category: [speaker], min_output_watts: 20}}
+  - {q: "watch to track my morning walk",               expect: {category: [smartwatch, fitness_band], text: "step|walk|sport|fitness|activity|health"}}
+  - {q: "fast charging power bank for travel",          expect: {category: [power_bank], text: "fast|pd|w\\b|watt|qc"}}
+  - {q: "headphones for long flights",                  expect: {category: [headphones, tws_earbuds], anc: true}}
+  - {q: "charger for my iphone",                        expect: {category: [charger, cable], text: "iphone|type-?c|usb-?c|pd|lightning"}}

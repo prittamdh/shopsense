@@ -1,0 +1,156 @@
+{
+ "id": "noise",
+ "name": "Noise",
+ "base_url": "https://www.gonoise.com",
+ "date": "2026-12-15",
+ "checks": {
+  "products": 903,
+  "categories": {
+   "smartwatch": 433,
+   "tws_earbuds": 265,
+   "watch_strap": 59,
+   "neckband": 26,
+   "headphones": 24,
+   "other": 18,
+   "power_bank": 18,
+   "cable": 18,
+   "charger": 12,
+   "speaker": 8,
+   "soundbar": 8,
+   "fitness_band": 4,
+   "usb_hub": 3,
+   "wired_earphones": 3,
+   "smart_glasses": 2,
+   "gaming_accessory": 1,
+   "smart_ring": 1
+  },
+  "no_category": {
+   "count": 25,
+   "pct": 2.8,
+   "examples": [
+    "Noise Sound Master 2 Wireless Speaker",
+    "Halo 2 Limited Edition & Buds N1 Combo",
+    "Noise REP Charger",
+    "Noise 18 MM Metal Strap for Diva Araya Smartwatch"
+   ]
+  },
+  "fragmented_categories": [
+   [
+    "tws_earbuds",
+    {
+     "Wireless Earbuds": 255,
+     "Wireless Earphones": 8,
+     "Collections": 1,
+     "Noise Labs": 1
+    }
+   ],
+   [
+    "cable",
+    {
+     "Power Series": 10,
+     "Smart Watch Chargers": 4,
+     "(blank)": 2,
+     "Cable": 2
+    }
+   ],
+   [
+    "charger",
+    {
+     "Power Series": 9,
+     "Smart Watch Chargers": 2,
+     "(blank)": 1
+    }
+   ]
+  ],
+  "thin_description": {
+   "count": 193,
+   "pct": 21.4
+  },
+  "no_image": {
+   "count": 68,
+   "pct": 7.5
+  },
+  "long_titles": {
+   "count": 23,
+   "pct": 2.5,
+   "examples": [
+    "Noise Aura Buds in-Ear Truly Wireless Earbuds with 60H of Playtime, Quad Mic with ENC, Dual Device Pairing, Instacharge (10 min = 150 min), 12mm Polymer Composite Driver, BT v5.3",
+    "Noise Buds VS402 in-Ear Truly Wireless Earbuds with 50H of Playtime, Low Latency, Quad Mic with ENC, Instacharge (10 min = 120 min), 10mm Driver, BT v5.3, Breathing LED Lights"
+   ]
+  },
+  "hidden_specs": {
+   "found_by_ai": 1717,
+   "not_filterable": 1143,
+   "pct": 66.6,
+   "by_spec": {
+    "screen size": 292,
+    "driver size": 178,
+    "battery life": 175,
+    "display type": 128,
+    "Bluetooth calling": 83,
+    "battery days": 82
+   }
+  },
+  "missing_specs": {
+   "battery days": 274,
+   "Bluetooth version": 228,
+   "water resistance": 212,
+   "display type": 177,
+   "driver size": 129,
+   "screen size": 120
+  },
+  "duplicates": {
+   "groups": 192,
+   "extra_listings": 410,
+   "pct": 45.4,
+   "examples": [
+    {
+     "count": 11,
+     "titles": [
+      "Noise Buds N1 Truly Wireless Earbuds",
+      "Buds N1 Truly Wireless Earbuds- Deal",
+      "Noise Buds N1 Truly Wireless Earbuds - Ice Blue"
+     ]
+    },
+    {
+     "count": 9,
+     "titles": [
+      "Noise ColorFit Pulse Grand 3 Smart Watch",
+      "Noise ColorFit Pulse Grand 3 Smart Watch - Black",
+      "Noise ColorFit Pulse Grand 3 Smart Watch - BLue Tokai"
+     ]
+    },
+    {
+     "count": 9,
+     "titles": [
+      "NoiseFit Halo Smartwatch",
+      "NoiseFit Halo Smartwatch Super Savers",
+      "NoiseFit Halo Smartwatch - Aditya Birla"
+     ]
+    },
+    {
+     "count": 8,
+     "titles": [
+      "Noise Buds VS102 Truly Wireless Earbuds",
+      "Noise Buds VS102 Truly Wireless Earbuds - Deal",
+      "Noise Buds VS102 Truly Wireless Earbuds - Jet Black"
+     ]
+    },
+    {
+     "count": 8,
+     "titles": [
+      "NoiseFit Halo Plus Smartwatch",
+      "NoiseFit Halo Plus Metallic Smartwatch",
+      "NoiseFit Halo Plus Smartwatch Super Savers"
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 293,
+   "pct": 32.4,
+   "feed_hides_stock": false
+  },
+  "score": 62
+ }
+}

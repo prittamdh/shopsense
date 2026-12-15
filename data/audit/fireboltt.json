@@ -1,0 +1,121 @@
+{
+ "id": "fireboltt",
+ "name": "Fire-Boltt",
+ "base_url": "https://www.fireboltt.com",
+ "date": "2026-12-15",
+ "checks": {
+  "products": 278,
+  "categories": {
+   "smartwatch": 214,
+   "tws_earbuds": 51,
+   "watch_strap": 8,
+   "smart_glasses": 5
+  },
+  "no_category": {
+   "count": 56,
+   "pct": 20.1,
+   "examples": [
+    "FirePods Aero Clip- Sandstone Beige",
+    "FirePods Aero Clip- Lilac Bloom",
+    "FirePods Aero Clip- Midnight Black",
+    "FirePods Aero Shadow- Arctic White"
+   ]
+  },
+  "fragmented_categories": [
+   [
+    "watch_strap",
+    {
+     "(blank)": 5,
+     "Accessories": 2,
+     "Smart Watch": 1
+    }
+   ]
+  ],
+  "thin_description": {
+   "count": 28,
+   "pct": 10.1
+  },
+  "no_image": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "long_titles": {
+   "count": 0,
+   "pct": 0.0,
+   "examples": []
+  },
+  "hidden_specs": {
+   "found_by_ai": 623,
+   "not_filterable": 307,
+   "pct": 49.3,
+   "by_spec": {
+    "screen size": 174,
+    "battery life": 51,
+    "display type": 39,
+    "Bluetooth version": 28,
+    "Bluetooth calling": 15
+   }
+  },
+  "missing_specs": {
+   "battery days": 214,
+   "display type": 63,
+   "water resistance": 51,
+   "driver size": 51,
+   "Bluetooth version": 23,
+   "screen size": 2
+  },
+  "duplicates": {
+   "groups": 43,
+   "extra_listings": 210,
+   "pct": 75.5,
+   "examples": [
+    {
+     "count": 19,
+     "titles": [
+      "Glitz - Gold",
+      "Glitz - Black",
+      "Glitz - Onyx Gold"
+     ]
+    },
+    {
+     "count": 15,
+     "titles": [
+      "Brillia Pro - Gold SS",
+      "Brillia Pro - Gold Mesh",
+      "Brillia Pro - Silver SS"
+     ]
+    },
+    {
+     "count": 12,
+     "titles": [
+      "Ninja Blaze - Onyx Gold",
+      "Ninja Blaze - Onyx Black",
+      "Ninja Blaze - Rose Quartz"
+     ]
+    },
+    {
+     "count": 12,
+     "titles": [
+      "Ninja Ring Amoled - Wine",
+      "Ninja Ring Amoled - Ash Grey",
+      "Ninja Ring Amoled - Hot Pink"
+     ]
+    },
+    {
+     "count": 11,
+     "titles": [
+      "Legacy Nova Mist Jade",
+      "Legacy Nova Earth Brown",
+      "Legacy Nova Midnight Black"
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 278,
+   "pct": 100.0,
+   "feed_hides_stock": true
+  },
+  "score": 66
+ }
+}

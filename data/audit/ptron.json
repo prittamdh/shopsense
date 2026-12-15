@@ -1,0 +1,185 @@
+{
+ "id": "ptron",
+ "name": "pTron",
+ "base_url": "https://www.ptron.in",
+ "date": "2026-12-15",
+ "checks": {
+  "products": 1335,
+  "categories": {
+   "tws_earbuds": 423,
+   "smartwatch": 151,
+   "neckband": 147,
+   "speaker": 135,
+   "cable": 109,
+   "wired_earphones": 76,
+   "power_bank": 74,
+   "charger": 64,
+   "other": 41,
+   "headphones": 39,
+   "soundbar": 25,
+   "car_accessory": 16,
+   "gaming_accessory": 6,
+   "microphone": 6,
+   "fitness_band": 5,
+   "usb_hub": 5,
+   "watch_strap": 4,
+   "smart_glasses": 4,
+   "mouse": 3,
+   "keyboard": 2
+  },
+  "no_category": {
+   "count": 1209,
+   "pct": 90.6,
+   "examples": [
+    "pTron Funk Duet v1 Mini 8W Wireless Speaker with Enchanting Sound, 8Hr",
+    "pTron Avento Plus In-Ear Wireless Headphones with Mic, 10mm Drivers, I",
+    "pTron Bullet Zip Mini 52.5W Car Charger with Dual Output, Super VOOC/V",
+    "pTron Bullet Zip Mini 42.5W Car Charger with Dual Output, Super VOOC/V"
+   ]
+  },
+  "fragmented_categories": [
+   [
+    "tws_earbuds",
+    {
+     "(blank)": 404,
+     "True wireless Earbuds": 11,
+     "Bluetooth Headset": 2,
+     "Bluetooth Headsets": 2,
+     "Combo Offers": 1,
+     "True Wireless Earbuds": 1,
+     "140317774": 1,
+     "Bluetooth headphones": 1
+    }
+   ],
+   [
+    "neckband",
+    {
+     "(blank)": 119,
+     "Neckband Earphones": 10,
+     "Bluetooth Headsets": 8,
+     "Bluetooth Headphones": 6,
+     "Bluetooth Headset": 2,
+     "combo offers": 1,
+     "Combo Offers": 1
+    }
+   ],
+   [
+    "cable",
+    {
+     "(blank)": 83,
+     "PTron Cables": 17,
+     "Chargers & Cables": 7,
+     "Micro USB Cable": 1,
+     "Combo Offer": 1
+    }
+   ],
+   [
+    "wired_earphones",
+    {
+     "(blank)": 51,
+     "Wired Headsets": 16,
+     "Combo Offers": 7,
+     "Wired Headphone": 2
+    }
+   ],
+   [
+    "power_bank",
+    {
+     "(blank)": 69,
+     "PTron Power Banks": 3,
+     "Chargers & Cables": 2
+    }
+   ]
+  ],
+  "thin_description": {
+   "count": 4,
+   "pct": 0.3
+  },
+  "no_image": {
+   "count": 45,
+   "pct": 3.4
+  },
+  "long_titles": {
+   "count": 1044,
+   "pct": 78.2,
+   "examples": [
+    "pTron Zenbuds Pro1 Max ANC Earbuds with 30dB Active Noise Cancellation, 80Hrs Playtime, Quad Mic ENC Calls, 13mm Deep Bass Drivers, Bluetooth 5.3 Wireless Headphones, Type-C Fast Charging &amp; IPX5 Water Resistant (White)",
+    "pTron Zenbuds Pro1 Max ANC Earbuds with 30dB Active Noise Cancellation, 80Hrs Playtime, Quad Mic ENC Calls, 13mm Deep Bass Drivers, Bluetooth 5.3 Wireless Headphones, Type-C Fast Charging &amp; IPX5 Water Resistant (Black)"
+   ]
+  },
+  "hidden_specs": {
+   "found_by_ai": 3341,
+   "not_filterable": 3285,
+   "pct": 98.3,
+   "by_spec": {
+    "battery life": 711,
+    "driver size": 554,
+    "Bluetooth version": 543,
+    "water resistance": 486,
+    "wattage": 292,
+    "battery days": 154
+   }
+  },
+  "missing_specs": {
+   "water resistance": 219,
+   "driver size": 55,
+   "battery life": 33,
+   "display type": 20,
+   "Bluetooth version": 12,
+   "wattage": 6
+  },
+  "duplicates": {
+   "groups": 306,
+   "extra_listings": 616,
+   "pct": 46.1,
+   "examples": [
+    {
+     "count": 14,
+     "titles": [
+      "pTron Bassbuds Joy in-Ear Wireless Earbuds, Immersive Sound, 32Hrs Playtime, Clear Calls TWS Earbuds, Bluetooth V5.1 Headphone, Type-C Fast Charging, Voice Assist & IPX4 Water Resistant (Grey)",
+      "pTron Bassbuds Joy in-Ear Wireless Earbuds, Immersive Sound, 32Hrs Playtime, Clear Calls TWS Earbuds, Bluetooth V5.1 Headphone, Type-C Fast Charging, Voice Assist & IPX4 Water Resistant (Pink)",
+      "pTron Bassbuds Joy in-Ear Wireless Earbuds, Immersive Sound, 32Hrs Playtime, Clear Calls TWS Earbuds, Bluetooth V5.1 Headphone, Type-C Fast Charging, Voice Assist & IPX4 Water Resistant (Blue)"
+     ]
+    },
+    {
+     "count": 13,
+     "titles": [
+      "pTron Basspods P81 in-Ear Wireless Earbuds, Pristine Sound, 32Hrs Playtime, Clear Calls TWS Earbuds, Bluetooth V5.1 Headphone, Type-C Fast Charging, Voice Assist & IPX4 Water Resistant (Blue)",
+      "pTron Basspods P81 in-Ear Wireless Earbuds, Pristine Sound, 32Hrs Playtime, Clear Calls TWS Earbuds, Bluetooth V5.1 Headphone, Type-C Fast Charging, Voice Assist & IPX4 Water Resistant (Grey)",
+      "pTron Basspods P81 in-Ear Wireless Earbuds, Pristine Sound, 32Hrs Playtime, Clear Calls TWS Earbuds, Bluetooth V5.1 Headphone, Type-C Fast Charging, Voice Assist & IPX4 Water Resistant (Pink)"
+     ]
+    },
+    {
+     "count": 10,
+     "titles": [
+      "pTron Reflect MaxPro 2.01 inch Square Dial Smartwatch, Full Touch Display, Bluetooth Calling, Functional Crown, 600 NITS, 100+ Watch Faces, HR, SpO2, 5 Days Battery Life & IP68 (Pink)",
+      "pTron Reflect MaxPro 2.01 inch Square Dial Smartwatch, Full Touch Display, Bluetooth Calling, Functional Crown, 600 NITS, 100+ Watch Faces, HR, SpO2, 5 Days Battery Life & IP68 (Blue)",
+      "pTron Reflect MaxPro 2.01 inch Square Dial Smartwatch, Full Touch Display, Bluetooth Calling, Functional Crown, 600 NITS, 100+ Watch Faces, HR, SpO2, 5 Days Battery Life & IP68 (Gold)"
+     ]
+    },
+    {
+     "count": 10,
+     "titles": [
+      "pTron Bassbuds Air In-Ear TWS Earbuds with 13mm Driver for Immersive Sound, 32Hrs Playtime, Clear Calls, Bluetooth V5.1, Touch Control, TypeC Fast Charging, Voice Assist & IPX4 Water Resistant (Blue)",
+      "pTron Bassbuds Air In-Ear TWS Earbuds with 13mm Driver for Immersive Sound, 32Hrs Playtime, Clear Calls, Bluetooth V5.1, Touch Control, TypeC Fast Charging, Voice Assist & IPX4 Water Resistant (Grey)",
+      "pTron Bassbuds Air In-Ear TWS Earbuds with 13mm Driver for Immersive Sound, 32Hrs Playtime, Clear Calls, Bluetooth V5.1, Touch Control, TypeC Fast Charging, Voice Assist & IPX4 Water Resistant (White)"
+     ]
+    },
+    {
+     "count": 8,
+     "titles": [
+      "pTron Bassbuds Astra in-Ear TWS Earbuds w/Stereo Sound, 34Hrs Playtime, Stereo Calls, Custom EQ, Mobile App, BTv5.3 Headphones, Touch Control, Voice Assistant, Type C Charging & IPX4 (Navy Blue)",
+      "pTron Bassbuds Astra In-Ear TWS Earbuds with Stereo Sound, 34Hrs Playtime, Stereo Calls, Bluetooth V5.3 Headphones with Quick Pairing, Touch Control, Voice Assistant, Type C Charging & IPX4 (Grey)",
+      "pTron Bassbuds Astra in-Ear TWS Earbuds w/Stereo Sound, 34Hrs Playtime, Stereo Calls, Custom EQ, Mobile App, BTv5.3 Headphones, Touch Control, Voice Assistant, Type C Charging & IPX4 (Lilac Blush)"
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 746,
+   "pct": 55.9,
+   "feed_hides_stock": false
+  },
+  "score": 29
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "id": "boult",
+ "name": "Boult",
+ "base_url": "https://www.boultaudio.com",
+ "date": "2026-12-15",
+ "checks": {
+  "products": 367,
+  "categories": {
+   "tws_earbuds": 169,
+   "smartwatch": 114,
+   "headphones": 23,
+   "speaker": 17,
+   "power_bank": 15,
+   "soundbar": 10,
+   "neckband": 8,
+   "wired_earphones": 6,
+   "cable": 3,
+   "watch_strap": 2
+  },
+  "no_category": {
+   "count": 200,
+   "pct": 54.5,
+   "examples": [
+    "Mustang WiredX",
+    "Mustang® Buzz Wired Earphone",
+    "Flex",
+    "Earl Ivory White_._"
+   ]
+  },
+  "fragmented_categories": [
+   [
+    "cable",
+    {
+     "C-Type Cable": 1,
+     "USB Cable": 1,
+     "(blank)": 1
+    }
+   ]
+  ],
+  "thin_description": {
+   "count": 18,
+   "pct": 4.9
+  },
+  "no_image": {
+   "count": 5,
+   "pct": 1.4
+  },
+  "long_titles": {
+   "count": 0,
+   "pct": 0.0,
+   "examples": []
+  },
+  "hidden_specs": {
+   "found_by_ai": 956,
+   "not_filterable": 739,
+   "pct": 77.3,
+   "by_spec": {
+    "battery life": 202,
+    "driver size": 157,
+    "screen size": 80,
+    "display type": 74,
+    "Bluetooth calling": 59,
+    "Bluetooth version": 47
+   }
+  },
+  "missing_specs": {
+   "Bluetooth version": 148,
+   "water resistance": 112,
+   "battery days": 98,
+   "driver size": 43,
+   "screen size": 34,
+   "battery life": 11
+  },
+  "duplicates": {
+   "groups": 58,
+   "extra_listings": 197,
+   "pct": 53.7,
+   "examples": [
+    {
+     "count": 15,
+     "titles": [
+      "Earl Ivory White",
+      "Earl Ivory White..",
+      "Earl Sapphire Blue"
+     ]
+    },
+    {
+     "count": 10,
+     "titles": [
+      "Mustang® Official Collab Fort Apex Orange..",
+      "Mustang® Official Collab Fort Apex Orange_..",
+      "Mustang® Official Collab Fort Apex Orange_._"
+     ]
+    },
+    {
+     "count": 10,
+     "titles": [
+      "Mustang® Official Collab - Sprint Mach Yellow",
+      "Mustang® Official Collab - Sprint Nitro Green",
+      "Mustang® Official Collab - Sprint Mach Yellow..."
+     ]
+    },
+    {
+     "count": 10,
+     "titles": [
+      "Raven Ice Mint",
+      "Raven Champagne",
+      "Tenet Neon Green"
+     ]
+    },
+    {
+     "count": 9,
+     "titles": [
+      "Tuff Hawk",
+      "Tuff Hawk..."
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 74,
+   "pct": 20.2,
+   "feed_hides_stock": false
+  },
+  "score": 51
+ }
+}

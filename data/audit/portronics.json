@@ -1,0 +1,179 @@
+{
+ "id": "portronics",
+ "name": "Portronics",
+ "base_url": "https://www.portronics.com",
+ "date": "2026-12-15",
+ "checks": {
+  "products": 792,
+  "categories": {
+   "other": 161,
+   "charger": 113,
+   "cable": 90,
+   "car_accessory": 78,
+   "speaker": 69,
+   "mouse": 49,
+   "usb_hub": 41,
+   "power_bank": 31,
+   "tws_earbuds": 25,
+   "keyboard": 25,
+   "neckband": 22,
+   "soundbar": 21,
+   "projector": 18,
+   "wired_earphones": 16,
+   "gaming_accessory": 14,
+   "headphones": 10,
+   "microphone": 9
+  },
+  "no_category": {
+   "count": 27,
+   "pct": 3.4,
+   "examples": [
+    "Clipsy",
+    "Doze",
+    "Fyron",
+    "Phoni"
+   ]
+  },
+  "fragmented_categories": [
+   [
+    "charger",
+    {
+     "Adaptor": 50,
+     "Extension Board": 24,
+     "Wireless Charger": 18,
+     "Car Charger": 11,
+     "(blank)": 5,
+     "cable": 2,
+     "Electronics": 2,
+     "Simple": 1
+    }
+   ],
+   [
+    "car_accessory",
+    {
+     "Tyre Inflator": 24,
+     "Car Mobile Holder": 18,
+     "Car Charger": 13,
+     "Mobile Holder": 7,
+     "Car Bluetooth": 6,
+     "Bike Mobile Holder": 5,
+     "Car Bluetooth + Charger": 2,
+     "Washer Gun": 1,
+     "Cool Humidifier": 1,
+     "Portable Fan": 1
+    }
+   ],
+   [
+    "speaker",
+    {
+     "Portable Speaker": 38,
+     "Party Speaker": 13,
+     "party Speakers": 5,
+     "Conference Speakers": 4,
+     "Portable Fan": 3,
+     "USB Speaker": 2,
+     "Speakers": 2,
+     "Wireless Charger": 1,
+     "Projector": 1
+    }
+   ],
+   [
+    "mouse",
+    {
+     "Wireless Mouse": 41,
+     "Wired Mouse": 7,
+     "Mouse Pad": 1
+    }
+   ],
+   [
+    "keyboard",
+    {
+     "Keyboard & Mouse Combo": 12,
+     "Keyboard": 9,
+     "Wired Keyboard": 3,
+     "(blank)": 1
+    }
+   ]
+  ],
+  "thin_description": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "no_image": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "long_titles": {
+   "count": 0,
+   "pct": 0.0,
+   "examples": []
+  },
+  "hidden_specs": {
+   "found_by_ai": 485,
+   "not_filterable": 334,
+   "pct": 68.9,
+   "by_spec": {
+    "wattage": 164,
+    "battery life": 92,
+    "driver size": 38,
+    "capacity (mAh)": 21,
+    "water resistance": 18,
+    "noise cancellation": 1
+   }
+  },
+  "missing_specs": {
+   "water resistance": 88,
+   "wattage": 22,
+   "battery life": 20,
+   "driver size": 12,
+   "Bluetooth version": 6,
+   "capacity (mAh)": 1
+  },
+  "duplicates": {
+   "groups": 6,
+   "extra_listings": 6,
+   "pct": 0.8,
+   "examples": [
+    {
+     "count": 2,
+     "titles": [
+      "Comfipad",
+      "Comfipad Space"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "Adapto 20C"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "Adapto 20B"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "Lithius Cell - AA USB-C Rechargeable Lithium-ion Battery",
+      "Lithius Cell - AAA USB-C Rechargeable Lithium-ion Battery"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "HUE X - Type C To Type C 60W 1M, Black+Red",
+      "HUE X - Type C To Type C 60W 1M, White+Blue"
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 147,
+   "pct": 18.6,
+   "feed_hides_stock": false
+  },
+  "score": 82
+ }
+}

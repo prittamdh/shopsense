@@ -1,0 +1,152 @@
+{
+ "id": "boat",
+ "name": "boAt",
+ "base_url": "https://www.boat-lifestyle.com",
+ "date": "2026-12-15",
+ "checks": {
+  "products": 1050,
+  "categories": {
+   "tws_earbuds": 217,
+   "smartwatch": 195,
+   "speaker": 136,
+   "soundbar": 134,
+   "neckband": 83,
+   "headphones": 75,
+   "cable": 58,
+   "wired_earphones": 46,
+   "power_bank": 45,
+   "charger": 27,
+   "car_accessory": 12,
+   "smart_ring": 7,
+   "other": 6,
+   "projector": 4,
+   "watch_strap": 4,
+   "usb_hub": 1
+  },
+  "no_category": {
+   "count": 15,
+   "pct": 1.4,
+   "examples": [
+    "boAt Rockerz 480 Deal Stock | Wireless Headphone with BEAST™ Mode, Bla",
+    "boAt Stone 900 Deal Stock | 80W Bluetooth Speaker with TWS, RGB LED Li",
+    "boAt Stone 1800 Plus Deal Stock | 120W Bluetooth Speaker with Bass Boo",
+    "boAt Stone R  Deal Stock | 20W Bluetooth Speaker with RGB, TWS & 8H Pl"
+   ]
+  },
+  "fragmented_categories": [
+   [
+    "speaker",
+    {
+     "Speakers": 104,
+     "partypal": 29,
+     "(blank)": 3
+    }
+   ],
+   [
+    "neckband",
+    {
+     "Rockerz In-Ear": 79,
+     "(blank)": 3,
+     "Rockerz": 1
+    }
+   ],
+   [
+    "headphones",
+    {
+     "Rockerz": 65,
+     "BH-onear": 7,
+     "(blank)": 3
+    }
+   ]
+  ],
+  "thin_description": {
+   "count": 476,
+   "pct": 45.3
+  },
+  "no_image": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "long_titles": {
+   "count": 842,
+   "pct": 80.2,
+   "examples": [
+    "boAt Nirvana Ivy | Wireless Earbuds, 50 Hours Playback, 50dB ANC, 360 Spatial Audio with Head Tracking, App Support, Adaptive EQ powered by Mimi, Google fast pair, ASAP Charge,  boAt Signature Sound",
+    "boAt Wave Prime 47 | Fitness Smartwatch with Sedentary Reminders, 550 Nits Brightness, 1.69\" (4.29cm) HD display, Full Charge in 30 Mins, 100+ Custom Watch Faces, Blood Oxygen Monitor"
+   ]
+  },
+  "hidden_specs": {
+   "found_by_ai": 1907,
+   "not_filterable": 1752,
+   "pct": 91.9,
+   "by_spec": {
+    "battery life": 444,
+    "wattage": 322,
+    "driver size": 205,
+    "screen size": 173,
+    "water resistance": 152,
+    "Bluetooth calling": 121
+   }
+  },
+  "missing_specs": {
+   "water resistance": 284,
+   "Bluetooth version": 229,
+   "driver size": 170,
+   "battery days": 143,
+   "battery life": 60,
+   "display type": 40
+  },
+  "duplicates": {
+   "groups": 42,
+   "extra_listings": 47,
+   "pct": 4.5,
+   "examples": [
+    {
+     "count": 4,
+     "titles": [
+      "boAt Airdopes 131 | Wireless Earbuds with upto 60 Hours Playback, 13mm Drivers, IWP Technology, 650mAh Charging Case",
+      "boAt Airdopes 131 | Wireless Earbuds Wonder Woman DC Edition Earbuds With 13 mm Drivers, 650mAh Pocket Friendly Charging Case",
+      "boAt Airdopes 131 Deal Stock | TWS Earbuds with upto 60 Hours Playback, 13mm Drivers, IWP Technology, 650mAh Charging Case ki"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "boAt Airdopes 161 | Wireless Earbuds with Massive Playback of upto 40 Hours, IPX5 Water & Sweat Resistance, IWP Technology, Type C Interface",
+      "boAt Airdopes 161  Deal Stock | TWS Earbuds with Massive Playback of upto 40 Hours, IPX5 Water & Sweat Resistance, IWP Technology, Type C Interface",
+      "boAt Airdopes 161 (Metallic) | Wireless Earbuds with Massive Playback of upto 50 Hours, IPX4 Water & Sweat Resistance, IWP Technology, Type C Interface"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "boAt Nirvana Ion ANC | Wireless Earbuds with Active Noise Cancellation, ENx™ Technology, 120 Hours Playback and 100K Crest AI Units",
+      "boAt Nirvana Ion ANC Limited Edition | Wireless Earbuds with Active Noise Cancellation, ENx™ Technology, 120 Hours Playback, BEAST™ Mode",
+      "boAt Nirvana ION ANC Limited Edition | Bluetooth Earbuds with Active Noise Cancellation, ENx™ Technology, 120 Hours Playback, BEAST™ Mode"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "Bassheads 225 | Wired Earphone with Carry Case, Passive Noise Cancellation, Super Extra Bass",
+      "Bassheads 225 | Wired Earphone with 10mm Driver, Passive Noise Cancellation, Hands-free communication, Super Extra Bass",
+      "Bassheads 225 | Wired Earphone having 10mm Driver, Passive Noise Cancellation, Polished Metal Design, Hands-free communication"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "boAt Rockerz 480 | Wireless Headphone with BEAST™ Mode, Blazing RGB Lights with 6 Modes, 40mm Drivers, Bluetooth v5.3",
+      "boAt Rockerz 480 Deal Stock | Wireless Headphone with BEAST™ Mode, Blazing RGB Lights with 6 Modes, 40mm Drivers, Bluetooth v5.3"
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 679,
+   "pct": 64.7,
+   "feed_hides_stock": false
+  },
+  "score": 61
+ }
+}

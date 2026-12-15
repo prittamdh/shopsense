@@ -1,0 +1,43 @@
+name: audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      stores: {description: "Space-separated store ids (blank = all)", required: false}
+
+permissions:
+  contents: write
+
+concurrency: data-write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: .cache/fastembed
+          key: fastembed-${{ github.run_id }}
+          restore-keys: |
+            fastembed-
+            llm-cache-
+      - name: Catalog health reports
+        run: python -m shopsense.audit ${{ inputs.stores && format('--stores {0}', inputs.stores) || '' }} | tee audit.log
+      - run: '{ echo "## Catalog health"; echo; echo "\`\`\`"; cat audit.log; echo "\`\`\`"; } >> "$GITHUB_STEP_SUMMARY"'
+      - name: Commit
+        run: |
+          git config user.name "shopsense-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audit
+          git diff --cached --quiet || git commit -m "audit: $(date -u +%Y-%m-%d)"
+          git pull --rebase -q && git push
+      - name: Redeploy the live demo
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK" > /dev/null; fi

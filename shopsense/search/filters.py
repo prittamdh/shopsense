@@ -71,6 +71,10 @@ def parse_price(query: str) -> tuple[str, SearchFilters]:
     if m:
         f.max_price = _amount(m[1], m[2])
         q = q[:m.start()] + q[m.end():]
+    m = m or re.search(rf"{_NUM}\s*(?:tak|tk|ke andar|ke under|se kam|ke niche|max)\b", q, re.I)  # Hinglish
+    if m and f.max_price is None:
+        f.max_price = _amount(m[1], m[2])
+        q = q[:m.start()] + q[m.end():]
     m = re.search(rf"(?:above|over|more than|>)\s*{_NUM}", q, re.I)
     if m:
         f.min_price = _amount(m[1], m[2])
