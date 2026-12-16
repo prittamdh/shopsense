@@ -127,7 +127,9 @@ class Gemini:
 # Prefer current free-endpoint text models (build.nvidia.com, Dec 2026); fast ones first.
 NVIDIA_PREFERENCE = [r"nemotron-3\.5-lightning", r"glm-5.*flash", r"minimax-m3.*flash", r"nemotron-3\.5-bolt",
                      r"nemotron-3-ultra", r"kimi-k3", r"llama-3\.3-70b-instruct", r"qwen.*instruct"]
-MISTRAL_PREFERENCE = [r"^mistral-medium-latest$", r"^mistral-small-latest$", r"^mistral-large-latest$", r"^mistral-(medium|small)"]
+# Free-plan limits (admin.mistral.ai → Rate limits, Dec 2026): mistral-large-2512 gets 250k tokens/min,
+# medium/small only 20k (two of our batches a minute), so the dated large model goes first.
+MISTRAL_PREFERENCE = [r"^mistral-large-\d{4}$", r"^mistral-large-latest$", r"^mistral-medium-latest$", r"^mistral-small-latest$"]
 GROQ_PREFERENCE = [r"llama-?4.*maverick", r"llama-3\.3-70b", r"gpt-oss-120b", r"qwen.*32b", r"llama.*70b"]
 
 
