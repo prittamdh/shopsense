@@ -55,9 +55,10 @@ def render(a: dict, demo_url: str = "") -> str:
     if s and s.get("queries"):
         k, ss = s["summary"]["keyword"], s["summary"]["shopsense"]
         out.append(f"<h2>How shoppers' searches go</h2><p>We ran {s['queries']} everyday shopper queries, including Hinglish "
-                   "ones, against this catalog two ways: a keyword search like a default store search, and ShopSense's "
-                   "AI search over the same products.</p><div class='tiles'>"
-                   + _tile(f"{k['zero_results_pct']}%", "of queries get zero results with keyword search", _cls(k["zero_results_pct"], 20, 40))
+                   "ones, against this catalog two ways: a simulated keyword search (every word must match, the way basic "
+                   "store search works) and ShopSense's AI search over the same products. The baseline is a simulation, "
+                   "not this store's live search, which may use a search app.</p><div class='tiles'>"
+                   + _tile(f"{k['zero_results_pct']}%", "of queries get zero results (simulated keyword search)", _cls(k["zero_results_pct"], 20, 40))
                    + _tile(f"{k['useful_pct']}%", "get at least one right product (keyword)", _cls(100 - k["useful_pct"], 30, 50))
                    + _tile(f"{ss['useful_pct']}%", "get at least one right product (AI search)", _cls(100 - ss["useful_pct"], 30, 50))
                    + _tile(f"{k['precision@5']:.2f} → {ss['precision@5']:.2f}", "precision@5, keyword → AI search")
