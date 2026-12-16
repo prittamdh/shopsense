@@ -2,25 +2,26 @@
  "id": "boat",
  "name": "boAt",
  "base_url": "https://www.boat-lifestyle.com",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "checks": {
-  "products": 1050,
+  "products": 1057,
   "categories": {
    "tws_earbuds": 217,
    "smartwatch": 195,
-   "speaker": 136,
+   "speaker": 137,
    "soundbar": 134,
    "neckband": 83,
-   "headphones": 75,
-   "cable": 58,
+   "headphones": 76,
+   "cable": 59,
    "wired_earphones": 46,
    "power_bank": 45,
-   "charger": 27,
+   "charger": 28,
    "car_accessory": 12,
    "smart_ring": 7,
    "other": 6,
    "projector": 4,
    "watch_strap": 4,
+   "unknown": 3,
    "usb_hub": 1
   },
   "no_category": {
@@ -37,7 +38,7 @@
    [
     "speaker",
     {
-     "Speakers": 104,
+     "Speakers": 105,
      "partypal": 29,
      "(blank)": 3
     }
@@ -53,22 +54,22 @@
    [
     "headphones",
     {
-     "Rockerz": 65,
+     "Rockerz": 66,
      "BH-onear": 7,
      "(blank)": 3
     }
    ]
   ],
   "thin_description": {
-   "count": 476,
-   "pct": 45.3
+   "count": 483,
+   "pct": 45.7
   },
   "no_image": {
    "count": 0,
    "pct": 0.0
   },
   "long_titles": {
-   "count": 842,
+   "count": 848,
    "pct": 80.2,
    "examples": [
     "boAt Nirvana Ivy | Wireless Earbuds, 50 Hours Playback, 50dB ANC, 360 Spatial Audio with Head Tracking, App Support, Adaptive EQ powered by Mimi, Google fast pair, ASAP Charge,  boAt Signature Sound",
@@ -76,20 +77,20 @@
    ]
   },
   "hidden_specs": {
-   "found_by_ai": 1907,
-   "not_filterable": 1752,
+   "found_by_ai": 1913,
+   "not_filterable": 1758,
    "pct": 91.9,
    "by_spec": {
-    "battery life": 444,
-    "wattage": 322,
-    "driver size": 205,
+    "battery life": 446,
+    "wattage": 324,
+    "driver size": 206,
     "screen size": 173,
     "water resistance": 152,
-    "Bluetooth calling": 121
+    "Bluetooth version": 121
    }
   },
   "missing_specs": {
-   "water resistance": 284,
+   "water resistance": 285,
    "Bluetooth version": 229,
    "driver size": 170,
    "battery days": 143,
@@ -99,14 +100,14 @@
   "duplicates": {
    "groups": 42,
    "extra_listings": 47,
-   "pct": 4.5,
+   "pct": 4.4,
    "examples": [
     {
      "count": 4,
      "titles": [
       "boAt Airdopes 131 | Wireless Earbuds with upto 60 Hours Playback, 13mm Drivers, IWP Technology, 650mAh Charging Case",
-      "boAt Airdopes 131 | Wireless Earbuds Wonder Woman DC Edition Earbuds With 13 mm Drivers, 650mAh Pocket Friendly Charging Case",
-      "boAt Airdopes 131 Deal Stock | TWS Earbuds with upto 60 Hours Playback, 13mm Drivers, IWP Technology, 650mAh Charging Case ki"
+      "boAt Airdopes 131 Deal Stock | TWS Earbuds with upto 60 Hours Playback, 13mm Drivers, IWP Technology, 650mAh Charging Case ki",
+      "boAt Airdopes 131 | Wireless Earbuds Wonder Woman DC Edition Earbuds With 13 mm Drivers, 650mAh Pocket Friendly Charging Case"
      ]
     },
     {
@@ -143,10 +144,653 @@
    ]
   },
   "out_of_stock": {
-   "count": 679,
-   "pct": 64.7,
+   "count": 674,
+   "pct": 63.8,
    "feed_hides_stock": false
   },
-  "score": 61
+  "score": 60
+ },
+ "search": {
+  "queries": 35,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 34,
+    "useful_pct": 63,
+    "precision@5": 0.509
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 91,
+    "precision@5": 0.811
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Airdopes 423 ANC | Slim Design Wireless Earbuds with 35dB ANC & 50H Playtime",
+      "boAt Airdopes Prime 702 ANC | Wireless Earbuds with 48dB ANC & 50 Hours Playtime *(CREST AI Supported)"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Airdopes 161 ANC Elite | Wireless Earbuds with ANC up to 32dB, ENx™ Technology, BEAST™ Mode",
+      "boAt Airdopes 131 Elite ANC | Wireless Earbuds with ANC up to 32dB, Transparency Mode, 60 Hours Playback, ENx™ Technology"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 2,
+     "relevant": 2,
+     "top": [
+      "boAt Airdopes 413 ANC | Wireless Earbuds with Noise-Cancelling Earbuds With 10mm Drivers, ASAPTM Charge Technology, ENx™ Technology, Touch Gesture Volume Control",
+      "boAt Airdopes 411 ANC | Noise-Cancelling Earbuds with 10mm Drivers, ASAP™ Charge Technology, Up to 25dB ANC, ENx™ Technology, 17.5 Hours Playback"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Airdopes 413 ANC | Wireless Earbuds with Noise-Cancelling Earbuds With 10mm Drivers, ASAPTM Charge Technology, ENx™ Technology, Touch Gesture Volume Control",
+      "boAt Airdopes 500 ANC | Wireless Earbuds with 35dB Hybrid Active Noise Cancellation, 8mm Drivers, Quad Mics with ENx™ Technology, ASAP™ Charge"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 4,
+     "relevant": 3,
+     "top": [
+      "boAt Airdopes 170 | Wireless Bluetooth Earbuds with 13mm Drivers, Upto 50 Hours of battery life, BEAST™ Mode, Quad Mics with ENx™ Technology",
+      "boAt Airdopes 491 | Wireless Earbuds with 6mm Drivers, 50 Hours Playback, Bluetooth v5.0, 1800mAh battery"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Airdopes 170 | Wireless Bluetooth Earbuds with 13mm Drivers, Upto 50 Hours of battery life, BEAST™ Mode, Quad Mics with ENx™ Technology",
+      "boAt Airdopes 491 | Wireless Earbuds with 6mm Drivers, 50 Hours Playback, Bluetooth v5.0, 1800mAh battery"
+     ]
+    }
+   },
+   {
+    "q": "cheap wired earphones with mic under 500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Bassheads 210 | Wired Earphones with 10mm Drivers, Mic & Comfort Fit",
+      "boAt Bassheads 211 | Wired Earphones with 10mm Drivers, Mic & Glossy Comfort Fit"
+     ]
+    }
+   },
+   {
+    "q": "neckband under 1500",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Rockerz 113  Deal Stock | Wireless Neckband with ENx™ Tech, 40H Playback, Beast™ Mode, Dual Pairing",
+      "boAt Rockerz Strive | Wireless Neckband with 30H Playback, 10mm drivers & BEAST™ Mode with 60ms Latency"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Rockerz 202 | Wireless Neckband with BEAST™ Mode, ENx™ Tech, Dual Pairing & 20H Playback",
+      "boAt Rockerz 203 | Wireless Neckband with BEAST™ Mode, ENx™ Tech, Dual Pairing & 20H Playback"
+     ]
+    }
+   },
+   {
+    "q": "over ear headphones with ANC",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Rockerz Plus 450 ANC | Wireless Headphones with 40dB ANC, 80H Playback & Spatial Audio",
+      "boAt Rockerz 512 ANC | Wireless Headphones with 40dB Hybrid ANC, 80H Playback & boAt Signature Sound"
+     ]
+    }
+   },
+   {
+    "q": "wireless headphones under 2000",
+    "keyword": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "boAt Rockerz Plus 435 | Bluetooth v6.0 Wireless Headphones with 40mm Drivers, ENx™ Tech & 100H Playtime",
+      "boAt Rockerz 430 Gen 2 | Wireless Headphones with 60 Hours Playback, 50mm Drivers & BEAST™ Mode"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Rockerz Plus 440 | Best-in-Segment Wireless Headphones with Dual Drivers & 60 Hours Playback",
+      "boAt Sailor Play | Kids Wireless Headphones with 85 dB Volume Limit & 60H Playback"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with bluetooth calling under 2500",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Lunar Discovery Pro 2 | 1.39\" HD Smartwatch with Bluetooth Calling, SpO2, IP68 & 7-Day Battery",
+      "boAt Ultima Glo | AMOLED Smartwatch with Bluetooth Calling, 100+ Sports Modes & SOS"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Wave Connect | Bluetooth Calling Smartwatch with 1.69\" (4.29 cm) HD Display with Built in Alexa, 60+ Sports Modes",
+      "boAt Wave Leap Call | Premium Bluetooth Calling Smartwatch with 1.83\" (4.64 cm) HD Display, 100+ Sports Modes, 10 Days Of Battery Life"
+     ]
+    }
+   },
+   {
+    "q": "amoled smartwatch",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Ultima Pearl | 1.04\" AMOLED Smartwatch with Bluetooth Calling & Health Tracking",
+      "boAt Chrome Iris Jewel | 1.19\" AMOLED Smartwatch with Bluetooth Calling, IP68 & Crest App Compatibility"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Ultima Glo | AMOLED Smartwatch with Bluetooth Calling, 100+ Sports Modes & SOS",
+      "boAt Ultima Pearl | 1.04\" AMOLED Smartwatch with Bluetooth Calling & Health Tracking"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with 7 day battery",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Lunar Discovery Pro 2 | 1.39\" HD Smartwatch with Bluetooth Calling, SpO2, IP68 & 7-Day Battery",
+      "boAt Wave Beat | Best Fitness Tracker Smartwatch with 1.69\" (4.29 cm) HD Display, 7 Day Battery Life, 10+ Sports Modes"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Lunar Discovery Pro 2 | 1.39\" HD Smartwatch with Bluetooth Calling, SpO2, IP68 & 7-Day Battery",
+      "boAt Storm Infinity Plus | Power-Packed Smartwatch with HD Display & 20-Day Battery"
+     ]
+    }
+   },
+   {
+    "q": "party speaker above 100W",
+    "keyword": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "boAt PartyPal Nova | 120W RMS Portable Party Speaker with Wireless Mic, Guitar Input, LED Lights & TWS",
+      "boAt Party Pal 63 Pro | Bluetooth Speaker with 30W boAt Signature Sound, TWS Mode for 2X Impact, RGB LED Lights"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "boAt Party Pal 185 | Bluetooth Party Speaker with 50W RMS Stereo Sound, 6 Hours Playback, TWS Modes for 2x Impact",
+      "boAt Party Pal 390 | Party Speaker with 160W RMS Stereo Sound, 6 Hours Playback, 2 Mics for Karaoke & Guitar Input"
+     ]
+    }
+   },
+   {
+    "q": "portable bluetooth speaker under 2000",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Stone 350 Pro Naruto Edition | Naruto Series - Portable Bluetooth Speaker with 14W boAt Signature Sound, 12 Hours Playback, RGB LED",
+      "boAt Stone 108 | Portable Bluetooth Speaker with 3W Sound, 12H Playback, TWS feature & IPX4 Resistance"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Stone 750 | Portable Bluetooth Speaker with 12W RMS Stereo Sound, 12 Hours Playback, Bluetooth v5.0",
+      "boAt Stone 105 | Portable Bluetooth Speaker with 5W RMS Immersive Sound, 11 Hours Playback, Bluetooth v5.0"
+     ]
+    }
+   },
+   {
+    "q": "waterproof speaker for the pool",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Stone 260 | Portable Bluetooth speaker with 5 Hours of Playtime, Super Extra Bass, IPX5 Water Resistant",
+      "boAt Stone 750 DC Edition | Portable Bluetooth Speaker with 12W RMS Stereo Sound, TWS for 2X Impact, 12 Hours Playtime"
+     ]
+    }
+   },
+   {
+    "q": "dolby soundbar with subwoofer",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Aavante Bar Plus SoniQ-D | 240W 2.1 Channel Dolby Audio Soundbar with Wired Subwoofer",
+      "boAt Aavante 2.1 3050D | 2.1 Channel Soundbar with Dolby Audio, Wireless Subwoofer & 300W RMS Sound"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Aavante Bar A2060 Dolby | 160W Dolby Soundbar, 2.1 Channel with Wired Subwoofer, Master Remote Control, Multi Connectivity",
+      "boAt Aavante 2.1 3050D | 2.1 Channel Soundbar with Dolby Audio, Wireless Subwoofer & 300W RMS Sound"
+     ]
+    }
+   },
+   {
+    "q": "soundbar under 5000",
+    "keyword": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "boAt Aavante Bar B30 | 25W Portable Bluetooth Soundbar with TWS, 6 RGB Light Modes & 5H Playtime",
+      "boAt Aavante 2.1 300 | Soundbar with 40W RMS, Wired Subwoofer & Multi-Connectivity"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Aavante Bar 490 | 10W Bluetooth Soundbar, 2.0 Surround Sound, Extended Wireless Range, Multi Compatibility",
+      "boAt Aavante Bar A1040 | 50W Bluetooth Soundbar, 2.1 Channel with Wired Subwoofer, Master Remote Control, Multi Connectivity"
+     ]
+    }
+   },
+   {
+    "q": "20000mah power bank",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Energyshroom PB465 Turbo X | 20000mAh Power Bank with 65W Turbo Fast Charging",
+      "boAt Apex PB400 Pro | 20000mAh Powerbank with 22.5W Fast Charging, Type-C Cable & 12-Layer Protection"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Energyshroom PB400 | Powerbank with 20000mAh battery capacity with Smart IC protection",
+      "Energyshroom PB401 | Powerbank with 20000mAh Lithium Polymer Battery, Multiple Ports for Simultaneous Charging"
+     ]
+    }
+   },
+   {
+    "q": "magnetic wireless power bank",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Energyshroom PB331 Harry Potter Edition | 10000mAh Power Bank with 15W Magnetic Wireless & 22.5W Fast Charging",
+      "boAt Energyshroom Magnacharge Air | 4800mAh Ultra-Slim Magnetic Wireless Power Bank with 15W Wireless Charging"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Energyshroom Magnacharge Air | 4800mAh Ultra-Slim Magnetic Wireless Power Bank with 15W Wireless Charging",
+      "boAt EnergyShroom PB330  Magnacharge | 10000mAh magnetic wireless power bank with 15 W wireless charging, LED battery display, 12 Layer Smart IC Protection"
+     ]
+    }
+   },
+   {
+    "q": "65W fast charger",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "boAt 65W GaN Nano Charger | 65W Fast Charger with GaN Chip, Smart IC Protection & Dual-Port Charging"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "boAt 65W GaN Nano Charger | 65W Fast Charger with GaN Chip, Smart IC Protection & Dual-Port Charging",
+      "boAt WCD QCPD | High Power Quick Charger with Type C Cable, Auto Detect Dual Port, LED Indicator, QC 3.0 & GaN Chip Technology"
+     ]
+    }
+   },
+   {
+    "q": "usb c to c cable",
+    "keyword": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "boAt FlexiCharge 401 | 60W PD 4-in-1 USB-A, Type-C & Lightning Cable with 480 Mbps Data Sync",
+      "boAt Flexicharge 400 | 4-in-1 Charging Cable with 2 Swappable Heads, 480 Mbps Data Sync, USB-A, Type-C, & Lightning, 1.5m Cable"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Type C C400",
+      "boAt Type C to C 100W Cable | Fast Charging Cable with 100W Output, 480 Mbps Data Sync & Nylon Braided Skin"
+     ]
+    }
+   },
+   {
+    "q": "car charger",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt 48W Fast Car Charger | Dual-Port Car Charger with QC 3.0, PD & PPS, 12-Layer Smart IC Protection",
+      "boAt 83W Fast Car Charger | 83W Dual-Port Car Charger with QC, PD & PPS, 12-Layer Smart IC Protection"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Car Charger 55W | Dual Port Fast Car Charger with 55W Output, Smart IC Protection & Auto Detect Charging",
+      "boAt Dual Port Rapid Car Charger (Qualcomm Certified) | Premium Car Charger with Quick Charge 3.0, Smart IC"
+     ]
+    }
+   },
+   {
+    "q": "dashcam",
+    "keyword": {
+     "results": 4,
+     "relevant": 4,
+     "top": [
+      "boAt HIVE Dashcam F1 Pro | 4K Triple-Channel Dashcam with ADAS & GPS",
+      "boAt HIVE Dashcam F1 | 4K Dual-Channel Dashcam with Sony STARVIS Sensor & ADAS"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "boAt HIVE Dashcam F1 Pro | 4K Triple-Channel Dashcam with ADAS & GPS",
+      "boAt HIVE Dashcam E1 | 1296P Full HD Dashcam with Wi-Fi, G-Sensor & Parking Mode"
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 4,
+     "relevant": 4,
+     "top": [
+      "boAt Immortal 171 | Wireless Gaming Earbuds 40ms Low Latency with BEAST™ Mode, 40 Hours Gameplay, IPX5 Water, BT v5.3",
+      "boAt Immortal 128 | Gaming Earbuds with Super Low Latency, RGB Lights, BEAST™️ Mode, 40 Hours Playback, ENx™ Technology"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Immortal 128 | Gaming Earbuds with Super Low Latency, RGB Lights, BEAST™️ Mode, 40 Hours Playback, ENx™ Technology",
+      "boAt Immortal 171 | Wireless Gaming Earbuds 40ms Low Latency with BEAST™ Mode, 40 Hours Gameplay, IPX5 Water, BT v5.3"
+     ]
+    }
+   },
+   {
+    "q": "smart ring",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Smart Ring Sizing Kit",
+      "Smart Ring Active Plus | Smart Ring with Health Monitoring, Wireless Charging, Stainless Steel Build"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Smart Ring | Smart Ring with Smart Activity Tracking, Heart Rate Monitoring, Smart Touch Control, Smart Charging",
+      "Smart Ring Sizing Kit"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Airdopes 441 Pro | Wireless Earbuds with 6mm drivers, IWP technology, Bluetooth 5.0, 2600mAh carry case,Voice Assistant",
+      "boAt Airdopes 201 | TWS Wireless Earbuds for Sports & Workout, 10mm Drivers, Voice Assistant with Google and Siri"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 1,
+     "relevant": 0,
+     "top": [
+      "Bassheads 162v2 | Wired Earphone with 10mm Drivers, boAt Signature Sound, Metallic Earbuds, Ergonomic Fit"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Bassheads 202 - Make in India",
+      "Bassheads 225 | Wired Earphone with 10mm Driver, Passive Noise Cancellation, Hands-free communication, Super Extra Bass"
+     ]
+    }
+   },
+   {
+    "q": "calling wali smartwatch 3000 ke andar",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Lunar Discovery Pro 2 | 1.39\" HD Smartwatch with Bluetooth Calling, SpO2, IP68 & 7-Day Battery",
+      "boAt Ultima Glo | AMOLED Smartwatch with Bluetooth Calling, 100+ Sports Modes & SOS"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Ultima Glo | AMOLED Smartwatch with Bluetooth Calling, 100+ Sports Modes & SOS",
+      "boAt Lunar Peak | Premium Smartwatch with Bluetooth Calling, 100+ Sports Modes, AI Voice Assistant, SpO2 measurement"
+     ]
+    }
+   },
+   {
+    "q": "lambi battery wala neckband",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "boAt Rockerz 111 | Wireless Neckband with 40H Playback, ASAP™ Charge, Dual Pairing, ENx™ Technology",
+      "boAt 103 Wireless | Wireless Neckband with 15H Playback, 10mm Drivers, Bluetooth v5.0, IPX4 water-resistant"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "boAt Airdopes Plus 224 | TWS Earbuds with 60 Hours Playback & Spatial Audio",
+      "boAt Airdopes ProClip | Open-Ear Earbuds with 52 Hours Playback & Air Conduction Tech"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "boAt Airdopes 213 | Wireless Earbuds with 50 Hours Playback, BEAST™ Mode & ENx™ Calling",
+      "boAt Airdopes 391 | Wireless Earbuds with 6mm Drivers, Qualcomm® cVc™ Call Noise Isolation, aptX™ Audio Technology"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "boAt Airdopes 441 KKR Edition | Wireless Earbuds with 6mm Drivers & boAt Signature Sound, 20 Hours Playback, IPX7 Water Resistance",
+      "boAt Airdopes 641 | TWS Earbuds with BEAST™️ Mode for Gamers, 500mAh Charging Case, 6mm Dual Drivers, 30 Hours Playback"
+     ]
+    }
+   },
+   {
+    "q": "loud speaker for a house party",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "boAt Party Pal 300 | Bluetooth Speaker with 120W RMS Stereo Sound, 6 Hours Playback, Mic for karaoke",
+      "boAt Party Pal 390 | Party Speaker with 160W RMS Stereo Sound, 6 Hours Playback, 2 Mics for Karaoke & Guitar Input"
+     ]
+    }
+   },
+   {
+    "q": "watch to track my morning walk",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "boAt Xplorer Watch | Fitness Smartwatch with 33mm Huge Display, Control The Music & Camera, Heart Rate Monitoring",
+      "boAt Wave Elite | Perfect Fitness Tracker Smartwatch with 1.69\" (4.29 cm) HD Display, 700+ Active Modes"
+     ]
+    }
+   },
+   {
+    "q": "fast charging power bank for travel",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "EnergyShroom PB300  Deal Stock | Powerbank with 10000mAh battery capacity with Smart IC protection, 22.5W fast charging",
+      "boAt EnergyShroom PB300 Air  | 10000mAh Powerbank with 2-way 22.5W fast charging, LED battery display, 12 Layer Smart IC Protection"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "boAt Rockerz Trendz | Wireless Headphones with 50 Hours Playback, BEAST™ Mode & ENx™ Calling",
+      "boAt Rockerz Vibe | Wireless Headphones with 50 Hours Playback, BEAST™ Mode & ENx™ Calling"
+     ]
+    }
+   },
+   {
+    "q": "charger for my iphone",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "boAt Charger Lightning Cable 500 Apple Certified Cable 1 Meter | Apple iPhone Lightning Cable with 480mbps Data Transfer Speed"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "boAt Charger Lightning Cable 500 Apple Certified 2 Meter | Premium Fast Charging Cable for Apple devices",
+      "boAt Charger Lightning Cable 500 Apple Certified Cable 1 Meter | Apple iPhone Lightning Cable with 480mbps Data Transfer Speed"
+     ]
+    }
+   }
+  ]
  }
 }

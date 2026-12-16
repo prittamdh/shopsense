@@ -1,0 +1,652 @@
+{
+ "id": "amkette",
+ "name": "Amkette",
+ "base_url": "https://amkette.com",
+ "date": "2026-12-16",
+ "checks": {
+  "products": 339,
+  "categories": {
+   "gaming_accessory": 50,
+   "keyboard": 50,
+   "car_accessory": 44,
+   "mouse": 42,
+   "other": 40,
+   "cable": 33,
+   "charger": 27,
+   "usb_hub": 22,
+   "speaker": 7,
+   "wired_earphones": 6,
+   "headphones": 5,
+   "tws_earbuds": 4,
+   "power_bank": 3,
+   "soundbar": 3,
+   "neckband": 3
+  },
+  "no_category": {
+   "count": 324,
+   "pct": 95.6,
+   "examples": [
+    "Amkette XS Swift Trackball Wireless Mouse",
+    "EvoFox Ghost Air Tri-Mode Wireless Gaming Mouse",
+    "Amkette Trubeats M15 Type C Wired Earphones with Mic",
+    "Amkette Trubeats M11 Type C Wired Earphones with Mic"
+   ]
+  },
+  "fragmented_categories": [],
+  "thin_description": {
+   "count": 41,
+   "pct": 12.1
+  },
+  "no_image": {
+   "count": 11,
+   "pct": 3.2
+  },
+  "long_titles": {
+   "count": 0,
+   "pct": 0.0,
+   "examples": []
+  },
+  "hidden_specs": {
+   "found_by_ai": 53,
+   "not_filterable": 51,
+   "pct": 96.2,
+   "by_spec": {
+    "wattage": 33,
+    "battery life": 10,
+    "capacity (mAh)": 3,
+    "driver size": 3,
+    "water resistance": 1,
+    "Bluetooth version": 1
+   }
+  },
+  "missing_specs": {
+   "water resistance": 13,
+   "battery life": 9,
+   "Bluetooth version": 9,
+   "driver size": 9,
+   "wattage": 7
+  },
+  "duplicates": {
+   "groups": 14,
+   "extra_listings": 17,
+   "pct": 5.0,
+   "examples": [
+    {
+     "count": 3,
+     "titles": [
+      "EvoFox Katana X2 FS Wired Mechanical Gaming Keyboard (White)",
+      "EvoFox Katana X2 FS Wired Mechanical Gaming Keyboard (Black)",
+      "EvoFox Katana X2 FS Wired Mechanical Gaming Keyboard with Red Switch (Black)"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "Amkette iGrip Secure X2 Bike Phone Holder with Mirror Mount",
+      "Amkette iGrip Secure X2 Bike Phone Holder Mirror Mount with Sunshade",
+      "Amkette iGrip Secure X2 Bike Phone Holder Handlebar Mount with Sunshade"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "PowerPro 3 Port QC Car Charger (Type-C Cable)",
+      "PowerPro 3 Port QC Car Charger (Without Cable)",
+      "PowerPro 3 Port QC Car Charger (Micro USB Cable)"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "Amkette Trubeats M15 Type C Wired Earphones",
+      "Amkette Trubeats M15 Type C Wired Earphones with Mic"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "Amkette Trubeats M11 Type C Wired Earphones",
+      "Amkette Trubeats M11 Type C Wired Earphones with Mic"
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 143,
+   "pct": 42.2,
+   "feed_hides_stock": false
+  },
+  "score": 47
+ },
+ "search": {
+  "queries": 31,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 81,
+    "useful_pct": 19,
+    "precision@5": 0.123
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 58,
+    "precision@5": 0.335
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Amkette Trubeats M15 Type C Wired Earphones",
+      "Air Budz X20 TWS Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Air Budz X20 TWS Earbuds",
+      "EvoFox Hyperion Fabric Ear Pads"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Air Budz X50 TWS Earbuds",
+      "Air Budz X20 TWS Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "cheap wired earphones with mic under 500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "M7 Wired Earphones",
+      "Amkette Trubeats M15 Type C Wired Earphones with Mic"
+     ]
+    }
+   },
+   {
+    "q": "neckband under 1500",
+    "keyword": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Amkette Trubeats M15 Type C Wired Earphones with Mic",
+      "Amkette Trubeats M11 Type C Wired Earphones with Mic"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Amp Urban X5 Bluetooth Earphones",
+      "Amp Urban X9 Bluetooth Earphones"
+     ]
+    }
+   },
+   {
+    "q": "over ear headphones with ANC",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "EvoFox Hyperion 3.5mm + USB-C Wired Headphone",
+      "EvoFox Hyperion 7.1 USB A+C Wired Headphone"
+     ]
+    }
+   },
+   {
+    "q": "wireless headphones under 2000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Amkette Trubeats M11 Type C Wired Earphones",
+      "Amkette Trubeats M15 Type C Wired Earphones"
+     ]
+    }
+   },
+   {
+    "q": "party speaker above 100W",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Boomer FX Pro 30W High Fidelity Speaker",
+      "Pocket FM Bluetooth Speaker"
+     ]
+    }
+   },
+   {
+    "q": "portable bluetooth speaker under 2000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Pocket FM Bluetooth Speaker",
+      "Pocket Mate Bluetooth with FM"
+     ]
+    }
+   },
+   {
+    "q": "waterproof speaker for the pool",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Air Budz X50 TWS Earbuds",
+      "USB Cable for Trubeats Pocket FM Multimedia Speaker"
+     ]
+    }
+   },
+   {
+    "q": "dolby soundbar with subwoofer",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Boomer Compact 16W Soundbar Pro",
+      "Boomer Compact Bluetooth Soundbar"
+     ]
+    }
+   },
+   {
+    "q": "soundbar under 5000",
+    "keyword": {
+     "results": 3,
+     "relevant": 3,
+     "top": [
+      "Boomer Compact Bluetooth Soundbar",
+      "Boomer Compact 16W Soundbar Pro"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Boomer Compact Bluetooth Soundbar",
+      "Boomer Compact 16W Soundbar Pro"
+     ]
+    }
+   },
+   {
+    "q": "20000mah power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Mozen Surge Air X1 10000mAh Magsafe Powerbank",
+      "Amkette AirPulse Pro X400 4-in-1 Jump Starter and Tyre Inflator"
+     ]
+    }
+   },
+   {
+    "q": "magnetic wireless power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Mozen Surge Air X1 10000mAh Magsafe Powerbank",
+      "Mozen Air 800 3-in-1 Qi2 Magsafe Wireless Charger"
+     ]
+    }
+   },
+   {
+    "q": "65W fast charger",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Mozen 101W Dual Port Fast Charger with PD & QC Support",
+      "81W Dual Port Fast Charger with PD & QC Support"
+     ]
+    }
+   },
+   {
+    "q": "usb c to c cable",
+    "keyword": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Mozen Flow Ignite - Lighter + Torch - C-C  USB Cable - 100W",
+      "Mozen Boost 20W USB Charger with Type C Cable"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Mozen Flow X Max 240W Type C to C USB Cable",
+      "Mozen ChargePro 65W Braided C to C USB Cable"
+     ]
+    }
+   },
+   {
+    "q": "car charger",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Mozen Power Pro 52W USB C + USB A Car Charger",
+      "Mozen Power Pro 60W PD + PD + QC Car Charger"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "PowerPro 3 Port QC Car Charger (Without Cable)",
+      "PowerPro Dual Port QC Car Charger (Without Cable)"
+     ]
+    }
+   },
+   {
+    "q": "dashcam",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Amkette iGrip Drive Dash Car Phone Holder",
+      "iGrip Tuff Pro Car Phone Holder"
+     ]
+    }
+   },
+   {
+    "q": "wireless mouse under 800",
+    "keyword": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "EvoFox Dock X1 and Grip Tape for Ghost X Wireless Gaming Mouse",
+      "Amkette Epic S Wireless Mouse"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Amkette Hush Pro Byte Slim Bluetooth Wireless Mouse",
+      "Hush Pro Go Silent Wireless Mouse"
+     ]
+    }
+   },
+   {
+    "q": "usb hub with hdmi",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Amkette 9-in-1 Pro Type C Hub & Docking Station (1000M)",
+      "Amkette 9-in-1 Type C Hub & Docking Station (100M)"
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "EvoFox Elite X Wireless Gamepad for PC",
+      "EvoFox Aurora USB Gaming Wired Over Ear Headphones"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Urban Budz 600 Bluetooth Earphones",
+      "Air Budz X20 TWS Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Amkette Trubeats M15 Type C Wired Earphones",
+      "Amp Urban X9 Bluetooth Earphones"
+     ]
+    }
+   },
+   {
+    "q": "lambi battery wala neckband",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Amp Urban X5 Bluetooth Earphones",
+      "Urban Budz 600 Bluetooth Earphones"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Air Budz X50 TWS Earbuds",
+      "Air Budz X20 TWS Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Air Budz X50 TWS Earbuds",
+      "Amkette Trubeats M15 Type C Wired Earphones"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Amp Urban X9 Bluetooth Earphones",
+      "Air Budz X50 TWS Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "loud speaker for a house party",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Amp Audacity 1000 Soundbar",
+      "Pocket FM Bluetooth Speaker"
+     ]
+    }
+   },
+   {
+    "q": "fast charging power bank for travel",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Mozen Surge Air S1 10000mAh MagSafe Powerbank",
+      "PowerPro 60W PD + PD Car Charger"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "EvoFox Aurora USB Gaming Wired Over Ear Headphones",
+      "EvoFox Hyperion 3.5mm + USB-C Wired Headphone"
+     ]
+    }
+   },
+   {
+    "q": "charger for my iphone",
+    "keyword": {
+     "results": 2,
+     "relevant": 2,
+     "top": [
+      "Mozen Boost 20W iPhone Charger with USB-C to Lightning Cable",
+      "Mozen Boost 20W iPhone Charger"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Mozen Boost 20W iPhone Charger with USB-C to Lightning Cable",
+      "Mozen Boost 20W iPhone Charger"
+     ]
+    }
+   }
+  ]
+ }
+}

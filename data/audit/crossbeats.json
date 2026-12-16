@@ -1,0 +1,457 @@
+{
+ "id": "crossbeats",
+ "name": "Crossbeats",
+ "base_url": "https://crossbeats.com",
+ "date": "2026-12-16",
+ "checks": {
+  "products": 84,
+  "categories": {
+   "soundbar": 17,
+   "projector": 15,
+   "watch_strap": 13,
+   "other": 10,
+   "tws_earbuds": 7,
+   "smartwatch": 6,
+   "car_accessory": 6,
+   "neckband": 2,
+   "speaker": 2,
+   "microphone": 2,
+   "fitness_band": 1,
+   "headphones": 1,
+   "charger": 1,
+   "cable": 1
+  },
+  "no_category": {
+   "count": 28,
+   "pct": 33.3,
+   "examples": [
+    "Muse",
+    "Apex Regal Black Chain Strap",
+    "Orbit Green Strap",
+    "Steller Smartwatch Straps"
+   ]
+  },
+  "fragmented_categories": [
+   [
+    "soundbar",
+    {
+     "Home Theater": 4,
+     "Combo Offer": 4,
+     "4K Projector": 3,
+     "Dolby Audio": 3,
+     "Soundbar": 3
+    }
+   ],
+   [
+    "tws_earbuds",
+    {
+     "(blank)": 3,
+     "Truly Wireless": 2,
+     "ANC Truly Wireless": 1,
+     "True Wireless Dockets": 1
+    }
+   ],
+   [
+    "smartwatch",
+    {
+     "Smartwatch": 4,
+     "(blank)": 1,
+     "Part fashion. Part fitness. Wholly stunning.": 1
+    }
+   ]
+  ],
+  "thin_description": {
+   "count": 4,
+   "pct": 4.8
+  },
+  "no_image": {
+   "count": 1,
+   "pct": 1.2
+  },
+  "long_titles": {
+   "count": 0,
+   "pct": 0.0,
+   "examples": []
+  },
+  "hidden_specs": {
+   "found_by_ai": 40,
+   "not_filterable": 38,
+   "pct": 95.0,
+   "by_spec": {
+    "wattage": 14,
+    "battery life": 7,
+    "driver size": 5,
+    "display type": 4,
+    "battery days": 4,
+    "screen size": 3
+   }
+  },
+  "missing_specs": {
+   "water resistance": 11,
+   "Bluetooth version": 9,
+   "wattage": 6,
+   "driver size": 5,
+   "battery life": 5,
+   "screen size": 4
+  },
+  "duplicates": {
+   "groups": 1,
+   "extra_listings": 1,
+   "pct": 1.2,
+   "examples": [
+    {
+     "count": 2,
+     "titles": [
+      "Blaze B1000 5.1 Home Theatre",
+      "Blaze B1000 5.1 Home Theatre (Renewed)"
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 32,
+   "pct": 38.1,
+   "feed_hides_stock": false
+  },
+  "score": 66
+ },
+ "search": {
+  "queries": 19,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 63,
+    "useful_pct": 21,
+    "precision@5": 0.116
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 58,
+    "precision@5": 0.284
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "Hertz"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Hertz",
+      "Shuffl ANC"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Hertz",
+      "Shuffl ANC"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Hertz",
+      "Fury Max"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with bluetooth calling under 2500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Sport Band",
+      "Armour Smartwatch Straps"
+     ]
+    }
+   },
+   {
+    "q": "amoled smartwatch",
+    "keyword": {
+     "results": 2,
+     "relevant": 0,
+     "top": [
+      "Everest 2.0",
+      "Diva"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Armour Pro",
+      "Nexus Pro"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with 7 day battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Nexus Pro",
+      "Armour Summit"
+     ]
+    }
+   },
+   {
+    "q": "dolby soundbar with subwoofer",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Blaze B1100 Dolby Audio Home Theater",
+      "Blaze B1100 Dolby Audio Home Theater + Lumex FLIX Projector Combo"
+     ]
+    }
+   },
+   {
+    "q": "soundbar under 5000",
+    "keyword": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Blaze Soundbar Remote",
+      "Blaze B50 Soundbar"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Blaze 24W Soundbar",
+      "Blaze Soundbar Remote"
+     ]
+    }
+   },
+   {
+    "q": "car charger",
+    "keyword": {
+     "results": 1,
+     "relevant": 0,
+     "top": [
+      "Turbo Wireless Charger"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Crossbeats Type-C Hardwire Kit for Dashcams",
+      "Turbo Wireless Charger"
+     ]
+    }
+   },
+   {
+    "q": "dashcam",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "RoadEye DC04",
+      "Crossbeats Type-C Hardwire Kit for Dashcams"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "RoadEye DC04",
+      "Crossbeats Type-C Hardwire Kit for Dashcams"
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 2,
+     "relevant": 2,
+     "top": [
+      "Hertz",
+      "Fury Max"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Hertz",
+      "Fury Max"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Muse",
+      "Groov Buds Max"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Spark",
+      "Shuffl"
+     ]
+    }
+   },
+   {
+    "q": "calling wali smartwatch 3000 ke andar",
+    "keyword": {
+     "results": 1,
+     "relevant": 0,
+     "top": [
+      "Monarch"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Sport Band",
+      "Monarch"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Arc Buds",
+      "Groov Buds Max"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Groov Buds Max",
+      "Muse"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Muse",
+      "Arc Buds"
+     ]
+    }
+   },
+   {
+    "q": "watch to track my morning walk",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Armour Pro",
+      "Orbit Green Strap"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Roar 3.0 (ANC) Special Edition",
+      "Shuffl"
+     ]
+    }
+   }
+  ]
+ }
+}

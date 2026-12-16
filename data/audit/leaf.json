@@ -1,0 +1,315 @@
+{
+ "id": "leaf",
+ "name": "Leaf Studios",
+ "base_url": "https://leafstudios.in",
+ "date": "2026-12-16",
+ "checks": {
+  "products": 45,
+  "categories": {
+   "tws_earbuds": 29,
+   "neckband": 5,
+   "other": 3,
+   "headphones": 2,
+   "wired_earphones": 2,
+   "power_bank": 1,
+   "smartwatch": 1,
+   "speaker": 1,
+   "smart_ring": 1
+  },
+  "no_category": {
+   "count": 44,
+   "pct": 97.8,
+   "examples": [
+    "LEAF RUSH X268  WIRELESS EARPHONES (CARBON BLACK)",
+    "Leaf Bass X414",
+    "Leaf Buds X221",
+    "Leaf Buds X514 with ANC & Dual Pairing (Carbon Black)"
+   ]
+  },
+  "fragmented_categories": [],
+  "thin_description": {
+   "count": 45,
+   "pct": 100.0
+  },
+  "no_image": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "long_titles": {
+   "count": 0,
+   "pct": 0.0,
+   "examples": []
+  },
+  "hidden_specs": {
+   "found_by_ai": 10,
+   "not_filterable": 10,
+   "pct": 100.0,
+   "by_spec": {
+    "noise cancellation": 9,
+    "Bluetooth calling": 1
+   }
+  },
+  "missing_specs": {
+   "battery life": 37,
+   "Bluetooth version": 36,
+   "driver size": 36,
+   "water resistance": 35,
+   "wattage": 2,
+   "capacity (mAh)": 1
+  },
+  "duplicates": {
+   "groups": 13,
+   "extra_listings": 19,
+   "pct": 42.2,
+   "examples": [
+    {
+     "count": 4,
+     "titles": [
+      "Leaf Buds X101"
+     ]
+    },
+    {
+     "count": 4,
+     "titles": [
+      "Combo: LEAF BUDS X614 ANC + LEAF BUDS X121 (PURE WHITE)",
+      "Combo: LEAF BUDS X614 ANC  + LEAF BUDS X121 (CARBON BLACK)",
+      "Combo: LEAF BUDS X614 ANC (CARBON BLACK) + LEAF BUDS X121 (PURE WHITE)"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "Leaf Buds X221"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "Leaf Buds X334"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "Leaf Bass X414"
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 1,
+   "pct": 2.2,
+   "feed_hides_stock": false
+  },
+  "score": 23
+ },
+ "search": {
+  "queries": 12,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 100,
+    "useful_pct": 0,
+    "precision@5": 0.0
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 25,
+    "precision@5": 0.083
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Leaf Pods X1 with Hybrid ANC",
+      "Combo: LEAF BUDS X614 ANC + LEAF BUDS X121 (PURE WHITE)"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Leaf Buds X221",
+      "Leaf Buds X334"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Leaf Buds X514 with ANC & Dual Pairing (Pastel Blue)",
+      "Leaf Buds X714 4-In-1 Earbuds with ANC"
+     ]
+    }
+   },
+   {
+    "q": "neckband under 1500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Leaf Dash 3 Wired Earphones",
+      "Leaf Buds X221"
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Leaf Buds X714 4-In-1 Earbuds with ANC",
+      "Leaf Buds X334"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Leaf Buds X714 4-In-1 Earbuds with ANC",
+      "Leaf Buds X101"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Leaf Bass",
+      "Leaf Bass X221"
+     ]
+    }
+   },
+   {
+    "q": "lambi battery wala neckband",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Leaf Rush X342 Wireless Neckband (Carbon Black)",
+      "Leaf Bass Pro"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Leaf Buds X714 4-In-1 Earbuds with ANC",
+      "Leaf Buds X468"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Leaf Buds X714 4-In-1 Earbuds with ANC",
+      "Leaf Buds Air Open Ear Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Leaf Buds X714 4-In-1 Earbuds with ANC",
+      "Leaf Buds Air Open Ear Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Leaf Bass",
+      "Leaf Pods X1 with Hybrid ANC"
+     ]
+    }
+   }
+  ]
+ }
+}

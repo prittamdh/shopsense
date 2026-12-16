@@ -2,7 +2,7 @@
  "id": "boult",
  "name": "Boult",
  "base_url": "https://www.boultaudio.com",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "checks": {
   "products": 367,
   "categories": {
@@ -72,9 +72,9 @@
    "battery life": 11
   },
   "duplicates": {
-   "groups": 58,
-   "extra_listings": 197,
-   "pct": 53.7,
+   "groups": 59,
+   "extra_listings": 198,
+   "pct": 54.0,
    "examples": [
     {
      "count": 15,
@@ -97,7 +97,7 @@
      "titles": [
       "Mustang® Official Collab - Sprint Mach Yellow",
       "Mustang® Official Collab - Sprint Nitro Green",
-      "Mustang® Official Collab - Sprint Mach Yellow..."
+      "Mustang® Official Collab - Sprint Mach Yellow_.."
      ]
     },
     {
@@ -118,10 +118,539 @@
    ]
   },
   "out_of_stock": {
-   "count": 74,
-   "pct": 20.2,
+   "count": 66,
+   "pct": 18.0,
    "feed_hides_stock": false
   },
   "score": 51
+ },
+ "search": {
+  "queries": 31,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 81,
+    "useful_pct": 19,
+    "precision@5": 0.129
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 84,
+    "precision@5": 0.594
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Spektra Red ANC_._",
+      "Spektra Red ANC"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Spektra Olive Green ANC",
+      "Spektra Olive Green ANC 1.8k"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Cyborg",
+      "W60"
+     ]
+    }
+   },
+   {
+    "q": "cheap wired earphones with mic under 500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "XO Pro Wired Earphones",
+      "Mustang® Buzz Wired Earphone"
+     ]
+    }
+   },
+   {
+    "q": "neckband under 1500",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Mustang TuneX 102",
+      "TuneX 102"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "TuneX 102",
+      "Mustang TuneX 102"
+     ]
+    }
+   },
+   {
+    "q": "over ear headphones with ANC",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Anchor..",
+      "Spektra Red ANC_._"
+     ]
+    }
+   },
+   {
+    "q": "wireless headphones under 2000",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "Flex"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Flex",
+      "Soniq"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with bluetooth calling under 2500",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Thrux GPS Tracker Smartwatch",
+      "Thrux GPS Tracker Smartwatch"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Dire",
+      "Drift 2"
+     ]
+    }
+   },
+   {
+    "q": "amoled smartwatch",
+    "keyword": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Mustang® Official Collab – Sensus Electric Blue_._",
+      "Mustang® Official Collab Fort Apex Orange_._"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Mustang® Official Collab Stallion Ignite Gold",
+      "Mustang® Official Collab - Racer Black Blaze"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with 7 day battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Mustang Official Collab Nerve Ignition Black.",
+      "Mustang® Official Collab Stallion Ignite Gold"
+     ]
+    }
+   },
+   {
+    "q": "party speaker above 100W",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Partybox X80",
+      "Partybox X200"
+     ]
+    }
+   },
+   {
+    "q": "portable bluetooth speaker under 2000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Groove Q14 Bluetooth Speaker",
+      "Rave Q10 Bluetooth Speaker"
+     ]
+    }
+   },
+   {
+    "q": "waterproof speaker for the pool",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Rave Q10 Bluetooth Speaker",
+      "Bassbox Rave Q5"
+     ]
+    }
+   },
+   {
+    "q": "dolby soundbar with subwoofer",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "BassBox X400",
+      "BassBox X440"
+     ]
+    }
+   },
+   {
+    "q": "soundbar under 5000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "BassBox X120",
+      "Bassbox Q60"
+     ]
+    }
+   },
+   {
+    "q": "20000mah power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Ampvault V20",
+      "AmpVault V20 Pro"
+     ]
+    }
+   },
+   {
+    "q": "magnetic wireless power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "V50 Magsafe Powerbank",
+      "Mustang® Official Collab - AmpVault V10 Powerbank_._"
+     ]
+    }
+   },
+   {
+    "q": "usb c to c cable",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "1M USB Cable."
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Mustang Official Collab 65W Type-C Cable",
+      "1M USB Cable."
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Cyborg",
+      "Z40 Pro"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "K60",
+      "Klarity1"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "W30",
+      "W60"
+     ]
+    }
+   },
+   {
+    "q": "calling wali smartwatch 3000 ke andar",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Thrux GPS Tracker Smartwatch",
+      "Thrux GPS Tracker Smartwatch"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Drift 2",
+      "Thrux GPS Tracker Smartwatch"
+     ]
+    }
+   },
+   {
+    "q": "lambi battery wala neckband",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "GXCharge",
+      "Mustang TuneX 102"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "K60",
+      "Klarity1"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Klarity1",
+      "K60"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "K60",
+      "Striker Buds"
+     ]
+    }
+   },
+   {
+    "q": "loud speaker for a house party",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Partybox X80",
+      "Rave Q10 Bluetooth Speaker"
+     ]
+    }
+   },
+   {
+    "q": "watch to track my morning walk",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Coup Hunter Green..",
+      "Tuff Hawk..."
+     ]
+    }
+   },
+   {
+    "q": "fast charging power bank for travel",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "AmpVault V20 Pro",
+      "Ampvault V20"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Anchor...",
+      "Anchor"
+     ]
+    }
+   },
+   {
+    "q": "charger for my iphone",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Ampvault V10",
+      "Mustang® Official Collab – Sensus Electric Blue_._"
+     ]
+    }
+   }
+  ]
  }
 }

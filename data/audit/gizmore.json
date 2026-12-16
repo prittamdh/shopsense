@@ -1,0 +1,643 @@
+{
+ "id": "gizmore",
+ "name": "Gizmore",
+ "base_url": "https://gizmore.in",
+ "date": "2026-12-16",
+ "checks": {
+  "products": 167,
+  "categories": {
+   "speaker": 37,
+   "power_bank": 22,
+   "smartwatch": 19,
+   "soundbar": 18,
+   "charger": 17,
+   "cable": 14,
+   "tws_earbuds": 13,
+   "neckband": 10,
+   "other": 5,
+   "car_accessory": 3,
+   "microphone": 3,
+   "wired_earphones": 2,
+   "mouse": 2,
+   "fitness_band": 1,
+   "watch_strap": 1
+  },
+  "no_category": {
+   "count": 167,
+   "pct": 100.0,
+   "examples": [
+    "GIZMORE GIZFIT 998 Pulse Z Smart Fitness Band with 60 Days Battery Lif",
+    "Gizmore Pulse Y Fitness band , 60-Day Battery, Zinc Alloy Casing, 3 AT",
+    "GIZMORE Thunder Bolt Neo 80W RMS Party Speaker with Wireless Mic",
+    "GIZMORE GIZ T140 140W RMS Party Speaker with Wireless Microphone"
+   ]
+  },
+  "fragmented_categories": [],
+  "thin_description": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "no_image": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "long_titles": {
+   "count": 76,
+   "pct": 45.5,
+   "examples": [
+    "Gizmore  Dual wireless mic with noise cancellation – Plug & Play, Multiple modes,30m Range, HD Sound Quality, Up to 15 Hours working time , Omnidirectional Pickup, Type-C Port/Lightning/3.5mm Jack, – Perfect for Live Shows, Interviews, Vlogs etc",
+    "Gizmore Dual wireless mic with noise cancellation – Plug & Play, 30m Range, HD Sound Quality, Rechargeable Battery (Up to 12 Hours), Omnidirectional Pickup, Type-C connetivity, – Perfect for Live Shows, Interviews, Vlogs, & Short Videos"
+   ]
+  },
+  "hidden_specs": {
+   "found_by_ai": 236,
+   "not_filterable": 236,
+   "pct": 100.0,
+   "by_spec": {
+    "wattage": 89,
+    "battery life": 42,
+    "capacity (mAh)": 22,
+    "screen size": 17,
+    "Bluetooth calling": 16,
+    "Bluetooth version": 16
+   }
+  },
+  "missing_specs": {
+   "water resistance": 57,
+   "battery life": 18,
+   "driver size": 16,
+   "display type": 10,
+   "battery days": 8,
+   "Bluetooth version": 7
+  },
+  "duplicates": {
+   "groups": 0,
+   "extra_listings": 0,
+   "pct": 0.0,
+   "examples": []
+  },
+  "out_of_stock": {
+   "count": 67,
+   "pct": 40.1,
+   "feed_hides_stock": false
+  },
+  "score": 45
+ },
+ "search": {
+  "queries": 31,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 48,
+    "useful_pct": 52,
+    "precision@5": 0.277
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 94,
+    "precision@5": 0.6
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "GIZMORE Gizbud 872 ANC Wireless Earbuds, Up to 45dB Noise Cancellation, 45ms Low Latency Gaming, Quad Mic with ENC, Up to 70 Hours Playtime, 13mm Driver, Digital LED Display"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "GIZMORE ELITE 852 ANC with 36dB Type-C Fast Charging TWS",
+      "GIZMORE Gizbud 872 ANC Wireless Earbuds, Up to 45dB Noise Cancellation, 45ms Low Latency Gaming, Quad Mic with ENC, Up to 70 Hours Playtime, 13mm Driver, Digital LED Display"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "GIZMORE Gizbud 872 ANC Wireless Earbuds, Up to 45dB Noise Cancellation, 45ms Low Latency Gaming, Quad Mic with ENC, Up to 70 Hours Playtime, 13mm Driver, Digital LED Display",
+      "GIZMORE AEROPOD 858 ANC + ENC in Ear TWS With 4 Mic, 50 Hours Playtime"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "GIZMORE ELITE 852 ANC with 36dB Type-C Fast Charging TWS",
+      "GIZMORE 871 RAGA TWS Wireless Charging Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "neckband under 1500",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZMORE MN231 Silk Wireless Neckband | Magnetic Snap On/Off | USB Type-C Charging | Soft Silicone Neckband | Dedicated Function Keys | Water-Resistant Design | Bluetooth Earphones",
+      "GIZ MN231H Bluetooth Neckband with Magnetic Hall Switch | 40H Playtime | HD Voice | Extra Bass | Type-C Charging | Comfortable Fit | Voice Assistant | Magnetic Earpiece"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZMORE MN217 Wireless Bluetooth 5.0 in Ear Neckband",
+      "GIZMORE MN218 SLIMX Wireless Bluetooth 5.0 in Ear Neckband"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with bluetooth calling under 2500",
+    "keyword": {
+     "results": 3,
+     "relevant": 3,
+     "top": [
+      "GIZFIT 985 Orbit S Smartwatch with 1.5\" (3.81 cm) Big Display, Bluetooth Calling, Dial Pad, 5-Day Battery*, Zinc Alloy Body, 22mm Strap, Multi-Sports Modes, Voice Assistant, Health & Notification Tracking (Android & iOS)",
+      "Gizmore Gizfit 984 Orbit Z Smartwatch with 1.39” Round Display, Bluetooth Calling, Voice Assistant, Hindi Language Support, Multi Sports Mode, Heart Rate Monitor, Custom Watch Faces, Zinc Alloy Body – Upto 7 days* working time"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZMORE Vogue 1.95 inch (4.85cm) Always-On Display BT Calling Smartwatch",
+      "GIZMORE Prime 1.45 Inch (3.6 cm) Amoled Display BT Calling Smartwatch"
+     ]
+    }
+   },
+   {
+    "q": "amoled smartwatch",
+    "keyword": {
+     "results": 3,
+     "relevant": 3,
+     "top": [
+      "GIZMORE Prime 1.45 Inch (3.6 cm) Amoled Display BT Calling Smartwatch",
+      "GIZMORE DAZZLE Pro 1.19 Inch AMOLED Always-On Curved Display BT Calling Smartwatch (Rose Gold)"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "GIZMORE Glow Z 1.78 inch (4.52 cm) AMOLED Always-On Display BT Calling Smartwatch",
+      "GIZMORE Prime 1.45 Inch (3.6 cm) Amoled Display BT Calling Smartwatch"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with 7 day battery",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "GIZFIT 982 NEXO  Smartwatch – 2.01” Display | Rotating Crown | Hindi Language Support | Voice Assistant | Up to 7 Days Battery Life"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "GIZFIT 982 NEXO  Smartwatch – 2.01” Display | Rotating Crown | Hindi Language Support | Voice Assistant | Up to 7 Days Battery Life",
+      "GIZMORE Cloud 1.85 inch (4.69 cm) HD IPS Large Display BT Calling Smartwatch"
+     ]
+    }
+   },
+   {
+    "q": "party speaker above 100W",
+    "keyword": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "GIZMORE THUNDER BUDDY 60 W  Karaoke BT Portable Party Speaker",
+      "GIZMORE Trolley T4000 WOODY BASS 80 W Bluetooth Party Speaker"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "GIZMORE 140W THUNDER PRO T140 Party Speaker",
+      "GIZMORE Trolley T4000 WOODY BASS 80 W Bluetooth Party Speaker"
+     ]
+    }
+   },
+   {
+    "q": "portable bluetooth speaker under 2000",
+    "keyword": {
+     "results": 3,
+     "relevant": 3,
+     "top": [
+      "GIZMORE BeatPod 8W Bluetooth Speaker with Rubber Finish, Silicone Loop, TWS Pairing, Multiple Connectivity Options, Up to 4 Hours Playtime, Portable Design",
+      "GIZMORE T40 Thunder Play 30W Party Speaker with Wired Mic | Portable Bluetooth Speaker | RGB Spectrum Lights | Dual 4-Inch Woofers | Powerful Bass | 3 Hours Playtime | Karaoke Speaker for Parties, Home & Outdoor"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZMORE MS505 Cube 5W Wireless Bluetooth Portable Speaker",
+      "GIZMORE BeatPod 8W Bluetooth Speaker with Rubber Finish, Silicone Loop, TWS Pairing, Multiple Connectivity Options, Up to 4 Hours Playtime, Portable Design"
+     ]
+    }
+   },
+   {
+    "q": "waterproof speaker for the pool",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "GIZMORE T40 Thunder Play 30W Party Speaker with Wired Mic | Portable Bluetooth Speaker | RGB Spectrum Lights | Dual 4-Inch Woofers | Powerful Bass | 3 Hours Playtime | Karaoke Speaker for Parties, Home & Outdoor",
+      "GIZMORE 220W Thunder DJ Trolley Party Speaker"
+     ]
+    }
+   },
+   {
+    "q": "dolby soundbar with subwoofer",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "GIZBAR 120W 2.1 Wired Soundbar with Extra Deep Bass Subwoofer",
+      "GIZBAR 360 300W Soundbar with 6.5\" Subwoofer | 360° Theatre Sound | Multiple EQ Modes | HDMI, Optical, AUX Connectivity | Wall Mountable Design"
+     ]
+    }
+   },
+   {
+    "q": "soundbar under 5000",
+    "keyword": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "GIZBAR 30, 30W Powerful Soundbar with Dual Drivers, 3 Hours Playback, Built-in Rechargeable Battery, AUX/USB/TF/COAX & Bluetooth Connectivity, Wall Mountable Design for TV, Music & Movies",
+      "GIZMORE GIZBAR 2400 – 24W Bluetooth Soundbar with Immersive Sound, Rotating Crown Multifunction Button, TWS, Matte Finish, Up to 8 Hours Playtime"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZMORE BAR6100 60W RMS Portable Bluetooth Soundbar",
+      "GIZMORE 1200Ultra 12W RMS Bluetooth Soundbar"
+     ]
+    }
+   },
+   {
+    "q": "20000mah power bank",
+    "keyword": {
+     "results": 3,
+     "relevant": 3,
+     "top": [
+      "GIZ PD20K25 35W PD Power Bank 20000mAh with Type-C Input & Output, Dual USB Fast Charging, Supports Laptop Charging, Compact Portable design",
+      "GIZMORE PB20KP5 20000mAh 2.4A Fast Charging Power Bank"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "GIZMORE PB20KP5 20000mAh 2.4A Fast Charging Power Bank",
+      "GIZMORE PD20KP2 20000mAh PD 22.5W Fast Charging Power Bank"
+     ]
+    }
+   },
+   {
+    "q": "magnetic wireless power bank",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZMORE PD10K45 VoltGo iMag 10000mAh Magnetic Wireless Power Bank, 15W Wireless Charging, 20W Wired Charging, Soft-Touch Finish, Metallic Build, Portable Design for Compatible Magnetic Charging Devices",
+      "GIZ PD10K 10000mAh iMag Magnetic Wireless Power Bank with Metallic stand | 15W Wireless Fast Charging | 22.5W PD Wired Charging | Digital Display | Slim & Portable | Dual Output | Strong Magnetic Grip"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZMORE PD10K45 VoltGo iMag 10000mAh Magnetic Wireless Power Bank, 15W Wireless Charging, 20W Wired Charging, Soft-Touch Finish, Metallic Build, Portable Design for Compatible Magnetic Charging Devices",
+      "GIZMORE PD10KP8 iMAG 10000mAh 15W Magnetic Wireless Magsafe Power Bank"
+     ]
+    }
+   },
+   {
+    "q": "65W fast charger",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "GIZMORE PA665 65W Super VOOC USB Fast Charger Adapter"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "GIZMORE PA665 65W Super VOOC USB Fast Charger Adapter",
+      "GIZMORE PD65KP Rapid Charge 30000mAh Power Bank – 4 Power Output PORT, 65W PD Type C, 18W USB Fast Charging, supports laptop charging, Premium Build, – Metallic Crome Finish, with digital display, Low Power Consumption."
+     ]
+    }
+   },
+   {
+    "q": "usb c to c cable",
+    "keyword": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "GIZMORE 240W Type-C to Type-C Magnetic Charging Cable | 1M Nylon Spiral Braided | Self-Winding Flat Design | Aluminum Zinc Alloy Connectors | Fast Charging & Data Transfer | Compatible with USB-C Devices",
+      "GIZMORE WCC102 100W Type-C to Type-C Gaming Cable | 1M Flat Nylon Braided | 90° L-Shaped Connector | Premium Metal Connectors | Fast Charging & Data Transfer | Compatible with USB-C Devices"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZMORE WCC100 Type-C to Type-C 100W Braided Fast Charging Cable",
+      "GIZMORE Super-Fast Multi-Connector 4-in-1 Type-C & Lightning Cable"
+     ]
+    }
+   },
+   {
+    "q": "car charger",
+    "keyword": {
+     "results": 2,
+     "relevant": 2,
+     "top": [
+      "Gizmore CC 706 CarBolt Max 65W Superfast Car Charger (PD 35W + QC 30W) | Multi-Protocol | PPS | Type-C & USB Output | Alloy Metal Body | LED Indicator | SVOOC | Quick Charge",
+      "GIZMORE 38W Super-Fast Car Charger"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Gizmore CC 706 CarBolt Max 65W Superfast Car Charger (PD 35W + QC 30W) | Multi-Protocol | PPS | Type-C & USB Output | Alloy Metal Body | LED Indicator | SVOOC | Quick Charge",
+      "GIZMORE 38W Super-Fast Car Charger"
+     ]
+    }
+   },
+   {
+    "q": "dashcam",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Gizmore Auto Sight Wi-Fi Dash Camera – USB Plug & Play, 360° Rotatable Design, 2MP FHD 1080p Recording, Loop Recording, 145° Wide View, Super Night Vision, Wi-Fi Support with Viidure App for Easy Viewing",
+      "Gizmore Dual wireless mic with noise cancellation – Plug & Play, 30m Range, HD Sound Quality, Rechargeable Battery (Up to 12 Hours), Omnidirectional Pickup, Type-C connetivity, – Perfect for Live Shows, Interviews, Vlogs, & Short Videos"
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "GIZMORE Gizbud 872 ANC Wireless Earbuds, Up to 45dB Noise Cancellation, 45ms Low Latency Gaming, Quad Mic with ENC, Up to 70 Hours Playtime, 13mm Driver, Digital LED Display"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZMORE Gizbud 872 ANC Wireless Earbuds, Up to 45dB Noise Cancellation, 45ms Low Latency Gaming, Quad Mic with ENC, Up to 70 Hours Playtime, 13mm Driver, Digital LED Display",
+      "GIZMORE ELITE 852 ANC with 36dB Type-C Fast Charging TWS"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "GIZMORE MN225 ROCK High Bass Bluetooth 5.0 in Ear Neckband",
+      "GIZBUD 869 OvalPod TWS Earbuds | 25H Playtime | Smart Touch Controls | Voice Assistant Support | IPX4 Water Resistance | Bluetooth 5.3 Wireless Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "GIZMORE MN225 BEATS High Bass Bluetooth 5.0 in Ear Neckband",
+      "GIZMORE CURVEPOD 855 In-Ear TWS with Up to 50Hrs Playtime"
+     ]
+    }
+   },
+   {
+    "q": "calling wali smartwatch 3000 ke andar",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZFIT 985 Orbit S Smartwatch with 1.5\" (3.81 cm) Big Display, Bluetooth Calling, Dial Pad, 5-Day Battery*, Zinc Alloy Body, 22mm Strap, Multi-Sports Modes, Voice Assistant, Health & Notification Tracking (Android & iOS)",
+      "GIZFIT 985 ORBIT X Smartwatch | 1.5” Display | Sporty Metal Design | Rotating Crown | Advanced Bluetooth Calling | Multi-Sports Modes | 5 Days* working time"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZMORE Prime 1.45 Inch (3.6 cm) Amoled Display BT Calling Smartwatch",
+      "GIZMORE Vogue 1.95 inch (4.85cm) Always-On Display BT Calling Smartwatch"
+     ]
+    }
+   },
+   {
+    "q": "lambi battery wala neckband",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "GIZ MN231H Bluetooth Neckband with Magnetic Hall Switch | 40H Playtime | HD Voice | Extra Bass | Type-C Charging | Comfortable Fit | Voice Assistant | Magnetic Earpiece",
+      "GIZMORE MN231 Silk Wireless Neckband | Magnetic Snap On/Off | USB Type-C Charging | Soft Silicone Neckband | Dedicated Function Keys | Water-Resistant Design | Bluetooth Earphones"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "GIZMORE GIZBUD 870 MiniPod Wireless Earbuds with 13mm Driver, Touch Controls",
+      "GIZBUD 869 OvalPod TWS Earbuds | 25H Playtime | Smart Touch Controls | Voice Assistant Support | IPX4 Water Resistance | Bluetooth 5.3 Wireless Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "GIZMORE AEROPOD 858 ANC + ENC in Ear TWS With 4 Mic, 50 Hours Playtime",
+      "GIZMORE ELITE 852 ANC with 36dB Type-C Fast Charging TWS"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "GIZBUD 869 OvalPod TWS Earbuds | 25H Playtime | Smart Touch Controls | Voice Assistant Support | IPX4 Water Resistance | Bluetooth 5.3 Wireless Earbuds",
+      "GIZMORE ELITE 852 ANC with 36dB Type-C Fast Charging TWS"
+     ]
+    }
+   },
+   {
+    "q": "loud speaker for a house party",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZMORE T40 Thunder Play 30W Party Speaker with Wired Mic | Portable Bluetooth Speaker | RGB Spectrum Lights | Dual 4-Inch Woofers | Powerful Bass | 3 Hours Playtime | Karaoke Speaker for Parties, Home & Outdoor",
+      "GIZMORE T180 Ultra 180W Bluetooth Party Speaker with Dual Wireless Mic, RGB Lights, 3-Hour Playtime, USB /AUX/TF Card Support, TWS, Remote Control"
+     ]
+    }
+   },
+   {
+    "q": "watch to track my morning walk",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Gizmore X-Tag – Global Item Finder with Sound Reminder, Worldwide Tracking, Out-of-Range Alert, Seamless with Apple Find My Device app | Compatible with iOS 14 & Above",
+      "GIZMORE GIZFIT 998 Pulse Z Smart Fitness Band with 60 Days Battery Life 60 days battery life, zinc alloy casing, 100+ sports modes, sleep tracking, 3 ATM water resistance"
+     ]
+    }
+   },
+   {
+    "q": "fast charging power bank for travel",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "GIZ PD20K48 Ultra-Fast Power Bank 10000mAh, 22.5W Super Slim Portable Charger, Type-C & Micro USB Input, LED Indicator, Lightweight Powerbank for Android & iPhone",
+      "GIZ PD10K22 10000mAh Power Bank with Built-in Type-C & Lightning Cable | 22.5W Fast Charging | Smart Digital Display | Pocket Friendly | 2 Colors"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "GIZMORE MN217 Wireless Bluetooth 5.0 in Ear Neckband",
+      "GIZMORE AEROPOD 858 ANC + ENC in Ear TWS With 4 Mic, 50 Hours Playtime"
+     ]
+    }
+   },
+   {
+    "q": "charger for my iphone",
+    "keyword": {
+     "results": 4,
+     "relevant": 2,
+     "top": [
+      "GIZ PD20K48 Ultra-Fast Power Bank 10000mAh, 22.5W Super Slim Portable Charger, Type-C & Micro USB Input, LED Indicator, Lightweight Powerbank for Android & iPhone",
+      "GIZMORE 3-in-1 Magnetic Wireless Charger, 15W Fast Charging Dock for iPhone, 2.5W for Apple Watch, 5W for AirPods, Magnetic Alignment, Slim & Lightweight Wireless Charging hub"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "GIZMORE 3-in-1 Magnetic Wireless Charger, 15W Fast Charging Dock for iPhone, 2.5W for Apple Watch, 5W for AirPods, Magnetic Alignment, Slim & Lightweight Wireless Charging hub",
+      "GIZMORE Wireless PAD 15W Wireless Charger Compatible with iPhone 12 & Above"
+     ]
+    }
+   }
+  ]
+ }
+}

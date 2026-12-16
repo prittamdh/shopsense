@@ -1,0 +1,846 @@
+{
+ "id": "zebronics",
+ "name": "Zebronics",
+ "base_url": "https://zebronics.com",
+ "date": "2026-12-16",
+ "checks": {
+  "products": 1876,
+  "categories": {
+   "other": 621,
+   "speaker": 245,
+   "gaming_accessory": 157,
+   "cable": 142,
+   "charger": 103,
+   "mouse": 90,
+   "power_bank": 86,
+   "keyboard": 85,
+   "soundbar": 77,
+   "projector": 52,
+   "headphones": 44,
+   "usb_hub": 41,
+   "wired_earphones": 31,
+   "car_accessory": 30,
+   "smartwatch": 21,
+   "tws_earbuds": 20,
+   "microphone": 14,
+   "neckband": 13,
+   "unknown": 4
+  },
+  "no_category": {
+   "count": 0,
+   "pct": 0.0,
+   "examples": []
+  },
+  "fragmented_categories": [
+   [
+    "speaker",
+    {
+     "Wireless Speakers": 92,
+     "DJ Speakers": 50,
+     "Trolley Speakers": 23,
+     "Tower Speakers": 23,
+     "2.0 Speakers": 16,
+     "5.1 Speakers": 11,
+     "4.1 Speakers": 10,
+     "2.1 Speakers": 7,
+     "Mini Soundbar": 5,
+     "LED TV": 3,
+     "7.1 speakers": 2,
+     "Tire Inflator": 1,
+     "Bookshelf Speaker": 1,
+     "Upto 5000 MAh": 1
+    }
+   ],
+   [
+    "gaming_accessory",
+    {
+     "Gaming Cabinets": 77,
+     "Cooling Pads / Stands": 16,
+     "Reduced Height Cabinet": 9,
+     "Gaming CPU Fan": 6,
+     "Gamepad": 6,
+     "AIO Coolers": 6,
+     "Gaming Mousepad": 5,
+     "Graphics Card": 5,
+     "Mouse Pad": 4,
+     "Controller Charging Dock": 3,
+     "Gaming Chairs": 3,
+     "Premium Power Supply": 3,
+     "Mobile Cooler": 2,
+     "Slim Cabinet": 2,
+     "Headphone Stand": 2,
+     "Wired Combo": 2,
+     "Intermediate Cabinet": 2,
+     "Mini ITX Cabinet": 1,
+     "Keyboard Wrist Rest": 1,
+     "Premium Gaming Keyboard and Mouse Combo": 1,
+     "Mobile Gaming Case": 1
+    }
+   ],
+   [
+    "cable",
+    {
+     "Type C Cables": 55,
+     "CAT 6 Cables": 16,
+     "HDMI Cable": 13,
+     "Micro USB Cables": 13,
+     "Lightning Cables": 9,
+     "AUX Cables": 4,
+     "4 in 1": 3,
+     "USB Extension Cable": 3,
+     "HDMI Adapters": 3,
+     "Printer Cable": 3,
+     "CCTV Network Cable": 3,
+     "BNC/DC": 2,
+     "Power Cord": 2,
+     "Optical Cables": 2,
+     "OTG Cable": 2,
+     "USB Device": 2,
+     "3 In 1": 2,
+     "Cable Protector": 1,
+     "Type C Multiport Adapter": 1,
+     "DVI Cables": 1,
+     "MFI Cables": 1,
+     "2 In 1": 1
+    }
+   ],
+   [
+    "charger",
+    {
+     "Mobile USB Charger": 36,
+     "Wireless Charger": 11,
+     "Car Charger": 10,
+     "AC Adapter - Upto 45 Watts": 9,
+     "AC Adapter - Upto 65 Watts": 9,
+     "Indoor Power Supply": 8,
+     "Travel Adapters": 5,
+     "AC Adapter - Upto 92 Watts": 4,
+     "8 Port With USB": 3,
+     "CCTV Power Adapter": 2,
+     "6 Port": 1,
+     "3 Port With USB": 1,
+     "Outdoor Power Supply": 1,
+     "5 Port With USB": 1,
+     "3 Port": 1,
+     "Charging Docking Station": 1
+    }
+   ],
+   [
+    "mouse",
+    {
+     "Wireless Mouse": 51,
+     "Premium Gaming Mouse": 22,
+     "Wired Mouse": 14,
+     "Mouse Pad": 3
+    }
+   ]
+  ],
+  "thin_description": {
+   "count": 2,
+   "pct": 0.1
+  },
+  "no_image": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "long_titles": {
+   "count": 2,
+   "pct": 0.1,
+   "examples": [
+    "Zeb TA2000UCLVAP – 11 in 1 USB Type C Multiport Adapter with USB, HDMI, VGA, 3.5mm, RJ45, SD, Micro SD, Type C PD",
+    "Zeb TA1500UCVP – 7 in 1 USB Type C Multiport Adapter with USB, HDMI, SD, Micro SD, Type C PD"
+   ]
+  },
+  "hidden_specs": {
+   "found_by_ai": 975,
+   "not_filterable": 891,
+   "pct": 91.4,
+   "by_spec": {
+    "wattage": 460,
+    "battery life": 201,
+    "driver size": 76,
+    "Bluetooth version": 54,
+    "water resistance": 19,
+    "screen size": 19
+   }
+  },
+  "missing_specs": {
+   "water resistance": 259,
+   "battery life": 121,
+   "wattage": 38,
+   "Bluetooth version": 23,
+   "display type": 10,
+   "capacity (mAh)": 7
+  },
+  "duplicates": {
+   "groups": 44,
+   "extra_listings": 52,
+   "pct": 2.8,
+   "examples": [
+    {
+     "count": 5,
+     "titles": [
+      "Zeb S27A (75Hz)",
+      "Zeb S27A (220Hz)",
+      "Zeb S27A (200Hz)"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "Zeb EA127 (75Hz)",
+      "Zeb EA127 (165Hz)",
+      "Zeb EA127 (100Hz)"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "Zeb AC32FHD LED (75Hz)",
+      "Zeb AC32FHD LED (165Hz)",
+      "Zeb AC32FHD LED (220Hz)"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "Zeb A24FHD LED (75 Hz)",
+      "Zeb A24FHD LED (100Hz)",
+      "Zeb A24FHD LED (165Hz)"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "Zeb A27FHD LED (75hz)",
+      "Zeb A27FHD LED (100Hz)",
+      "Zeb A27FHD LED (165hz)"
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 1,
+   "pct": 0.1,
+   "feed_hides_stock": false
+  },
+  "score": 76
+ },
+ "search": {
+  "queries": 36,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 78,
+    "useful_pct": 17,
+    "precision@5": 0.133
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 69,
+    "precision@5": 0.489
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Zeb Buds C9",
+      "Zeb Buds 80 C"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Zeb Meteoroid",
+      "Zeb Evolve"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Zeb Pods K2",
+      "Zeb Sound Bomb 7"
+     ]
+    }
+   },
+   {
+    "q": "cheap wired earphones with mic under 500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zeb Buds 50",
+      "Zeb Buds 80"
+     ]
+    }
+   },
+   {
+    "q": "neckband under 1500",
+    "keyword": {
+     "results": 2,
+     "relevant": 2,
+     "top": [
+      "Zeb Escape 10",
+      "Zeb Evolve"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Zeb Escape 10",
+      "Zeb Evolve"
+     ]
+    }
+   },
+   {
+    "q": "over ear headphones with ANC",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zeb Silencio 111",
+      "Zeb Silencio 200T"
+     ]
+    }
+   },
+   {
+    "q": "wireless headphones under 2000",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zeb Boom (Wireless)",
+      "Zeb Paradise 200"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zeb Boom (Wireless)",
+      "Zeb Thunder Pro"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with bluetooth calling under 2500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Zeb Escape 10",
+      "Zeb Boom (Wireless)"
+     ]
+    }
+   },
+   {
+    "q": "amoled smartwatch",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zeb Mamba",
+      "Zeb Winter"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with 7 day battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Zeb Fit S1",
+      "Zeb Winter"
+     ]
+    }
+   },
+   {
+    "q": "party speaker above 100W",
+    "keyword": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Zeb Party Fyre 150",
+      "Zeb Party Fyre 200"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Zeb Party Fyre 120",
+      "Zeb Party Fyre 800"
+     ]
+    }
+   },
+   {
+    "q": "portable bluetooth speaker under 2000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Esteem, Zeb PW2000BTCF",
+      "Zeb Delight"
+     ]
+    }
+   },
+   {
+    "q": "waterproof speaker for the pool",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Zeb 450 Moving Monster 2X8L",
+      "Zeb 451 Moving Monster 2X8L with dual mic"
+     ]
+    }
+   },
+   {
+    "q": "dolby soundbar with subwoofer",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Zeb Juke Bar 9400 Pro Dolby 5.1",
+      "Zeb Juke Bar 9800 DWS Pro Dolby Atmos"
+     ]
+    }
+   },
+   {
+    "q": "soundbar under 5000",
+    "keyword": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Zeb Astra 20R",
+      "Zeb Vita Bar 202"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zeb Juke bar 1600",
+      "Zeb Juke bar 1610"
+     ]
+    }
+   },
+   {
+    "q": "20000mah power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zeb EnergiTank 20MR1",
+      "Zeb MB20000R8"
+     ]
+    }
+   },
+   {
+    "q": "magnetic wireless power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Zeb EnergiSafe 10R1",
+      "Zeb EnergiPod PB33"
+     ]
+    }
+   },
+   {
+    "q": "65W fast charger",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Zeb UT65",
+      "65W GaN (Zeb-RC65A)"
+     ]
+    }
+   },
+   {
+    "q": "usb c to c cable",
+    "keyword": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Zeb MA200 with Type C cable",
+      "Zeb MA200 with Micro USB cable"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Zeb TU15V",
+      "Zeb UCC101"
+     ]
+    }
+   },
+   {
+    "q": "car charger",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zeb CC82",
+      "Zeb CC30"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zeb CC242A3 with Type C Cable",
+      "Zeb CC514AE"
+     ]
+    }
+   },
+   {
+    "q": "dashcam",
+    "keyword": {
+     "results": 2,
+     "relevant": 0,
+     "top": [
+      "Zeb DC20",
+      "Zeb DC4020"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Zeb DC20",
+      "Zeb DC4020"
+     ]
+    }
+   },
+   {
+    "q": "wireless mouse under 800",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zeb Jaguar 210",
+      "Zeb Glassy 20"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zeb Dash Plus",
+      "Zeb Dazzle 10"
+     ]
+    }
+   },
+   {
+    "q": "usb hub with hdmi",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Zeb TA150 Pro",
+      "Zeb 150HB"
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Zeb Sound Bomb G1",
+      "Zeb Paradise Plus"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Zeb Sound Bomb G1",
+      "Zeb Sound Bomb 1"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Zeb Bro +",
+      "Zeb Buds 55"
+     ]
+    }
+   },
+   {
+    "q": "calling wali smartwatch 3000 ke andar",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Zeb Escape 10",
+      "Zeb Pods Zi 12"
+     ]
+    }
+   },
+   {
+    "q": "lambi battery wala neckband",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zeb Escape 100",
+      "Zeb Yoga 111"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Zeb Sound Bomb 1",
+      "Zeb Sound Bomb G1"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Zeb Yoga N3",
+      "Zeb Sound Bomb 1"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Zeb Sound Bomb G1",
+      "Zeb Sound Bomb 1"
+     ]
+    }
+   },
+   {
+    "q": "loud speaker for a house party",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Zeb 450 Moving Monster 2X8L",
+      "Zeb Party Fyre 700"
+     ]
+    }
+   },
+   {
+    "q": "watch to track my morning walk",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Circle",
+      "Zeb Gemini"
+     ]
+    }
+   },
+   {
+    "q": "fast charging power bank for travel",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Zeb EnergiPod",
+      "Zeb EnergiPod PB33"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Zeb Duke 2",
+      "Zeb Jet"
+     ]
+    }
+   },
+   {
+    "q": "charger for my iphone",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Zeb One Tag",
+      "Zeb Magboost"
+     ]
+    }
+   }
+  ]
+ }
+}

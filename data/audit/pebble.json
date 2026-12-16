@@ -1,0 +1,609 @@
+{
+ "id": "pebble",
+ "name": "Pebble",
+ "base_url": "https://pebblecart.com",
+ "date": "2026-12-16",
+ "checks": {
+  "products": 127,
+  "categories": {
+   "smartwatch": 30,
+   "speaker": 20,
+   "charger": 15,
+   "other": 12,
+   "tws_earbuds": 11,
+   "power_bank": 11,
+   "cable": 7,
+   "soundbar": 5,
+   "watch_strap": 3,
+   "smart_ring": 3,
+   "keyboard": 3,
+   "smart_glasses": 2,
+   "headphones": 2,
+   "fitness_band": 2,
+   "car_accessory": 1
+  },
+  "no_category": {
+   "count": 1,
+   "pct": 0.8,
+   "examples": [
+    "Strap For Qore Smart Band"
+   ]
+  },
+  "fragmented_categories": [
+   [
+    "charger",
+    {
+     "accessories": 10,
+     "Charger": 3,
+     "Wireless Charger": 2
+    }
+   ],
+   [
+    "power_bank",
+    {
+     "accessories": 5,
+     "power bank": 4,
+     "electronics": 2
+    }
+   ],
+   [
+    "watch_strap",
+    {
+     "accessories": 1,
+     "(blank)": 1,
+     "smart watch": 1
+    }
+   ]
+  ],
+  "thin_description": {
+   "count": 18,
+   "pct": 14.2
+  },
+  "no_image": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "long_titles": {
+   "count": 0,
+   "pct": 0.0,
+   "examples": []
+  },
+  "hidden_specs": {
+   "found_by_ai": 141,
+   "not_filterable": 139,
+   "pct": 98.6,
+   "by_spec": {
+    "wattage": 42,
+    "screen size": 20,
+    "display type": 19,
+    "Bluetooth calling": 17,
+    "battery life": 8,
+    "driver size": 8
+   }
+  },
+  "missing_specs": {
+   "battery days": 26,
+   "water resistance": 26,
+   "battery life": 25,
+   "screen size": 12,
+   "Bluetooth version": 9,
+   "display type": 9
+  },
+  "duplicates": {
+   "groups": 2,
+   "extra_listings": 2,
+   "pct": 1.6,
+   "examples": [
+    {
+     "count": 2,
+     "titles": [
+      "20W Ultra Fast Charger"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "25W Ultra Fast Charger"
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 61,
+   "pct": 48.0,
+   "feed_hides_stock": false
+  },
+  "score": 73
+ },
+ "search": {
+  "queries": 29,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 86,
+    "useful_pct": 14,
+    "precision@5": 0.055
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 83,
+    "precision@5": 0.476
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Luxe Buds Z1",
+      "Luxe Buds X1"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Blissbuds Noir",
+      "Blissbuds Hue"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Luxe Buds Z1",
+      "Groov 50"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with bluetooth calling under 2500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Cosmos Air",
+      "Hive"
+     ]
+    }
+   },
+   {
+    "q": "amoled smartwatch",
+    "keyword": {
+     "results": 4,
+     "relevant": 3,
+     "top": [
+      "Royale Air",
+      "Royale Icon"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Gravity",
+      "Royale Air"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with 7 day battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Pixie",
+      "Qore™ Ultra"
+     ]
+    }
+   },
+   {
+    "q": "party speaker above 100W",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Groov 50",
+      "Photon"
+     ]
+    }
+   },
+   {
+    "q": "portable bluetooth speaker under 2000",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "Groov 16"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Photon",
+      "Orbit"
+     ]
+    }
+   },
+   {
+    "q": "waterproof speaker for the pool",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Glide 16",
+      "Glide 20"
+     ]
+    }
+   },
+   {
+    "q": "dolby soundbar with subwoofer",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Magna 12",
+      "Magna 24SS"
+     ]
+    }
+   },
+   {
+    "q": "soundbar under 5000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Magna 8",
+      "POD X1"
+     ]
+    }
+   },
+   {
+    "q": "20000mah power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Rapid Electra20",
+      "Rapid Nova20"
+     ]
+    }
+   },
+   {
+    "q": "magnetic wireless power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Rapid Mag Pro",
+      "Rapid Air"
+     ]
+    }
+   },
+   {
+    "q": "65W fast charger",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "65W Gan Charger",
+      "18W 3A Fast Charger"
+     ]
+    }
+   },
+   {
+    "q": "usb c to c cable",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "PNCC100",
+      "PBAC30"
+     ]
+    }
+   },
+   {
+    "q": "car charger",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "PCC38 Car Charger"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "PCC38 Car Charger",
+      "18W 3A Fast Charger"
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Striker buds",
+      "Luxe Buds X1"
+     ]
+    }
+   },
+   {
+    "q": "smart ring",
+    "keyword": {
+     "results": 4,
+     "relevant": 3,
+     "top": [
+      "Iris Smart Ring",
+      "Halo Ring Size Kit"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Iris Smart Ring",
+      "Halo 2"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "CurveBuds Earbuds",
+      "Luxe Buds X1"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "CurveBuds Earbuds",
+      "Blissbuds Hue"
+     ]
+    }
+   },
+   {
+    "q": "calling wali smartwatch 3000 ke andar",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Stella",
+      "Vienna"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "CurveBuds Earbuds",
+      "Vision Buds"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "CurveBuds Earbuds",
+      "Luxe Buds X1"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "CurveBuds Earbuds",
+      "Blissbuds Noir"
+     ]
+    }
+   },
+   {
+    "q": "loud speaker for a house party",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Groov 50",
+      "Chorus"
+     ]
+    }
+   },
+   {
+    "q": "watch to track my morning walk",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Drop Tag",
+      "OTAG"
+     ]
+    }
+   },
+   {
+    "q": "fast charging power bank for travel",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Rapid Electra20",
+      "Rapid Electra10"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Escape Studio",
+      "Luxe Buds Z1"
+     ]
+    }
+   },
+   {
+    "q": "charger for my iphone",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "45W Gan Charger",
+      "65W Gan Charger"
+     ]
+    }
+   }
+  ]
+ }
+}

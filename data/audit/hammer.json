@@ -1,0 +1,764 @@
+{
+ "id": "hammer",
+ "name": "Hammer",
+ "base_url": "https://hammeronline.in",
+ "date": "2026-12-16",
+ "checks": {
+  "products": 216,
+  "categories": {
+   "smartwatch": 61,
+   "tws_earbuds": 48,
+   "other": 19,
+   "charger": 15,
+   "cable": 13,
+   "neckband": 12,
+   "speaker": 10,
+   "headphones": 10,
+   "wired_earphones": 7,
+   "fitness_band": 6,
+   "power_bank": 5,
+   "gaming_accessory": 4,
+   "soundbar": 3,
+   "car_accessory": 1,
+   "usb_hub": 1,
+   "unknown": 1
+  },
+  "no_category": {
+   "count": 38,
+   "pct": 17.6,
+   "examples": [
+    "HAMMER Desk Essential LS6 Portable Laptop Stand with Adjustable Height",
+    "Hammer 27W Fast Charging Type-C to Lightning Cable with 8 pins, pure c",
+    "Hammer Vibe ENC Bluetooth Gaming Headphone Long Play Time",
+    "Hammer Gan Charger 65W Type C & USB Port Fast Charger"
+   ]
+  },
+  "fragmented_categories": [
+   [
+    "tws_earbuds",
+    {
+     "Truly Wireless Earbuds": 40,
+     "Wireless Earphones": 4,
+     "(blank)": 2,
+     "Headphones": 1,
+     "GYM": 1
+    }
+   ],
+   [
+    "charger",
+    {
+     "Power Adapters & Chargers": 7,
+     "(blank)": 5,
+     "Wireless Charger": 2,
+     "Power Adapter & Charger Accessories": 1
+    }
+   ],
+   [
+    "cable",
+    {
+     "Cable": 8,
+     "OTG": 2,
+     "Audio Jack": 1,
+     "(blank)": 1,
+     "Cables": 1
+    }
+   ],
+   [
+    "neckband",
+    {
+     "Wireless Earphones": 5,
+     "Neckband": 4,
+     "(blank)": 3
+    }
+   ],
+   [
+    "gaming_accessory",
+    {
+     "Mobile Accessories": 2,
+     "Laptop Accessories": 1,
+     "(blank)": 1
+    }
+   ]
+  ],
+  "thin_description": {
+   "count": 26,
+   "pct": 12.0
+  },
+  "no_image": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "long_titles": {
+   "count": 42,
+   "pct": 19.4,
+   "examples": [
+    "Pulse Oximeter Fingertip, Blood Oxygen Saturation Monitor Fingertip, Blood Oxygen Meter Finger Oximeter Finger with Pulse, SpO2 Monitor Finger for Oxygen (Blue)",
+    "HAMMER 84W 3 in 1 Car Charger, 85 cm Retractable Cable (33W Type-C PD), Dual Port (18W USB Type-A & 33W Type-C) for Laptop, Android, iPhone, Earbuds"
+   ]
+  },
+  "hidden_specs": {
+   "found_by_ai": 349,
+   "not_filterable": 319,
+   "pct": 91.4,
+   "by_spec": {
+    "battery life": 47,
+    "Bluetooth calling": 47,
+    "screen size": 44,
+    "wattage": 32,
+    "Bluetooth version": 31,
+    "battery days": 30
+   }
+  },
+  "missing_specs": {
+   "water resistance": 47,
+   "driver size": 46,
+   "battery days": 37,
+   "battery life": 32,
+   "display type": 32,
+   "screen size": 23
+  },
+  "duplicates": {
+   "groups": 18,
+   "extra_listings": 19,
+   "pct": 8.8,
+   "examples": [
+    {
+     "count": 3,
+     "titles": [
+      "Hammer Airflow True Wireless Earbuds (Blue)",
+      "Hammer Airflow TWS with Mic (Black & White)",
+      "Hammer Airflow Bluetooth Truly Wireless Earbuds"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "Hammer Polar 2.01\" Advanced Bluetooth Calling Smartwatch",
+      "(Refurbished) Hammer Polar 2.01\" Advanced Bluetooth Calling Smartwatch"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "Hammer Pulse X  Bluetooth Calling Smartwatch With Largest 1.83\" Display (Black)",
+      "(Refurbished) Hammer Pulse X  Bluetooth Calling Smartwatch With Largest 1.83\" Display (Black)"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "Hammer Arcade True Wireless Gaming Bluetooth Earbuds with RGB Lights and 50ms Low latency",
+      "(Refurbished) Hammer Arcade True Wireless Gaming Bluetooth Earbuds with RGB Lights and 50ms Low latency"
+     ]
+    },
+    {
+     "count": 2,
+     "titles": [
+      "Hammer KO Pro Truly Wireless Earbuds with Smart Touch Controls",
+      "(Refurbished) Hammer KO Pro Truly Wireless Earbuds with Smart Touch Controls"
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 132,
+   "pct": 61.1,
+   "feed_hides_stock": false
+  },
+  "score": 66
+ },
+ "search": {
+  "queries": 33,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 45,
+    "useful_pct": 48,
+    "precision@5": 0.291
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 85,
+    "precision@5": 0.545
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "HAMMER KO2 True Wireless Sports Earbuds with 13mm Titanium Driver, Bluetooth 6.0, 25dB ANC",
+      "(Refurbished) Hammer Screen TWS Bluetooth Earbuds with 32 db ANC + ENC and On Case Display"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Hammer Aura Wireless Ear Buds with 32dB ANC, 4-Mic ENC,50H Playtime",
+      "Hammer Screen TWS Bluetooth Earbuds with 32 db ANC + ENC and On Case Display"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Hammer Screen TWS Bluetooth Earbuds with 32 db ANC + ENC and On Case Display",
+      "Hammer KO Pro Truly Wireless Earbuds with Smart Touch Controls"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Hammer Aero max ANC & ENC In-ear Bluetooth Earbuds with slide and touch controls.",
+      "Hammer Aura Wireless Ear Buds with 32dB ANC, 4-Mic ENC,50H Playtime"
+     ]
+    }
+   },
+   {
+    "q": "cheap wired earphones with mic under 500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Hammer Nova 5 Type C earphone with In-Line Mic and Controls (Black)",
+      "Hammer Nova 2 Type C Wired Earphones with Mic, Metal Build, 13mm Drivers, Tangle-Free Cable (Black)"
+     ]
+    }
+   },
+   {
+    "q": "neckband under 1500",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "HAMMER Splendor 2 Bluetooth Neckband V6.0 & ENC with 50H Playtime (Black)",
+      "Hammer Splendor Bluetooth Neckband with Magnetic Earbuds & upto 18 Hrs Playtime"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Hammer Sting 3 In-Ear Wireless Bluetooth Neckband",
+      "Hammer Splendor Bluetooth Neckband with Magnetic Earbuds & upto 18 Hrs Playtime"
+     ]
+    }
+   },
+   {
+    "q": "over ear headphones with ANC",
+    "keyword": {
+     "results": 2,
+     "relevant": 2,
+     "top": [
+      "Hammer Bash Vivid ANC Wireless Bluetooth Over-Ear Headphones with 23 dB 70h Playtime, Type-C Fast Charging, Foldable Black",
+      "Hammer Bash Pro Wireless Headphones with 33db Hybrid ANC & Quad Mics"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Hammer Bash Pro Wireless Headphones with 33db Hybrid ANC & Quad Mics",
+      "Hammer Bash Vivid ANC Wireless Bluetooth Over-Ear Headphones with 23 dB 70h Playtime, Type-C Fast Charging, Foldable Black"
+     ]
+    }
+   },
+   {
+    "q": "wireless headphones under 2000",
+    "keyword": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Hammer Bash Vivid ANC Wireless Bluetooth Over-Ear Headphones with 23 dB 70h Playtime, Type-C Fast Charging, Foldable Black",
+      "Hammer Bash Max Over The Ear Wireless Bluetooth Headphones With Mic"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Hammer Bash Max Over The Ear Wireless Bluetooth Headphones With Mic",
+      "Hammer Vibe ENC Bluetooth Gaming Headphone Long Play Time"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with bluetooth calling under 2500",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "(Refurbished) Hammer Polar 2.01\" Advanced Bluetooth Calling Smartwatch",
+      "(Refurbished) Hammer Pulse X  Bluetooth Calling Smartwatch With Largest 1.83\" Display (Black)"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Hammer Pulse 2.0 with Bluetooth Calling Smart Watch and Activity Tracker",
+      "Hammer Active 2.0 Plus Bluetooth Calling Smartwatch with Gesture Control"
+     ]
+    }
+   },
+   {
+    "q": "amoled smartwatch",
+    "keyword": {
+     "results": 4,
+     "relevant": 4,
+     "top": [
+      "Hammer Arctic 2.04\" Super Amoled Display Bluetooth Calling Smartwatch",
+      "Hammer Luxor 1.45\" Amoled Bluetooth Calling Smartwatch"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Hammer Glide 1.43\" Amoled Round Dial Smart Watch With Bluetooth Calling",
+      "Hammer Luxor 1.45\" Amoled Bluetooth Calling Smartwatch"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with 7 day battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Hammer Pulse 5.0 Smart Watch with 1.69\" HD Display",
+      "Hammer Pulse 3.0 Bluetooth Calling Smartwatch with Multiple Watch Faces"
+     ]
+    }
+   },
+   {
+    "q": "party speaker above 100W",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Hammer Smash Bluetooth Speaker with upto 4H Playtime, 5W RMS Sound & TWS Feature",
+      "Hammer Wave 2 Bluetooth Speaker 20W RMS with Deep Bass, RGB Lights, Dual Pairing (Black)"
+     ]
+    }
+   },
+   {
+    "q": "portable bluetooth speaker under 2000",
+    "keyword": {
+     "results": 4,
+     "relevant": 3,
+     "top": [
+      "HAMMER BeatBox 2 Portable Bluetooth Soundbar Speaker with 20W RMS, 6 Hours Playtime - White",
+      "HAMMER Drop Sunrise 5W Portable Speaker with Bluetooth 6.0 & Up to 32H Playtime Beige"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "HAMMER Drop Sunrise 5W Portable Speaker with Bluetooth 6.0 & Up to 32H Playtime Beige",
+      "HAMMER Drop Go Portable Bluetooth Speaker | 5W RMS Output | Up to 32H Playtime | Beige"
+     ]
+    }
+   },
+   {
+    "q": "waterproof speaker for the pool",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Hammer Groove Portable Wireless Bluetooth Speaker",
+      "Hammer Smash Bluetooth Speaker with upto 4H Playtime, 5W RMS Sound & TWS Feature"
+     ]
+    }
+   },
+   {
+    "q": "dolby soundbar with subwoofer",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Hammer BeatBox 24W Output Bluetooth Soundbar With RGB Lights and Upto 8 Hours Playtime",
+      "HAMMER BeatBox 2 Portable Bluetooth Soundbar Speaker with 20W RMS, 6 Hours Playtime - White"
+     ]
+    }
+   },
+   {
+    "q": "soundbar under 5000",
+    "keyword": {
+     "results": 4,
+     "relevant": 3,
+     "top": [
+      "HAMMER BeatBox 2 Portable Bluetooth Soundbar Speaker with 20W RMS, 6 Hours Playtime - White",
+      "Hammer BeatBox  Bluetooth Soundbar & Splendor Neckband (Combo)"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "HAMMER BeatBox 2 Portable Bluetooth Soundbar Speaker with 20W RMS, 6 Hours Playtime - White",
+      "Hammer BeatBox 24W Output Bluetooth Soundbar With RGB Lights and Upto 8 Hours Playtime"
+     ]
+    }
+   },
+   {
+    "q": "20000mah power bank",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "Hammer UltraCharge W40 20000mAh 65W Fast Charging Power Bank with Dual Type-C Ports – Grey"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Hammer UltraCharge W40 20000mAh 65W Fast Charging Power Bank with Dual Type-C Ports – Grey",
+      "Hammer Ultra Charge 20k mAh 22.5W Power Bank with 3 Output, 2 Input Ports and Multiple Layers of Protection"
+     ]
+    }
+   },
+   {
+    "q": "magnetic wireless power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Hammer Ultra ChargeZ30 MagSafe 22.5W 10000 mAh Power Bank (Black)",
+      "Hammer UltraCharge W40 20000mAh 65W Fast Charging Power Bank with Dual Type-C Ports – Grey"
+     ]
+    }
+   },
+   {
+    "q": "65W fast charger",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "Hammer Gan Charger 65W Type C & USB Port Fast Charger"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Hammer Gan Charger 65W Type C & USB Port Fast Charger",
+      "Hammer 25W Fast Type C Charger for Samsung and iPhone with PD, PPS Technology Without Cable (Sky Blue)"
+     ]
+    }
+   },
+   {
+    "q": "usb c to c cable",
+    "keyword": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Hammer 3A USB to Type-C Fast Charging Cable, 1.2 Meter, Tangle Free (Blue)",
+      "Hammer 60W Magnetic Braided USB Type-C to C Fast Charging & Data Transfer Cable, Durable Tangle Free Design (Blue)"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Hammer 60W Type C to C PD Fast Charging Braided 1.2 Meter Cable, Compatible with all C-Type Enabled Devices",
+      "Hammer Type C to Type C Cable 60W Silicone Cable, Data Sync, Tangle Free, Compatible with all C-Type Devices (Black)"
+     ]
+    }
+   },
+   {
+    "q": "car charger",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "HAMMER 84W 3 in 1 Car Charger, 85 cm Retractable Cable (33W Type-C PD), Dual Port (18W USB Type-A & 33W Type-C) for Laptop, Android, iPhone, Earbuds"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "HAMMER 84W 3 in 1 Car Charger, 85 cm Retractable Cable (33W Type-C PD), Dual Port (18W USB Type-A & 33W Type-C) for Laptop, Android, iPhone, Earbuds",
+      "Hammer Flex 2.0 Wireless Charger 3 in 1 Charger"
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 2,
+     "relevant": 2,
+     "top": [
+      "(Refurbished) Hammer Arcade True Wireless Gaming Bluetooth Earbuds with RGB Lights and 50ms Low latency",
+      "Hammer Arcade True Wireless Gaming Bluetooth Earbuds with RGB Lights and 50ms Low latency"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "(Refurbished) Hammer Arcade True Wireless Gaming Bluetooth Earbuds with RGB Lights and 50ms Low latency",
+      "HAMMER Airflow Go Earbuds with 80H Playtime, 13mm Titanium Driver, 40ms Gaming Mode (Grey)"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "Hammer Airflow True Wireless Earbuds Hammer Swing Bluetooth Earphones Wireless (Combo Black)"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Hammer KO 2.0 Sports Truly Wireless Earbuds with Bluetooth 5.0 & Type C",
+      "Hammer Zest-H Wireless Sports Earphones"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 3,
+     "relevant": 0,
+     "top": [
+      "Hammer Nova Universal Type-C Earphones with Metallic Built Earbuds, Powerful Bass & Lightweight",
+      "Hammer Mini Pods TWS Bluetooth Earbuds with Bluetooth v5.3 and Smart Touch Controls"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Hammer Swing Bluetooth Wireless Sweatproof Earphones",
+      "Hammer Aura Wireless Ear Buds with 32dB ANC, 4-Mic ENC,50H Playtime"
+     ]
+    }
+   },
+   {
+    "q": "calling wali smartwatch 3000 ke andar",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "(Refurbished) Hammer Polar 2.01\" Advanced Bluetooth Calling Smartwatch",
+      "(Refurbished) Hammer Pulse X  Bluetooth Calling Smartwatch With Largest 1.83\" Display (Black)"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Hammer Pulse 2.0 with Bluetooth Calling Smart Watch and Activity Tracker",
+      "Hammer Stroke Bluetooth Calling Smartwatch & Hammer KO Pro TWS (Combo)"
+     ]
+    }
+   },
+   {
+    "q": "lambi battery wala neckband",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Hammer Sting Unisex Wireless Bluetooth Neckband Earphones",
+      "Hammer Sting 3 In-Ear Wireless Bluetooth Neckband Hammer Pulse 5.0 Smartwatch (Combo)"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Hammer Aura Air OWS Wireless Open-Ear Earbuds | Clip-On Design | Feather-Light | ENC Quad Mic - Champagne Gold",
+      "Hammer KO Sports Truly Wireless Earbuds With Touch Control"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Hammer Aura Air OWS Wireless Open-Ear Earbuds | Clip-On Design | Feather-Light | ENC Quad Mic - Champagne Gold",
+      "Hammer Cyclone Round Dial Bluetooth Smartwatch & KO Mini Bluetooth Earbuds (Combo)"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Hammer Edge Unisex Black Wireless Earphones",
+      "Hammer Swing Bluetooth Wireless Sweatproof Earphones"
+     ]
+    }
+   },
+   {
+    "q": "loud speaker for a house party",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Hammer Wave 2 Bluetooth Speaker 20W RMS with Deep Bass, RGB Lights, Dual Pairing (Black)",
+      "HAMMER Drop Go Portable Bluetooth Speaker | 5W RMS Output | Up to 32H Playtime | Beige"
+     ]
+    }
+   },
+   {
+    "q": "watch to track my morning walk",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Hammer Fit+ Bluetooth Calling Smart Watch With largest 1.85\" inches Display",
+      "Hammer Fit+ Bluetooth Smart Watch & Stellar TWS Earbuds (Combo)"
+     ]
+    }
+   },
+   {
+    "q": "fast charging power bank for travel",
+    "keyword": {
+     "results": 1,
+     "relevant": 0,
+     "top": [
+      "Hammer PD 20W Type C Travel Adapter with Fast Charging"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Hammer UltraCharge W40 20000mAh 65W Fast Charging Power Bank with Dual Type-C Ports – Grey",
+      "Hammer Ultra ChargeZ30 MagSafe 22.5W 10000 mAh Power Bank (Black)"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Hammer Vibe ENC Bluetooth Gaming Headphone Long Play Time",
+      "Hammer Bash Pro Wireless Headphones with 33db Hybrid ANC & Quad Mics"
+     ]
+    }
+   },
+   {
+    "q": "charger for my iphone",
+    "keyword": {
+     "results": 4,
+     "relevant": 3,
+     "top": [
+      "Hammer 25W Fast Type C Charger for Samsung and iPhone with PD, PPS Technology Without Cable (Sky Blue)",
+      "Hammer 45W Dual Port Fast Charger for Samsung and iPhone with PD, PPS Technology Without Cable (White)"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Hammer 25W Fast Type C Charger for Samsung and iPhone with PD, PPS Technology Without Cable (Sky Blue)",
+      "Hammer 36W Fast GaN Charger, Dual USB-C, Compatible with iPhone, Samsung Mobiles & Laptop, With C to C Cable (Black)"
+     ]
+    }
+   }
+  ]
+ }
+}

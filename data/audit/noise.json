@@ -2,15 +2,15 @@
  "id": "noise",
  "name": "Noise",
  "base_url": "https://www.gonoise.com",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "checks": {
-  "products": 903,
+  "products": 904,
   "categories": {
    "smartwatch": 433,
    "tws_earbuds": 265,
    "watch_strap": 59,
    "neckband": 26,
-   "headphones": 24,
+   "headphones": 25,
    "other": 18,
    "power_bank": 18,
    "cable": 18,
@@ -64,7 +64,7 @@
   ],
   "thin_description": {
    "count": 193,
-   "pct": 21.4
+   "pct": 21.3
   },
   "no_image": {
    "count": 68,
@@ -79,13 +79,13 @@
    ]
   },
   "hidden_specs": {
-   "found_by_ai": 1717,
-   "not_filterable": 1143,
+   "found_by_ai": 1719,
+   "not_filterable": 1145,
    "pct": 66.6,
    "by_spec": {
     "screen size": 292,
-    "driver size": 178,
-    "battery life": 175,
+    "driver size": 179,
+    "battery life": 176,
     "display type": 128,
     "Bluetooth calling": 83,
     "battery days": 82
@@ -93,16 +93,16 @@
   },
   "missing_specs": {
    "battery days": 274,
-   "Bluetooth version": 228,
+   "Bluetooth version": 229,
    "water resistance": 212,
    "display type": 177,
    "driver size": 129,
    "screen size": 120
   },
   "duplicates": {
-   "groups": 192,
-   "extra_listings": 410,
-   "pct": 45.4,
+   "groups": 193,
+   "extra_listings": 411,
+   "pct": 45.5,
    "examples": [
     {
      "count": 11,
@@ -147,10 +147,614 @@
    ]
   },
   "out_of_stock": {
-   "count": 293,
-   "pct": 32.4,
+   "count": 289,
+   "pct": 32.0,
    "feed_hides_stock": false
   },
   "score": 62
+ },
+ "search": {
+  "queries": 34,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 56,
+    "useful_pct": 32,
+    "precision@5": 0.288
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 85,
+    "precision@5": 0.571
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Buds X ANC Truly Wireless Earbuds - ABHI Marketplace",
+      "Noise Buds Venus Truly Wireless in-Ear Earbuds with ANC (Up to 30dB), 40H Playtime, Quad Mic with ENC, Instacharge (10 min = 120 min), Low Latency(up to 45ms), 10mm Driver"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Buds X ANC Truly Wireless Earbuds",
+      "Noise Air Buds Pro 2 ANC Earbuds - Partner Exclusive"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Noise Buds VS404 Truly Wireless Earbuds",
+      "Buds X ANC Truly Wireless Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 1,
+     "relevant": 0,
+     "top": [
+      "Noise Buds VS404 with 50 Hours Playtime, ENC with Quad Mic, 3 EQ modes Bluetooth Headset"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Noise Buds VS401 Truly Wireless Earbuds",
+      "Buds VS102 Elite Truly Wireless Earbuds- Deal"
+     ]
+    }
+   },
+   {
+    "q": "cheap wired earphones with mic under 500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Noise Chord 100 Type-C Wired Earphone",
+      "Noise Chord 200 Wired Earphone"
+     ]
+    }
+   },
+   {
+    "q": "neckband under 1500",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Noise Airwave Neckband Earphones - ABHI Marketplace",
+      "Noise Airwave Pro Neckband Earphones - ABHI Marketplace"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Noise Blaze Bluetooth Wireless Neckband Earphones with Mic- OS",
+      "Noise Tune Sport 2 Neckband Earphones with Mic"
+     ]
+    }
+   },
+   {
+    "q": "over ear headphones with ANC",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Noise Airwave Max 5 Headphone - Unidays",
+      "Noise Pure Pods Open Ear Headphones- HDFC CC EXCLUSIVE"
+     ]
+    }
+   },
+   {
+    "q": "wireless headphones under 2000",
+    "keyword": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Noise Jr. Sidekick Headphones for kids - Deal",
+      "Noise Jr. Sidekick Headphones for kids"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Noise TWO Wireless Headphone - Deal",
+      "Noise Airwave Max 2 Wireless Headphone"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with bluetooth calling under 2500",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Noise Colorfit Icon 2 Elite Edition - 1.8'' Display with Bluetooth Calling, AI Voice Assistant Smartwatch",
+      "Noise Pulse 2 Max 1.85\" Display, Bluetooth Calling Smart Watch, 10 Days Battery, 550 NITS Brightness, Smart DND, 100 Sports Modes, Smartwatch for Men and Women"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Noise Mighty BT Calling with 1.96\" display, Metal Build & Functional Crown Smartwatch",
+      "NoiseFit Crew Smartwatch - Aditya Birla"
+     ]
+    }
+   },
+   {
+    "q": "amoled smartwatch",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Noise ColorFit Ultra 4 Smartwatch",
+      "NoiseFit Diva Smartwatch - Pearl White - Deal"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "NoiseFit Fuse Plus Smartwatch",
+      "NoiseFit Halo 3 Smartwatch"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with 7 day battery",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Noise Halo Plus 1.46\" Super AMOLED Display Elite Smart Watch, Bluetooth Calling, Stainless Steel Build, Always on Display, Upto 7 Days Battery",
+      "Noise Pulse 2 Max 1.85\" Display, Bluetooth Calling Smart Watch, 10 Days Battery, 550 NITS Brightness, Smart DND, 100 Sports Modes, Smartwatch for Men and Women"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "NoiseFit Force Smartwatch - Aditya Birla",
+      "Noise Force Rugged & Sporty 1.32\" Bluetooth Calling Smart Watch, 550 NITS, 7 days battery, AI voice assistance, Smart Watch for Men"
+     ]
+    }
+   },
+   {
+    "q": "party speaker above 100W",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Noise Zest 3W Wireless Speaker",
+      "Noise Zest 5W Wireless Speaker - Partner Exclusive"
+     ]
+    }
+   },
+   {
+    "q": "portable bluetooth speaker under 2000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Noise Zest 5W Wireless Speaker",
+      "Noise Zest 3W Wireless Speaker"
+     ]
+    }
+   },
+   {
+    "q": "waterproof speaker for the pool",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Noise Zest 5W Wireless Speaker - Partner Exclusive",
+      "Noise Vibe 5W Wireless Speaker"
+     ]
+    }
+   },
+   {
+    "q": "dolby soundbar with subwoofer",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Noise Homestage 5.2.4 700W Dolby Atmos Installation",
+      "Noise Homestage 5.1 500W Dolby Atmos Installation"
+     ]
+    }
+   },
+   {
+    "q": "soundbar under 5000",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "Noise Homestage 3.2 200W Soundbar Installation"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Noise Homestage 2.1 90W Installation",
+      "Noise Homestage 3.2 200W Soundbar Installation"
+     ]
+    }
+   },
+   {
+    "q": "20000mah power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Noise 20000 mAh 65W With Wire Powerbank Combo",
+      "Noise 20000 mAh 45W With Wire Powerbank Combo"
+     ]
+    }
+   },
+   {
+    "q": "magnetic wireless power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Noise Magsafe Qi2 Powerbank - Deal",
+      "Noise Power Series 10000 mAh Wireless Magsafe Qi2 Powerbank"
+     ]
+    }
+   },
+   {
+    "q": "65W fast charger",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Noise GaN Chargers & 65W Charging Cable Combo",
+      "Combo - Noise Power Charger and 1 Meter Non Magnetic Charging Cable - Black"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Noise GaN Chargers & 65W Charging Cable Combo",
+      "Noise GaN Chargers"
+     ]
+    }
+   },
+   {
+    "q": "usb c to c cable",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Noise 100W USB-C to USB-C Braided Cable - Non magnetic / Black",
+      "Noise Power series 100W USB-C to USB-C Braided Cable"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Noise 100W USB-C to USB-C Braided Cable",
+      "Noise Chord 100 Type-C Wired Earphone"
+     ]
+    }
+   },
+   {
+    "q": "car charger",
+    "keyword": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Power Charger - Deal",
+      "Noise 20w Power Charger - Deal"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Power Charger - Deal",
+      "Noise REP Charger"
+     ]
+    }
+   },
+   {
+    "q": "usb hub with hdmi",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Noise Power 7 in 1 USB Hub - Super Saver",
+      "Noise 100W USB-C to USB-C Braided Cable - Non magnetic / Black"
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Buds Combat Z In-Ear Truly Wireless Gaming Earbuds with 35ms Low Latency, 50H of Playtime, Instacharge (10 min = 120 min), 10mm Driver,BT v5.3",
+      "Noise Buds VS401 In-Ear Truly Wireless Earbuds with 50H of Playtime, Low Latency (up to 50ms), Quad Mic with ENC, Instacharge (10 min = 200 min), 10mm Driver, BT v5.3"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Buds Combat Z In-Ear Truly Wireless Gaming Earbuds with 35ms Low Latency, 50H of Playtime, Instacharge (10 min = 120 min), 10mm Driver,BT v5.3",
+      "Noise Buds VS401 In-Ear Truly Wireless Earbuds with 50H of Playtime, Low Latency (up to 50ms), Quad Mic with ENC, Instacharge (10 min = 200 min), 10mm Driver, BT v5.3"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Noise Fizz Sports Bluetooth Wireless In-Ear Earphones- OS",
+      "Noise Buds N2 Pro Truly Wireless Bluetooth Earbuds - ABHI Marketplace"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Noise Buds VS102 Truly Wireless Earbuds - Deal",
+      "Noise Buds Trance Wireless Earbuds - ABHI Marketplace"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Noise Buds VS202 Truly Wireless Earbuds - Partner Deal Store",
+      "Noise Air Buds Mini - Truly Wireless Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "calling wali smartwatch 3000 ke andar",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Noise Mighty BT Calling with 1.96\" display, Metal Build & Functional Crown Smartwatch",
+      "Noise Colorfit Icon 2 Elite Edition - 1.8'' Display with Bluetooth Calling, AI Voice Assistant Smartwatch"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "NoiseFit Crew Go Smartwatch - Deal",
+      "Noise ColorFit Quad Call Smartwatch Super Savers"
+     ]
+    }
+   },
+   {
+    "q": "lambi battery wala neckband",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Noise Flair Touch Wireless Neckband",
+      "Noise Flair XL Wireless Neckband"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Noise Buds Play Truly Wireless Earbuds - ABHI Marketplace",
+      "Noise Buds Play V2 Truly Wireless Bluetooth Earbuds - OS"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Noise IntelliBuds Truly Wireless Earbuds",
+      "Noise Air Buds 6 - Truly Wireless Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Noise Air Clips OWS Open Ear Headphone - ABHI Marketplace",
+      "Noise Air Clips V2 Wireless Open Ear Earbuds"
+     ]
+    }
+   },
+   {
+    "q": "loud speaker for a house party",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Noise Sound Master Wireless Speaker",
+      "Noise Zest 5W Wireless Speaker - Partner Exclusive"
+     ]
+    }
+   },
+   {
+    "q": "watch to track my morning walk",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Noise ColorFit Ultra 4 Smartwatch",
+      "NoiseFit Buzz Smartwatch"
+     ]
+    }
+   },
+   {
+    "q": "fast charging power bank for travel",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Noise Power Series 10000 mAh Wireless Magsafe Powerbank",
+      "10000 mAh Wired Powerbank"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Noise Master Buds Max Wireless Headphone - REF",
+      "Noise Airwave Max XR Wireless Headphone - ABHI Marketplace"
+     ]
+    }
+   },
+   {
+    "q": "charger for my iphone",
+    "keyword": {
+     "results": 4,
+     "relevant": 0,
+     "top": [
+      "Noise GaN Chargers & 65W Charging Cable Combo",
+      "Noise GaN Chargers & 4 in 1 Charging Cable Combo"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Noise 10k mAh Wireless Magsafe Qi2 Powerbank - Black",
+      "Combo - Noise Power Charger and 1 Meter Non Magnetic Charging Cable - Black"
+     ]
+    }
+   }
+  ]
  }
 }

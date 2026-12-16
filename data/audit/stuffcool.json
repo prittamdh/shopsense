@@ -1,0 +1,212 @@
+{
+ "id": "stuffcool",
+ "name": "Stuffcool",
+ "base_url": "https://stuffcool.com",
+ "date": "2026-12-16",
+ "checks": {
+  "products": 71,
+  "categories": {
+   "power_bank": 17,
+   "charger": 17,
+   "other": 17,
+   "cable": 14,
+   "watch_strap": 4,
+   "car_accessory": 2
+  },
+  "no_category": {
+   "count": 4,
+   "pct": 5.6,
+   "examples": [
+    "The Cool Tote + Lynk",
+    "The Cool Combo",
+    "The Cool Cap",
+    "The Cool Tote"
+   ]
+  },
+  "fragmented_categories": [],
+  "thin_description": {
+   "count": 14,
+   "pct": 19.7
+  },
+  "no_image": {
+   "count": 0,
+   "pct": 0.0
+  },
+  "long_titles": {
+   "count": 3,
+   "pct": 4.2,
+   "examples": [
+    "Odin Plus 10,000mAh Qi2.2 25W MagSafe Powerbank with 45W Wired Fast Charging & Built-In Type-C Cable",
+    "Odin Pro 10,000mAh Qi2.2 25W MagSafe Powerbank with 45W Wired Fast Charging & Built-In Type-C Cable"
+   ]
+  },
+  "hidden_specs": {
+   "found_by_ai": 51,
+   "not_filterable": 51,
+   "pct": 100.0,
+   "by_spec": {
+    "wattage": 34,
+    "capacity (mAh)": 17
+   }
+  },
+  "missing_specs": {},
+  "duplicates": {
+   "groups": 0,
+   "extra_listings": 0,
+   "pct": 0.0,
+   "examples": []
+  },
+  "out_of_stock": {
+   "count": 5,
+   "pct": 7.0,
+   "feed_hides_stock": false
+  },
+  "score": 70
+ },
+ "search": {
+  "queries": 7,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 14,
+    "useful_pct": 86,
+    "precision@5": 0.429
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 86,
+    "precision@5": 0.714
+   }
+  },
+  "rows": [
+   {
+    "q": "20000mah power bank",
+    "keyword": {
+     "results": 4,
+     "relevant": 4,
+     "top": [
+      "Major Plus 20000mAh 20W PD Powerbank",
+      "Klick 20000mAh 15W Magnetic Wireless Powerbank with Natural Titanium Finish for iPhone"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Giga Pro Max 20000mAh powerbank with 100W Built-in retractable Type-C Cable",
+      "Major Plus 20000mAh 20W PD Powerbank"
+     ]
+    }
+   },
+   {
+    "q": "magnetic wireless power bank",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Lucid Plus 15W Magnetic Wireless 10000mAh Powerbank with stand for Airpods and iPhone",
+      "Sheen 10000mAh 15W Slim Magnetic Wireless Powerbank for iPhone"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Sheen 10000mAh 15W Slim Magnetic Wireless Powerbank for iPhone",
+      "Klick 10000mAh 15W Slim Magnetic Wireless Powerbank for iPhone"
+     ]
+    }
+   },
+   {
+    "q": "65W fast charger",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "Numen 65W Multi Port 2 Type-C & 1 USB A AVS Gan Fast Charger"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Zeno 65W GaN Wall Charger with USB-C Port & Built-in Retractable Type-C Cable",
+      "Numen 65W Multi Port 2 Type-C & 1 USB A AVS Gan Fast Charger"
+     ]
+    }
+   },
+   {
+    "q": "usb c to c cable",
+    "keyword": {
+     "results": 3,
+     "relevant": 1,
+     "top": [
+      "Zeno 30W GaN Wall Charger with USB-C Port & Built-in Retractable Type-C Cable",
+      "Zeno 65W GaN Wall Charger with USB-C Port & Built-in Retractable Type-C Cable"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Tug C To C Cable  PET Braided 100W E-Marker chip 1.2 Mtr",
+      "Tug C To C Cable PET Braided 60W 2 Mtr Grey"
+     ]
+    }
+   },
+   {
+    "q": "car charger",
+    "keyword": {
+     "results": 2,
+     "relevant": 2,
+     "top": [
+      "Stuffcool QMag Qi2.2 25W Magnetic Wireless Charging Car Mount with 45W Car Charger",
+      "Ultimus 52W Dual Port Type C PD Car Charger"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Ultimus 52W Dual Port Type C PD Car Charger",
+      "Stuffcool QMag Qi2.2 25W Magnetic Wireless Charging Car Mount with 45W Car Charger"
+     ]
+    }
+   },
+   {
+    "q": "fast charging power bank for travel",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Klick 10000mAh 15W Slim Magnetic Wireless Powerbank for iPhone",
+      "Major Ultra 65W PD Super Fast Charging 20000mAh Powerbank"
+     ]
+    }
+   },
+   {
+    "q": "charger for my iphone",
+    "keyword": {
+     "results": 3,
+     "relevant": 2,
+     "top": [
+      "Novus 33W Super Fast GaN Charger for Samsung, Pixel & iPhone",
+      "Novus 25W Super Fast GaN charger for Samsung, Pixel & iPhone"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Nexi 3 in 1 Foldable Magnetic Wireless Charger Qi2.2 Certified 25W Fast Charger",
+      "Novus 33W Super Fast GaN Charger for Samsung, Pixel & iPhone"
+     ]
+    }
+   }
+  ]
+ }
+}

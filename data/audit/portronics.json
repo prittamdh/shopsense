@@ -2,9 +2,9 @@
  "id": "portronics",
  "name": "Portronics",
  "base_url": "https://www.portronics.com",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "checks": {
-  "products": 792,
+  "products": 793,
   "categories": {
    "other": 161,
    "charger": 113,
@@ -14,8 +14,8 @@
    "mouse": 49,
    "usb_hub": 41,
    "power_bank": 31,
+   "keyboard": 26,
    "tws_earbuds": 25,
-   "keyboard": 25,
    "neckband": 22,
    "soundbar": 21,
    "projector": 18,
@@ -89,7 +89,7 @@
     "keyboard",
     {
      "Keyboard & Mouse Combo": 12,
-     "Keyboard": 9,
+     "Keyboard": 10,
      "Wired Keyboard": 3,
      "(blank)": 1
     }
@@ -170,10 +170,583 @@
    ]
   },
   "out_of_stock": {
-   "count": 147,
-   "pct": 18.6,
+   "count": 151,
+   "pct": 19.0,
    "feed_hides_stock": false
   },
   "score": 82
+ },
+ "search": {
+  "queries": 31,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 32,
+    "useful_pct": 52,
+    "precision@5": 0.348
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 94,
+    "precision@5": 0.735
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Twins Neo",
+      "Twins Sleep A1"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Twins 29",
+      "Muffs M5"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "Twins Sleep A1"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Twins Sleep A1",
+      "Harmonics Twins 28"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 1,
+     "relevant": 0,
+     "top": [
+      "Harmonics Prime"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Harmonics Twins 33",
+      "Harmonics Prime"
+     ]
+    }
+   },
+   {
+    "q": "cheap wired earphones with mic under 500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Conch Kappa",
+      "Conch kappa C"
+     ]
+    }
+   },
+   {
+    "q": "neckband under 1500",
+    "keyword": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Harmonics Prime",
+      "Harmonics Z13"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Harmonics Z9",
+      "Harmonics X2"
+     ]
+    }
+   },
+   {
+    "q": "over ear headphones with ANC",
+    "keyword": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Muffs A4",
+      "Muffs M7"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Muffs A3",
+      "Muffs M5"
+     ]
+    }
+   },
+   {
+    "q": "wireless headphones under 2000",
+    "keyword": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Harmonics Prime",
+      "Harmonics Z13"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Muffs M8",
+      "Muffs M3"
+     ]
+    }
+   },
+   {
+    "q": "party speaker above 100W",
+    "keyword": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Sono Ultra",
+      "Apollo Prime Duo"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Dash 10",
+      "Dash 14"
+     ]
+    }
+   },
+   {
+    "q": "portable bluetooth speaker under 2000",
+    "keyword": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Doze",
+      "Sono Ultra"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "SoundDrum 1",
+      "Nugget"
+     ]
+    }
+   },
+   {
+    "q": "waterproof speaker for the pool",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Fynix Mini",
+      "Fynix"
+     ]
+    }
+   },
+   {
+    "q": "dolby soundbar with subwoofer",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zuno",
+      "Pure Sound Pro X"
+     ]
+    }
+   },
+   {
+    "q": "soundbar under 5000",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zuno L",
+      "Zuno"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Zuno",
+      "Pure Sound 106"
+     ]
+    }
+   },
+   {
+    "q": "20000mah power bank",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Power Shutter 20K",
+      "Luxcell Bind Mini 20K"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Power Shutter 20K",
+      "Titan 35"
+     ]
+    }
+   },
+   {
+    "q": "magnetic wireless power bank",
+    "keyword": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Power Shutter Air 10K",
+      "Power Shutter 20K"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Power Shutter 20K",
+      "Luxcell MagClick 10K"
+     ]
+    }
+   },
+   {
+    "q": "65W fast charger",
+    "keyword": {
+     "results": 4,
+     "relevant": 3,
+     "top": [
+      "Luxcell 100R",
+      "Car Power 65 Pro"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Adapto 65A",
+      "Car Power 65"
+     ]
+    }
+   },
+   {
+    "q": "usb c to c cable",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Konnect Y - USB To Type-C Cable 6A",
+      "Konnect  Link- 3A USB to Type C Cable"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Konnect  Link- 3A USB to Type C Cable",
+      "Konnect Flash C Pro"
+     ]
+    }
+   },
+   {
+    "q": "car charger",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Car Power Neo",
+      "Car Power 65 Pro"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Car Power 80",
+      "Car Power 14"
+     ]
+    }
+   },
+   {
+    "q": "dashcam",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Dash 7 Ai",
+      "Dash 7  Type C"
+     ]
+    }
+   },
+   {
+    "q": "wireless mouse under 800",
+    "keyword": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Comfipad Atlas",
+      "Comfipad Space"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Toad one",
+      "Toad 23"
+     ]
+    }
+   },
+   {
+    "q": "usb hub with hdmi",
+    "keyword": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "MPORT 3B",
+      "Sky Cast"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Mport 8",
+      "Mport 6C"
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 1,
+     "relevant": 0,
+     "top": [
+      "Twins 33 Pro"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Harmonics Twins 28",
+      "Muffs M7"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Twins 33 Pro",
+      "Twins One Plus"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Harmonics Twins 32",
+      "Conch Theta A"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Twins Neo",
+      "Twins Sleep A1"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Harmonics Twins S7",
+      "Harmonics Twins S6"
+     ]
+    }
+   },
+   {
+    "q": "lambi battery wala neckband",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Harmonics X2",
+      "Harmonics Y4"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Harmonics Twins 31",
+      "Harmonics Twins S17"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Harmonics Twins 33",
+      "Conch Gamma C"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Harmonics Twins 31",
+      "Twins 29"
+     ]
+    }
+   },
+   {
+    "q": "loud speaker for a house party",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Nebula X",
+      "Dash 14"
+     ]
+    }
+   },
+   {
+    "q": "fast charging power bank for travel",
+    "keyword": {
+     "results": 4,
+     "relevant": 2,
+     "top": [
+      "Car Power Neo",
+      "Car Power 65 Pro"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Power Shutter 20K",
+      "Luxcell C"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Muffs M8",
+      "Muffs A3"
+     ]
+    }
+   },
+   {
+    "q": "charger for my iphone",
+    "keyword": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Oria Neo",
+      "Oria Pro"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Adapto 33G",
+      "Zyron"
+     ]
+    }
+   }
+  ]
  }
 }

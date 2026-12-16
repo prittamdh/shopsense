@@ -1,12 +1,12 @@
 {
-  "extracted_total": 4726,
-  "this_run": 97,
-  "failed_this_run": 6,
-  "remaining": 6,
+  "extracted_total": 8234,
+  "this_run": 3532,
+  "failed_this_run": 14,
+  "remaining": 14,
   "stopped_early": null,
   "by_provider": {
-    "gemini": 26,
-    "groq": 11
+    "gemini": 384,
+    "groq": 59
   },
   "model": [
     "gemini:gemini-3.5-flash-lite",
@@ -16,131 +16,135 @@
   "dead_providers": {
     "nvidia": "404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account '4uwb3MfZW41i2iLRhXE5KT7Rv9-GAQrxmCQz8VtVTxo'\"}"
   },
-  "seconds": 173,
+  "seconds": 2734,
   "llm_calls": {
     "cache_hits": 0,
-    "api_calls": 56,
-    "fallbacks": 20,
-    "busy": 18
+    "api_calls": 680,
+    "fallbacks": 155,
+    "busy": 236
   },
   "categories": [
     [
       "tws_earbuds",
-      1150
+      1318
     ],
     [
       "smartwatch",
-      1107
-    ],
-    [
-      "speaker",
-      365
-    ],
-    [
-      "neckband",
-      286
-    ],
-    [
-      "cable",
-      278
+      1270
     ],
     [
       "other",
-      226
+      1043
+    ],
+    [
+      "speaker",
+      702
+    ],
+    [
+      "cable",
+      601
     ],
     [
       "charger",
-      216
-    ],
-    [
-      "soundbar",
-      198
+      503
     ],
     [
       "power_bank",
-      184
+      438
+    ],
+    [
+      "neckband",
+      354
+    ],
+    [
+      "soundbar",
+      323
     ],
     [
       "headphones",
-      171
-    ],
-    [
-      "wired_earphones",
-      147
-    ],
-    [
-      "car_accessory",
-      106
-    ],
-    [
-      "watch_strap",
-      77
-    ],
-    [
-      "mouse",
-      52
-    ],
-    [
-      "usb_hub",
-      50
-    ],
-    [
-      "keyboard",
-      27
-    ],
-    [
-      "projector",
-      22
+      241
     ],
     [
       "gaming_accessory",
-      21
+      237
+    ],
+    [
+      "car_accessory",
+      229
+    ],
+    [
+      "wired_earphones",
+      220
+    ],
+    [
+      "mouse",
+      195
+    ],
+    [
+      "keyboard",
+      169
+    ],
+    [
+      "usb_hub",
+      122
+    ],
+    [
+      "watch_strap",
+      101
+    ],
+    [
+      "projector",
+      89
     ],
     [
       "microphone",
-      15
-    ],
-    [
-      "smart_glasses",
-      11
+      34
     ],
     [
       "fitness_band",
-      9
+      19
+    ],
+    [
+      "smart_glasses",
+      14
     ],
     [
       "smart_ring",
-      8
+      12
     ]
   ],
   "fill_rate_pct": {
     "category": 100.0,
-    "brand_model": 99.6,
-    "battery_hours_total": 39.5,
-    "battery_days": 8.2,
-    "anc": 15.3,
-    "anc_db": 4.9,
-    "enc_mics": 12.5,
-    "driver_mm": 29.5,
-    "bluetooth_version": 32.4,
-    "latency_ms": 8.2,
-    "ip_rating": 26.0,
-    "fast_charge": 5.3,
-    "display_inch": 20.4,
-    "display_type": 17.3,
-    "bt_calling": 21.0,
-    "output_watts": 23.3,
-    "capacity_mah": 15.5,
-    "ports": 38.4,
-    "use_cases": 45.6,
+    "brand_model": 99.1,
+    "battery_hours_total": 28.4,
+    "battery_days": 5.7,
+    "anc": 9.6,
+    "anc_db": 3.0,
+    "enc_mics": 7.7,
+    "driver_mm": 20.9,
+    "bluetooth_version": 26.2,
+    "latency_ms": 4.9,
+    "ip_rating": 17.3,
+    "fast_charge": 4.1,
+    "display_inch": 14.0,
+    "display_type": 11.6,
+    "bt_calling": 14.0,
+    "output_watts": 28.1,
+    "capacity_mah": 13.0,
+    "ports": 44.3,
+    "use_cases": 40.8,
     "summary": 100.0
   },
   "sample_errors": {
-    "boult:8466614779973": "1 validation error for Attributes",
-    "boult:8466570346565": "1 validation error for Attributes",
-    "boult:8466535972933": "1 validation error for Attributes",
-    "boult:8430021476421": "1 validation error for Attributes",
-    "boult:8430101332037": "1 validation error for Attributes",
-    "boult:8430100217925": "1 validation error for Attributes"
+    "ambrane:9751973560567": "1 validation error for Attributes",
+    "boat:10406264438882": "1 validation error for Attributes",
+    "boat:10422379216994": "1 validation error for Attributes",
+    "boat:10457433178210": "1 validation error for Attributes",
+    "boat:7738154287202": "1 validation error for Attributes",
+    "boat:7502187528290": "1 validation error for Attributes",
+    "boat:7303398621282": "1 validation error for Attributes",
+    "ambrane:1229562904623": "1 validation error for Attributes",
+    "ambrane:1202748358703": "1 validation error for Attributes",
+    "hammer:7451266220168": "1 validation error for Attributes"
   }
 }

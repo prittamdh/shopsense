@@ -2,7 +2,7 @@
  "id": "fireboltt",
  "name": "Fire-Boltt",
  "base_url": "https://www.fireboltt.com",
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "checks": {
   "products": 278,
   "categories": {
@@ -81,8 +81,8 @@
      "count": 15,
      "titles": [
       "Brillia Pro - Gold SS",
-      "Brillia Pro - Gold Mesh",
-      "Brillia Pro - Silver SS"
+      "Brillia Pro - Silver SS",
+      "Brillia Pro - Gold Mesh"
      ]
     },
     {
@@ -117,5 +117,262 @@
    "feed_hides_stock": true
   },
   "score": 66
+ },
+ "search": {
+  "queries": 15,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 100,
+    "useful_pct": 0,
+    "precision@5": 0.0
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 40,
+    "precision@5": 0.373
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "FirePods Aero Fit- Copper Orange",
+      "FirePods Aero Drift TWS - Lilac"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "FirePods Aero Fit- Storm Blue",
+      "FirePods Aero Drift TWS - Lilac"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "FirePods Aero Luxe",
+      "FirePods Aero Lite - Blue"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with bluetooth calling under 2500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Ninja Call Pro - Blue",
+      "Rise Luxe Silver"
+     ]
+    }
+   },
+   {
+    "q": "amoled smartwatch",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Ninja Ring Amoled - Revan Black",
+      "Ninja Ring Amoled - Obsidian Flex"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with 7 day battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Rise Luxe Silver",
+      "Phoenix Aura - Latte Brown"
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "FirePods Aero TWS - Dark Grey",
+      "FirePods Aero Drift TWS - Midnight Black"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "FirePods Aero Fit- Copper Orange",
+      "FirePods Aero Luxe"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "FirePods Aero Fit- Storm Blue",
+      "FirePods Aero Pro TWS - Pearl"
+     ]
+    }
+   },
+   {
+    "q": "calling wali smartwatch 3000 ke andar",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Brillia - Blue",
+      "Phoenix - Black"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "FirePods Aero TWS - Blue",
+      "FirePods Aero Drift TWS - Lilac"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "FirePods Aero Lite - Brown",
+      "FirePods Aero Luxe"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "FirePods Aero Fit- Storm Blue",
+      "Phoenix Air - Titan Silver"
+     ]
+    }
+   },
+   {
+    "q": "watch to track my morning walk",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Swap With 3 free stylish watch Straps",
+      "Rise Luxe Gold"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "FirePods Aero Clip- Sandstone Beige",
+      "FirePods Aero Lite - Sage"
+     ]
+    }
+   }
+  ]
  }
 }

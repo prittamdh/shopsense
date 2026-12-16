@@ -1,0 +1,713 @@
+{
+ "id": "ambrane",
+ "name": "Ambrane",
+ "base_url": "https://ambraneindia.com",
+ "date": "2026-12-16",
+ "checks": {
+  "products": 585,
+  "categories": {
+   "power_bank": 109,
+   "cable": 98,
+   "charger": 91,
+   "other": 90,
+   "tws_earbuds": 36,
+   "car_accessory": 36,
+   "wired_earphones": 25,
+   "smartwatch": 25,
+   "neckband": 23,
+   "speaker": 14,
+   "mouse": 9,
+   "usb_hub": 8,
+   "gaming_accessory": 5,
+   "headphones": 4,
+   "unknown": 3,
+   "keyboard": 3,
+   "watch_strap": 3,
+   "soundbar": 2,
+   "smart_glasses": 1
+  },
+  "no_category": {
+   "count": 577,
+   "pct": 98.6,
+   "examples": [
+    "AQC-20",
+    "AOTG CX4",
+    "Evoke Aura 15 (Twin Pack)",
+    "SliQ 4"
+   ]
+  },
+  "fragmented_categories": [
+   [
+    "power_bank",
+    {
+     "(blank)": 105,
+     "Polymer Power Bank": 3,
+     "Power bank": 1
+    }
+   ],
+   [
+    "charger",
+    {
+     "(blank)": 89,
+     "wall Charger": 1,
+     "Chargers": 1
+    }
+   ]
+  ],
+  "thin_description": {
+   "count": 79,
+   "pct": 13.5
+  },
+  "no_image": {
+   "count": 1,
+   "pct": 0.2
+  },
+  "long_titles": {
+   "count": 1,
+   "pct": 0.2,
+   "examples": [
+    "Ambrane AERO Smart Voice Assistant Enabled Around The Ear True Wireless Earbuds (ATW-20, Black)"
+   ]
+  },
+  "hidden_specs": {
+   "found_by_ai": 495,
+   "not_filterable": 493,
+   "pct": 99.6,
+   "by_spec": {
+    "wattage": 163,
+    "capacity (mAh)": 92,
+    "battery life": 67,
+    "Bluetooth version": 50,
+    "water resistance": 30,
+    "screen size": 22
+   }
+  },
+  "missing_specs": {
+   "wattage": 53,
+   "water resistance": 43,
+   "driver size": 43,
+   "capacity (mAh)": 16,
+   "Bluetooth version": 12,
+   "battery days": 12
+  },
+  "duplicates": {
+   "groups": 34,
+   "extra_listings": 40,
+   "pct": 6.8,
+   "examples": [
+    {
+     "count": 3,
+     "titles": [
+      "Ambrane 22mm Silicone Strap (Curve)",
+      "Ambrane 22mm Silicone Strap (Square)",
+      "Ambrane 22mm Silicone Strap (Rugged)"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "AMC-11",
+      "AMC-11 - Black"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "Capsule 10K",
+      "Capsule 10K – Blue",
+      "Capsule 10K – Black"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "PP-102 Green",
+      "PP-102 White",
+      "PP-102 Black"
+     ]
+    },
+    {
+     "count": 3,
+     "titles": [
+      "PowerLit XL",
+      "PowerLit XL - Red"
+     ]
+    }
+   ]
+  },
+  "out_of_stock": {
+   "count": 492,
+   "pct": 84.1,
+   "feed_hides_stock": false
+  },
+  "score": 46
+ },
+ "search": {
+  "queries": 34,
+  "summary": {
+   "keyword": {
+    "zero_results_pct": 91,
+    "useful_pct": 9,
+    "precision@5": 0.029
+   },
+   "shopsense": {
+    "zero_results_pct": 0,
+    "useful_pct": 82,
+    "precision@5": 0.576
+   }
+  },
+  "rows": [
+   {
+    "q": "anc earbuds under 3000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Dots Pro",
+      "NeoBuds 11"
+     ]
+    }
+   },
+   {
+    "q": "noise cancelling earbuds under 2k",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Dots Dew",
+      "Dots XS O"
+     ]
+    }
+   },
+   {
+    "q": "earbuds with 50 hours battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "NeoBuds 33",
+      "Dots 38"
+     ]
+    }
+   },
+   {
+    "q": "cheap wired earphones with mic under 500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Stringz 65",
+      "Stringz 47 Green"
+     ]
+    }
+   },
+   {
+    "q": "neckband under 1500",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "BassBand"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "BassBand Beat",
+      "BassBand Lite"
+     ]
+    }
+   },
+   {
+    "q": "over ear headphones with ANC",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "WH-65",
+      "Hitz 65"
+     ]
+    }
+   },
+   {
+    "q": "wireless headphones under 2000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "WH-65",
+      "WH-74"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with bluetooth calling under 2500",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Wise Crest",
+      "Wise Roam"
+     ]
+    }
+   },
+   {
+    "q": "amoled smartwatch",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Marble",
+      "Glaze+"
+     ]
+    }
+   },
+   {
+    "q": "smartwatch with 7 day battery",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Sphere",
+      "Flex"
+     ]
+    }
+   },
+   {
+    "q": "party speaker above 100W",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Evoke Thunder",
+      "BT-83"
+     ]
+    }
+   },
+   {
+    "q": "portable bluetooth speaker under 2000",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "BT-47",
+      "BT-83 - Blue"
+     ]
+    }
+   },
+   {
+    "q": "waterproof speaker for the pool",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "BT-83",
+      "Evoke Wave"
+     ]
+    }
+   },
+   {
+    "q": "20000mah power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Capsule 20",
+      "PP-20 Pro"
+     ]
+    }
+   },
+   {
+    "q": "magnetic wireless power bank",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "AeroSync PB 10",
+      "Aerosync PB 5A"
+     ]
+    }
+   },
+   {
+    "q": "65W fast charger",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "RAAP H65",
+      "Charge R65"
+     ]
+    }
+   },
+   {
+    "q": "usb c to c cable",
+    "keyword": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "USB to Lightning Cable",
+      "Standing Micro USB Cable"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 4,
+     "top": [
+      "Type C to usb A OTG Adapter",
+      "60W C to C Cable"
+     ]
+    }
+   },
+   {
+    "q": "car charger",
+    "keyword": {
+     "results": 1,
+     "relevant": 1,
+     "top": [
+      "ACC-56"
+     ]
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "ACC-74",
+      "C60"
+     ]
+    }
+   },
+   {
+    "q": "dashcam",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "AerosynQ Dash",
+      "Carlink Stream+"
+     ]
+    }
+   },
+   {
+    "q": "wireless mouse under 800",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "SliQ 3",
+      "SliQ-2 Wireless"
+     ]
+    }
+   },
+   {
+    "q": "usb hub with hdmi",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "E-Hub Pro",
+      "E-Hub 7i"
+     ]
+    }
+   },
+   {
+    "q": "gaming earbuds low latency",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Dots Play",
+      "Dots Mist"
+     ]
+    }
+   },
+   {
+    "q": "gym ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "NeoBuds 29",
+      "ANB-110"
+     ]
+    }
+   },
+   {
+    "q": "bass wale earbuds 1500 tak",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "Neobuds Jazz",
+      "BassBand Lite"
+     ]
+    }
+   },
+   {
+    "q": "calling wali smartwatch 3000 ke andar",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Marble",
+      "Crest Pro"
+     ]
+    }
+   },
+   {
+    "q": "lambi battery wala neckband",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Trendz 11",
+      "BassBand Pro Black"
+     ]
+    }
+   },
+   {
+    "q": "earbuds jo pani mein kharab na ho",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Dots XS M",
+      "Dots XS R"
+     ]
+    }
+   },
+   {
+    "q": "office calls ke liye earbuds",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "Ambrane AERO Smart Voice Assistant Enabled Around The Ear True Wireless Earbuds (ATW-20, Black)",
+      "Dots XS O"
+     ]
+    }
+   },
+   {
+    "q": "earbuds that stay in while running",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Dots Dew",
+      "Ambrane AERO Smart Voice Assistant Enabled Around The Ear True Wireless Earbuds (ATW-20, Black)"
+     ]
+    }
+   },
+   {
+    "q": "loud speaker for a house party",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 1,
+     "top": [
+      "Evoke Thunder",
+      "Evoke Cube Plus"
+     ]
+    }
+   },
+   {
+    "q": "watch to track my morning walk",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 3,
+     "top": [
+      "Swift Tag",
+      "Loop"
+     ]
+    }
+   },
+   {
+    "q": "fast charging power bank for travel",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 5,
+     "top": [
+      "Aerosync Quad",
+      "PP-30 Pro"
+     ]
+    }
+   },
+   {
+    "q": "headphones for long flights",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 0,
+     "top": [
+      "WH-65",
+      "WH-82"
+     ]
+    }
+   },
+   {
+    "q": "charger for my iphone",
+    "keyword": {
+     "results": 0,
+     "relevant": 0,
+     "top": []
+    },
+    "shopsense": {
+     "results": 5,
+     "relevant": 2,
+     "top": [
+      "WC-38",
+      "AeroSync"
+     ]
+    }
+   }
+  ]
+ }
+}
