@@ -7,8 +7,8 @@ import json
 import logging
 from pathlib import Path
 
-import numpy as np
 
+from shopsense.search.index import load_vectors
 from shopsense.llm import LLM, default_providers
 from shopsense.match.dedupe import Listing, group_listings, normalize_title
 from shopsense.search.docs import build_docs
@@ -36,10 +36,9 @@ def main() -> None:
     meta_path = data / "index" / "meta.json"
     if meta_path.exists() and not json.loads(meta_path.read_text())["embedder"].startswith("hash"):
         meta = json.loads(meta_path.read_text())
-        with gzip.open(data / "index" / "vectors.npy.gz") as f:
-            vecs = np.load(f)
+        vecs = load_vectors(data / "index")
         pos = {u: i for i, u in enumerate(meta["uids"])}
-        if all(l.uid in pos for l in listings):
+        if vecs is not None and all(l.uid in pos for l in listings):
             vectors = vecs[[pos[l.uid] for l in listings]]
     llm = LLM(default_providers()) if args.llm else None
     groups, stats = group_listings(listings, vectors, llm)

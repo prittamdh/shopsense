@@ -30,6 +30,28 @@ def tokenize(text: str) -> list[str]:
     return re.findall(r"[a-z]+|\d+(?:\.\d+)?", text.lower())
 
 
+SHARD_ROWS = 40_000  # ~31 MB per float16 shard before gzip: every file stays far below GitHub's 100 MB limit
+
+
+def save_vectors(out: Path, vecs: np.ndarray) -> None:
+    for old in list(out.glob("vectors*.npy.gz")):
+        old.unlink()
+    for n, start in enumerate(range(0, max(len(vecs), 1), SHARD_ROWS)):
+        with gzip.open(out / f"vectors_{n:03d}.npy.gz", "wb") as f:
+            np.save(f, vecs[start:start + SHARD_ROWS])
+
+
+def load_vectors(out: Path) -> np.ndarray | None:
+    shards = sorted(out.glob("vectors_*.npy.gz")) or sorted(out.glob("vectors.npy.gz"))  # old single file
+    if not shards:
+        return None
+    parts = []
+    for sh in shards:
+        with gzip.open(sh) as f:
+            parts.append(np.load(f))
+    return np.concatenate(parts) if len(parts) > 1 else parts[0]
+
+
 def build_index(embedder: Embedder, data: Path = Path("data")) -> Path:
     docs = build_docs(data)
     out = data / "index"
@@ -37,9 +59,8 @@ def build_index(embedder: Embedder, data: Path = Path("data")) -> Path:
     meta_path = out / "meta.json"
     old = json.loads(meta_path.read_text()) if meta_path.exists() else {}
     cached: dict[str, np.ndarray] = {}
-    if old.get("embedder") == embedder.name and (out / "vectors.npy.gz").exists():
-        with gzip.open(out / "vectors.npy.gz") as f:
-            vecs = np.load(f)
+    vecs = load_vectors(out) if old.get("embedder") == embedder.name else None
+    if vecs is not None:
         cached = {f"{u}|{h}": vecs[i] for i, (u, h) in enumerate(zip(old["uids"], old["text_hashes"]))}
     hashes = [str(hash_text(d["text"])) for d in docs]
     todo = [i for i, d in enumerate(docs) if f"{d['uid']}|{hashes[i]}" not in cached]
@@ -48,8 +69,7 @@ def build_index(embedder: Embedder, data: Path = Path("data")) -> Path:
     new_by_i = dict(zip(todo, new))
     vecs = np.stack([new_by_i[i] if i in new_by_i else cached[f"{d['uid']}|{hashes[i]}"]
                      for i, d in enumerate(docs)]).astype(np.float16)
-    with gzip.open(out / "vectors.npy.gz", "wb") as f:
-        np.save(f, vecs)
+    save_vectors(out, vecs)
     meta_path.write_text(json.dumps({"embedder": embedder.name, "dim": embedder.dim,
                                      "uids": [d["uid"] for d in docs], "text_hashes": hashes}))
     return out
@@ -107,8 +127,7 @@ class HybridIndex:
     @classmethod
     def load(cls, data: Path = Path("data"), embedder: Embedder | None = None) -> "HybridIndex":
         meta = json.loads((data / "index" / "meta.json").read_text())
-        with gzip.open(data / "index" / "vectors.npy.gz") as f:
-            vecs = np.load(f)
+        vecs = load_vectors(data / "index")
         docs = {d["uid"]: d for d in build_docs(data)}
         keep = [i for i, u in enumerate(meta["uids"]) if u in docs]
         if embedder is not None and embedder.name != meta["embedder"]:
