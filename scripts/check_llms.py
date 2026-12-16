@@ -18,7 +18,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from shopsense.extract.extractor import _parse_items, product_prompt_view, system_prompt  # noqa: E402
-from shopsense.llm import default_providers  # noqa: E402
+from shopsense.llm import RateLimited, default_providers  # noqa: E402
 
 SAMPLE = {"uid": "check:1", "title": "Airdopes 141 ANC TWS Earbuds, 42H Playtime, IPX4, Bluetooth 5.3",
           "product_type": "TWS", "tags": ["earbuds"], "description": "Active noise cancellation up to 32dB. "
@@ -31,7 +31,14 @@ def check(p) -> dict:
     row = {"provider": p.name, "model": "-", "ok": False, "ms": None, "detail": ""}
     t0 = time.time()
     try:
-        out = p.complete_json(system_prompt(), json.dumps([product_prompt_view(SAMPLE)]))
+        for attempt in range(3):  # a 429 can just mean the key is busy (e.g. a pipeline run is using it)
+            try:
+                out = p.complete_json(system_prompt(), json.dumps([product_prompt_view(SAMPLE)]))
+                break
+            except RateLimited:
+                if attempt == 2:
+                    raise
+                time.sleep(20 * (attempt + 1))
         row["ms"] = round((time.time() - t0) * 1000)
         row["model"] = p.model
         ok, err = _parse_items(json.loads(out), {"check:1"})
@@ -45,6 +52,11 @@ def check(p) -> dict:
         row["ms"] = round((time.time() - t0) * 1000)
         row["model"] = getattr(p, "model", "-") or "-"
         row["detail"] = f"{type(e).__name__}: {str(e)[:160]}"
+        if isinstance(e, RateLimited):
+            row["detail"] = "key accepted but rate-limited 3 times (busy or plan limit): " + str(e)[:100]
+        tried = getattr(p, "_candidates", None)
+        if tried is not None:
+            row["detail"] += f" | models still to try: {tried[:5]}"
     return row
 
 
