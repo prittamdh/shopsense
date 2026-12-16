@@ -195,3 +195,18 @@ def test_variant_facets_rules():
     assert variant_facets(p) == {"sizes": ["S", "M"], "colours": ["Red"]}
     assert facet_line({"fabric": "cotton", "occasion": ["office", "casual"], "fit": None}) == \
         "fabric: cotton; occasion: office, casual"
+
+
+def test_openai_compatible_walks_past_models_it_cannot_call(monkeypatch):
+    from shopsense.llm import Fatal, OpenAICompatible
+    p = OpenAICompatible("nvidia", "http://x", "", "k")
+    p._resolved, p._candidates, p.model = True, ["a/big-it", "b/small-it"], "a/big-it"
+    calls = []
+
+    def fake(system, prompt):
+        calls.append(p.model)
+        if p.model == "a/big-it":
+            raise Fatal('404: {"detail":"Function not found for account"}')
+        return "{}"
+    monkeypatch.setattr(p, "_complete", fake)
+    assert p.complete_json("s", "u") == "{}" and calls == ["a/big-it", "b/small-it"] and p.model == "b/small-it"

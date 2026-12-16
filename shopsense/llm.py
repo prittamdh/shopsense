@@ -128,24 +128,28 @@ MISTRAL_PREFERENCE = [r"^mistral-medium-latest$", r"^mistral-small-latest$", r"^
 GROQ_PREFERENCE = [r"llama-?4.*maverick", r"llama-3\.3-70b", r"gpt-oss-120b", r"qwen.*32b", r"llama.*70b"]
 
 
-def pick_openai_model(ids: list[str], wanted: str | None, preference: list[str]) -> str:
-    if wanted and wanted in ids:
-        return wanted
-    usable = [i for i in ids if not re.search(r"whisper|tts|guard|embed|rerank|vision|-vl|audio|playai|"
+def rank_openai_models(ids: list[str], wanted: str | None, preference: list[str]) -> list[str]:
+    """Usable chat models, best first: the requested one, then preference patterns in order, then the
+    biggest instruction-tuned models (up to ~405B). Hosts list models a key can't actually call
+    (NVIDIA answers 404 'Function not found'), so callers walk down this list."""
+    usable = [i for i in ids if not re.search(r"whisper|tts|guard|embed|rerank|vision|-vl|audio|playai|ocr|moderation|"
                                               r"code|coder|starcoder|reward|parse|translat|safety", i, re.I)]
+    out = [wanted] if wanted and wanted in ids else []
     for pat in preference:
-        hits = sorted(i for i in usable if re.search(pat, i, re.I))
-        if hits:
-            return hits[-1]
-    # no preferred model listed: biggest instruction-tuned chat model up to ~405B
-    chat = [i for i in usable if re.search(r"instruct|chat|-it\b|gpt-oss", i, re.I)]
+        out += sorted((i for i in usable if re.search(pat, i, re.I) and i not in out), reverse=True)
 
     def size(i: str) -> float:
         m = re.search(r"(\d+(?:\.\d+)?)b\b", i, re.I)
         return float(m.group(1)) if m and float(m.group(1)) <= 405 else 0.0
-    if chat:
-        return max(chat, key=size)
-    raise Fatal(f"no usable chat model among {ids[:30]}")
+    chat = [i for i in usable if re.search(r"instruct|chat|-it\b|gpt-oss|latest", i, re.I) and i not in out]
+    return out + sorted(chat, key=size, reverse=True)
+
+
+def pick_openai_model(ids: list[str], wanted: str | None, preference: list[str]) -> str:
+    ranked = rank_openai_models(ids, wanted, preference)
+    if not ranked:
+        raise Fatal(f"no usable chat model among {ids[:30]}")
+    return ranked[0]
 
 
 @dataclass
@@ -158,6 +162,7 @@ class OpenAICompatible:
     preference: list[str] = field(default_factory=list)
     json_mode: bool = True   # some hosts reject response_format; then we parse the text
     _resolved: bool = False
+    _candidates: list[str] = field(default_factory=list)
 
     def resolve_model(self) -> None:
         if self._resolved:
@@ -165,12 +170,27 @@ class OpenAICompatible:
         r = requests.get(f"{self.base_url}/models", headers={"Authorization": f"Bearer {self.api_key}"}, timeout=30)
         _check(r)
         ids = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
-        chosen = pick_openai_model(ids, self.model or None, self.preference)
-        log.info("%s model: %s (of %d listed)", self.name, chosen, len(ids))
-        self.model, self._resolved = chosen, True
+        self._candidates = rank_openai_models(ids, self.model or None, self.preference)[:8]
+        if not self._candidates:
+            raise Fatal(f"no usable chat model among {ids[:30]}")
+        self.model, self._resolved = self._candidates[0], True
+        log.info("%s model: %s (of %d listed)", self.name, self.model, len(ids))
 
     def complete_json(self, system: str, prompt: str) -> str:
         self.resolve_model()
+        while True:
+            try:
+                return self._complete(system, prompt)
+            except Fatal as e:
+                # listed but not callable with this key: try the next candidate model
+                if not re.match(r"40[34]|400: .*(model|not found|does not exist)", str(e), re.I) \
+                        or self.model not in self._candidates or len(self._candidates) < 2:
+                    raise
+                self._candidates.remove(self.model)
+                log.warning("%s: %s unavailable (%s); trying %s", self.name, self.model, str(e)[:80], self._candidates[0])
+                self.model = self._candidates[0]
+
+    def _complete(self, system: str, prompt: str) -> str:
         r = requests.post(
             f"{self.base_url}/chat/completions",
             headers={"Authorization": f"Bearer {self.api_key}"},
