@@ -1,21 +1,21 @@
 {
-  "scraped_at": "2026-12-14T17:46:02.710487+00:00",
+  "scraped_at": "2026-12-16T06:47:16.679383+00:00",
   "stores": {
     "boat": {
-      "raw": 1050,
-      "normalized": 1050
+      "raw": 1057,
+      "normalized": 1057
     },
     "noise": {
-      "raw": 958,
-      "normalized": 945
+      "raw": 960,
+      "normalized": 946
     },
     "boult": {
-      "raw": 417,
-      "normalized": 414
+      "raw": 421,
+      "normalized": 418
     },
     "portronics": {
-      "raw": 792,
-      "normalized": 792
+      "raw": 793,
+      "normalized": 793
     },
     "fireboltt": {
       "raw": 278,
@@ -27,7 +27,70 @@
     "ptron": {
       "raw": 1343,
       "normalized": 1335
+    },
+    "ambrane": {
+      "raw": 587,
+      "normalized": 585
+    },
+    "wings": {
+      "error": "HTTPSConnectionPool(host='wingslifestyle.in', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='wingslifestyle.in', port=443) at 0x713bf8bf80b0>, 'Connection to wingslifestyle.in timed out. (connect timeout=20)'))"
+    },
+    "truke": {
+      "error": "HTTPSConnectionPool(host='truke.in', port=443): Max retries exceeded with url: /robots.txt (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)')))"
+    },
+    "crossbeats": {
+      "raw": 88,
+      "normalized": 84
+    },
+    "govo": {
+      "error": "HTTPSConnectionPool(host='govo.life', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='govo.life', port=443) at 0x713bf94a9430>, 'Connection to govo.life timed out. (connect timeout=20)'))"
+    },
+    "beatxp": {
+      "error": "beatxp: page 1 returned 200 (text/html) - not a Shopify feed?"
+    },
+    "hammer": {
+      "raw": 217,
+      "normalized": 217
+    },
+    "pebble": {
+      "raw": 127,
+      "normalized": 127
+    },
+    "zebronics": {
+      "raw": 1876,
+      "normalized": 1876
+    },
+    "gizmore": {
+      "raw": 167,
+      "normalized": 167
+    },
+    "urbn": {
+      "error": "urbn: page 1 returned 200 (text/html) - not a Shopify feed?"
+    },
+    "stuffcool": {
+      "raw": 72,
+      "normalized": 72
+    },
+    "cosmicbyte": {
+      "error": "cosmicbyte: page 1 returned 403 (text/html; charset=UTF-8) - not a Shopify feed?"
+    },
+    "amkette": {
+      "raw": 343,
+      "normalized": 339
+    },
+    "inbase": {
+      "error": "inbase: page 1 returned 404 (text/html; charset=us-ascii) - not a Shopify feed?"
+    },
+    "leaf": {
+      "raw": 45,
+      "normalized": 45
+    },
+    "tagg": {
+      "error": "tagg: page 1 returned 404 (text/html; charset=iso-8859-1) - not a Shopify feed?"
+    },
+    "dyazo": {
+      "error": "HTTPSConnectionPool(host='dyazo.com', port=443): Max retries exceeded with url: /robots.txt (Caused by NewConnectionError(\"HTTPSConnection(host='dyazo.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
     }
   },
-  "catalog_size": 4814
+  "catalog_size": 8339
 }
