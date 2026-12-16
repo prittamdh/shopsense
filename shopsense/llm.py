@@ -124,6 +124,7 @@ class Gemini:
 
 
 NVIDIA_PREFERENCE = [r"llama-3\.3-70b-instruct", r"llama-3\.1-70b-instruct", r"llama-4.*maverick", r"qwen.*instruct", r"llama.*70b.*instruct"]
+MISTRAL_PREFERENCE = [r"^mistral-medium-latest$", r"^mistral-small-latest$", r"^mistral-large-latest$", r"^mistral-(medium|small)"]
 GROQ_PREFERENCE = [r"llama-?4.*maverick", r"llama-3\.3-70b", r"gpt-oss-120b", r"qwen.*32b", r"llama.*70b"]
 
 
@@ -205,6 +206,10 @@ def default_providers() -> list[Provider]:
         providers.append(OpenAICompatible("nvidia", "https://integrate.api.nvidia.com/v1",
                                           os.getenv("NVIDIA_MODEL", ""), os.environ["NVIDIA_API_KEY"],
                                           preference=NVIDIA_PREFERENCE, json_mode=False))
+    if os.getenv("MISTRAL_API_KEY"):
+        providers.append(OpenAICompatible("mistral", "https://api.mistral.ai/v1",
+                                          os.getenv("MISTRAL_MODEL", ""), os.environ["MISTRAL_API_KEY"],
+                                          preference=MISTRAL_PREFERENCE))
     return providers
 
 
@@ -220,14 +225,14 @@ class LLM:
     def __init__(self, providers: list[Provider], cache_dir: Path | None = Path(".cache/llm"),
                  max_retries: int = 6, min_intervals: dict[str, float] | None = None):
         if not providers:
-            raise RuntimeError("No LLM provider configured: set GEMINI_API_KEY, GROQ_API_KEY or NVIDIA_API_KEY")
+            raise RuntimeError("No LLM provider configured: set GEMINI_API_KEY, GROQ_API_KEY, NVIDIA_API_KEY or MISTRAL_API_KEY")
         self.providers = providers
         self.cache_dir = cache_dir
         self.max_retries = max_retries  # per call, counted across providers
         self.calls = {"cache_hits": 0, "api_calls": 0, "fallbacks": 0, "busy": 0}
         self.by_provider: dict[str, int] = {}
         self.dead: dict[str, str] = {}  # provider -> fatal error; skipped for the rest of the run
-        self.min_interval = {"gemini": 4.2, "groq": 2.1, "nvidia": 1.6, **(min_intervals or {})}
+        self.min_interval = {"gemini": 4.2, "groq": 2.1, "nvidia": 1.6, "mistral": 1.1, **(min_intervals or {})}
         self._cool_until: dict[str, float] = {}
         self._strikes: dict[str, int] = {}
         self._next_slot: dict[str, float] = {}
