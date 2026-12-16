@@ -123,7 +123,10 @@ class Gemini:
         return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
-NVIDIA_PREFERENCE = [r"llama-3\.3-70b-instruct", r"llama-3\.1-70b-instruct", r"llama-4.*maverick", r"qwen.*instruct", r"llama.*70b.*instruct"]
+# NVIDIA retired the free endpoints of older models (llama-3.x, gemma-3): they stay listed but 404.
+# Prefer current free-endpoint text models (build.nvidia.com, Dec 2026); fast ones first.
+NVIDIA_PREFERENCE = [r"nemotron-3\.5-lightning", r"glm-5.*flash", r"minimax-m3.*flash", r"nemotron-3\.5-bolt",
+                     r"nemotron-3-ultra", r"kimi-k3", r"llama-3\.3-70b-instruct", r"qwen.*instruct"]
 MISTRAL_PREFERENCE = [r"^mistral-medium-latest$", r"^mistral-small-latest$", r"^mistral-large-latest$", r"^mistral-(medium|small)"]
 GROQ_PREFERENCE = [r"llama-?4.*maverick", r"llama-3\.3-70b", r"gpt-oss-120b", r"qwen.*32b", r"llama.*70b"]
 
@@ -208,6 +211,7 @@ class OpenAICompatible:
 
 def _strip_fences(text: str) -> str:
     """Pull the JSON object out of a reply that may wrap it in prose or ```json fences."""
+    text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S)  # reasoning models
     m = re.search(r"```(?:json)?\s*(.*?)```", text, re.S)
     text = m.group(1) if m else text
     start = min((i for i in (text.find("{"), text.find("[")) if i >= 0), default=0)
