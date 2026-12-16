@@ -1,0 +1,24 @@
+name: llm-check
+
+# Quick health check of every LLM key: one real call per provider, results in the run summary.
+on:
+  workflow_dispatch:
+    inputs:
+      providers: {description: "Space-separated (blank = all): gemini groq nvidia mistral", required: false}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pydantic pyyaml
+      - run: python scripts/check_llms.py ${{ inputs.providers }}
