@@ -8,7 +8,7 @@ from collections.abc import Iterable
 
 from pydantic import ValidationError
 
-from shopsense.extract.schema import Attributes, Category
+from shopsense.extract.schema import VERTICALS, Attributes, Category
 from shopsense.llm import LLM
 
 log = logging.getLogger(__name__)
@@ -26,26 +26,57 @@ Rules:
 - use_cases: only uses the text explicitly names or markets for (e.g. "gaming mode" -> gaming). Empty list if none.
 - summary: one plain factual sentence (max 30 words) naming the product type and its 2-3 key specs."""
 
+VERTICAL_RULES = {
+    "fashion": """- Use only facts stated in the title, description, tags or options. If a value is not stated, use null. Never guess.
+- Do not list sizes or colours (they are read from the variant options separately).
+- gender: only if the title, tags or description say it (men/women/unisex/kids...).
+- occasion: only occasions the text names or clearly markets for.
+- summary: one plain factual sentence (max 30 words): garment type, fabric, fit and one standout detail.""",
+    "beauty": """- Use only facts stated in the title, description, tags or options. If a value is not stated, use null or []. Never guess.
+- key_ingredients: at most 5, the ones the product is marketed on, lower case.
+- concerns: the skin or hair problems the product claims to address, lower case.
+- size_ml_g: number only, of the main item.
+- summary: one plain factual sentence (max 30 words): product type, key ingredient(s), what it is for.""",
+    "home": """- Use only facts stated in the title, description, tags or options. If a value is not stated, use null or []. Never guess.
+- dimensions and capacity: copy as stated, short.
+- summary: one plain factual sentence (max 30 words): product type, material and its key feature.""",
+}
 DESC_CHARS = 1500
+DESC_CHARS_BY_VERTICAL = {"electronics": 1500, "fashion": 600, "beauty": 900, "home": 800}
 
 
-def product_prompt_view(p: dict) -> dict:
-    opts = sorted({f"{k}: {v}" for var in p["variants"] for k, v in var["options"].items()})
-    return {
+def system_prompt(vertical: str = "electronics") -> str:
+    if vertical == "electronics":
+        return SYSTEM
+    model, enum = VERTICALS[vertical]
+    return (f"""You extract structured attributes for {vertical} products sold online in India.
+Return JSON: {{"items": [{{"uid": "...", "attributes": {{...}}}}, ...]}} with one item per input product, same uids.
+attributes must follow this JSON schema:
+{json.dumps(model.model_json_schema(), separators=(",", ":"))}
+Rules:
+- category must be one of: {", ".join(c.value for c in enum)}.
+""" + VERTICAL_RULES[vertical])
+
+
+def product_prompt_view(p: dict, vertical: str = "electronics") -> dict:
+    opts = sorted({f"{k}: {v}" for var in p["variants"] for k, v in var["options"].items()
+                   if vertical == "electronics" or k.lower() not in ("size", "colour", "color")})
+    view = {
         "uid": p["uid"],
         "title": p["title"],
         "store_category": p.get("product_type"),
         "tags": p.get("tags", [])[:25],
         "options": opts[:20],
-        "description": p.get("description", "")[:DESC_CHARS],
+        "description": p.get("description", "")[:DESC_CHARS_BY_VERTICAL.get(vertical, DESC_CHARS)],
     }
+    return view
 
 
-def input_hash(p: dict) -> str:
-    return hashlib.sha256(json.dumps(product_prompt_view(p), sort_keys=True).encode()).hexdigest()[:16]
+def input_hash(p: dict, vertical: str = "electronics") -> str:
+    return hashlib.sha256(json.dumps(product_prompt_view(p, vertical), sort_keys=True).encode()).hexdigest()[:16]
 
 
-def _parse_items(data, expected: set[str]) -> tuple[dict[str, Attributes], dict[str, str]]:
+def _parse_items(data, expected: set[str], model=Attributes) -> tuple[dict, dict[str, str]]:
     ok, errors = {}, {}
     items = data.get("items", []) if isinstance(data, dict) else data
     for item in items or []:
@@ -53,7 +84,7 @@ def _parse_items(data, expected: set[str]) -> tuple[dict[str, Attributes], dict[
         if uid not in expected:
             continue
         try:
-            ok[uid] = Attributes.model_validate(item.get("attributes", {}))
+            ok[uid] = model.model_validate(item.get("attributes", {}))
         except ValidationError as e:
             errors[uid] = str(e).splitlines()[0]
     for uid in expected - ok.keys() - errors.keys():
@@ -61,17 +92,17 @@ def _parse_items(data, expected: set[str]) -> tuple[dict[str, Attributes], dict[
     return ok, errors
 
 
-def extract_batch(llm: LLM, products: list[dict]) -> tuple[dict[str, Attributes], dict[str, str]]:
+def extract_batch(llm: LLM, products: list[dict], vertical: str = "electronics") -> tuple[dict, dict[str, str]]:
     expected = {p["uid"] for p in products}
-    prompt = json.dumps([product_prompt_view(p) for p in products], ensure_ascii=False)
+    prompt = json.dumps([product_prompt_view(p, vertical) for p in products], ensure_ascii=False)
     try:
-        data = llm.complete_json(SYSTEM, prompt)
+        data = llm.complete_json(system_prompt(vertical), prompt)
     except RuntimeError as e:
         return {}, {uid: str(e) for uid in expected}
-    ok, errors = _parse_items(data, expected)
+    ok, errors = _parse_items(data, expected, VERTICALS[vertical][0])
     # one retry per failed product, on its own, so one bad item can't sink a batch
     for p in [p for p in products if p["uid"] in errors] if len(products) > 1 else []:
-        single_ok, single_err = extract_batch(llm, [p])
+        single_ok, single_err = extract_batch(llm, [p], vertical)
         ok.update(single_ok)
         if p["uid"] in single_ok:
             errors.pop(p["uid"])

@@ -12,15 +12,18 @@ on:
   workflow_run:
     workflows: [scrape]
     types: [completed]
+  schedule:
+    - cron: "30 21 * * *"   # 03:00 IST daily: picks up any backlog (exits early when there is none)
 
 permissions:
   contents: write
+  actions: write            # lets a run queue the next one while a backlog remains
 
 concurrency: data-write
 
 jobs:
   extract:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 200
     env:
@@ -44,7 +47,14 @@ jobs:
             .cache/fastembed
           key: llm-cache-${{ github.run_id }}
           restore-keys: llm-cache-
+      - name: Backlog check
+        id: plan
+        run: echo "todo=$(python -m shopsense.extract --dry-run 2>/dev/null | tail -1)" >> "$GITHUB_OUTPUT"
+      - name: Nothing to do
+        if: github.event_name == 'schedule' && steps.plan.outputs.todo == '0'
+        run: echo "no backlog, skipping" && echo "SKIP=1" >> "$GITHUB_ENV"
       - name: Extract
+        if: env.SKIP != '1'
         run: |
           # stop cleanly well before the job timeout so progress, index and commit always happen
           ARGS="--max-minutes 140"
@@ -52,24 +62,34 @@ jobs:
           [ -n "${{ inputs.stores }}" ] && ARGS="$ARGS --stores ${{ inputs.stores }}"
           python -m shopsense.extract $ARGS
       - name: Build search index (local bge-small embeddings, only new/changed products are embedded)
-        if: always()
+        if: always() && env.SKIP != '1'
         run: python -m shopsense.search build
       - name: Group duplicate listings (rules + vectors + LLM check of ambiguous pairs)
-        if: always()
+        if: always() && env.SKIP != '1'
         run: python -m shopsense.match --llm
       - name: Catalog health reports per store
-        if: always()
+        if: always() && env.SKIP != '1'
         run: python -m shopsense.audit
       - name: Commit
-        if: always()
+        if: always() && env.SKIP != '1'
         run: |
           git config user.name "shopsense-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/extracted.jsonl.gz data/extract_report.json data/index data/groups.json data/audit 2>/dev/null || true
           git diff --cached --quiet || git commit -m "data: extract $(date -u +%Y-%m-%d)"
           git pull --rebase -q && git push
+      - name: Queue the next run while a backlog remains (free-tier LLMs need several runs for big catalogs)
+        if: success() && env.SKIP != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY' > next.txt
+          import json; r = json.load(open("data/extract_report.json"))
+          print("yes" if r["remaining"] > 0 and r["this_run"] - r["failed_this_run"] >= 50 else "no")
+          PY
+          if [ "$(cat next.txt)" = "yes" ]; then gh workflow run extract.yml --ref main && echo "next run queued"; else echo "done or stalled, not chaining"; fi
       - name: Redeploy the live demo (Render deploy hook)
-        if: success()
+        if: success() && env.SKIP != '1'
         env:
           HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
         run: |

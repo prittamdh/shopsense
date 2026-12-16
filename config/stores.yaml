@@ -10,21 +10,71 @@ stores:
   - {id: ptron,      name: pTron,      base_url: https://www.ptron.in}
   # 2026-12-15 widening the funnel: more Indian electronics D2C brands believed to run on Shopify.
   # The scraper checks robots.txt and the feed first; any store that fails is just reported and skipped.
+# Removed after the 2026-12-16 run (not Shopify, feed blocked or unreachable from CI): wings, truke, govo,
+# beatxp, urbn, cosmicbyte, inbase, tagg, dyazo.
   - {id: ambrane,    name: Ambrane,    base_url: https://ambraneindia.com}
-  - {id: wings,      name: Wings,      base_url: https://wingslifestyle.in}
-  - {id: truke,      name: Truke,      base_url: https://truke.in}
   - {id: crossbeats, name: Crossbeats, base_url: https://crossbeats.com}
-  - {id: govo,       name: GOVO,       base_url: https://govo.life}
-  - {id: beatxp,     name: beatXP,     base_url: https://www.beatxp.com}
   - {id: hammer,     name: Hammer,     base_url: https://hammeronline.in}
   - {id: pebble,     name: Pebble,     base_url: https://pebblecart.com}
   - {id: zebronics,  name: Zebronics,  base_url: https://zebronics.com}
   - {id: gizmore,    name: Gizmore,    base_url: https://gizmore.in}
-  - {id: urbn,       name: URBN,       base_url: https://urbn.in}
   - {id: stuffcool,  name: Stuffcool,  base_url: https://stuffcool.com}
-  - {id: cosmicbyte, name: Cosmic Byte, base_url: https://thecosmicbyte.com}
   - {id: amkette,    name: Amkette,    base_url: https://amkette.com}
-  - {id: inbase,     name: Inbase,     base_url: https://inbase.in}
   - {id: leaf,       name: Leaf Studios, base_url: https://leafstudios.in}
-  - {id: tagg,       name: Tagg,       base_url: https://taggdigital.com}
-  - {id: dyazo,      name: Dyazo,      base_url: https://dyazo.com}
+
+  # 2026-12-16 new verticals (vertical: picks the extraction schema). Unverified candidates, same polite rules.
+  # fashion
+  - {id: snitch,      name: Snitch,           vertical: fashion, base_url: https://www.snitch.co.in}
+  - {id: rarerabbit,  name: Rare Rabbit,      vertical: fashion, base_url: https://thehouseofrare.com}
+  - {id: bonkers,     name: Bonkers Corner,   vertical: fashion, base_url: https://www.bonkerscorner.com}
+  - {id: powerlook,   name: Powerlook,        vertical: fashion, base_url: https://www.powerlook.in}
+  - {id: libas,       name: Libas,            vertical: fashion, base_url: https://www.libas.in}
+  - {id: suta,        name: Suta,             vertical: fashion, base_url: https://suta.in}
+  - {id: okhai,       name: Okhai,            vertical: fashion, base_url: https://okhai.org}
+  - {id: andamen,     name: Andamen,          vertical: fashion, base_url: https://www.andamen.com}
+  - {id: freakins,    name: Freakins,         vertical: fashion, base_url: https://www.freakins.com}
+  - {id: bummer,      name: Bummer,           vertical: fashion, base_url: https://www.bummer.in}
+  - {id: xyxx,        name: XYXX,             vertical: fashion, base_url: https://www.xyxxcrew.com}
+  - {id: neemans,     name: Neeman's,         vertical: fashion, base_url: https://neemans.com}
+  - {id: baccabucci,  name: Bacca Bucci,      vertical: fashion, base_url: https://baccabucci.com}
+  - {id: zouk,        name: Zouk,             vertical: fashion, base_url: https://zouk.co.in}
+  - {id: mokobara,    name: Mokobara,         vertical: fashion, base_url: https://mokobara.com}
+  - {id: nicobar,     name: Nicobar,          vertical: fashion, base_url: https://www.nicobar.com}
+  - {id: masaba,      name: House of Masaba,  vertical: fashion, base_url: https://www.houseofmasaba.com}
+  - {id: kalki,       name: Kalki Fashion,    vertical: fashion, base_url: https://www.kalkifashion.com}
+  - {id: chumbak,     name: Chumbak,          vertical: fashion, base_url: https://www.chumbak.com}
+  - {id: virgio,      name: Virgio,           vertical: fashion, base_url: https://virgio.com}
+  # beauty and personal care
+  - {id: minimalist,  name: Minimalist,       vertical: beauty, base_url: https://beminimalist.co}
+  - {id: dermaco,     name: The Derma Co,     vertical: beauty, base_url: https://thedermaco.com}
+  - {id: plum,        name: Plum,             vertical: beauty, base_url: https://plumgoodness.com}
+  - {id: sugar,       name: SUGAR Cosmetics,  vertical: beauty, base_url: https://in.sugarcosmetics.com}
+  - {id: mcaffeine,   name: mCaffeine,        vertical: beauty, base_url: https://www.mcaffeine.com}
+  - {id: pilgrim,     name: Pilgrim,          vertical: beauty, base_url: https://discoverpilgrim.com}
+  - {id: bombayshaving, name: Bombay Shaving Company, vertical: beauty, base_url: https://www.bombayshavingcompany.com}
+  - {id: mancompany,  name: The Man Company,  vertical: beauty, base_url: https://www.themancompany.com}
+  - {id: beardo,      name: Beardo,           vertical: beauty, base_url: https://beardo.in}
+  - {id: dotandkey,   name: Dot & Key,        vertical: beauty, base_url: https://www.dotandkey.com}
+  - {id: foxtale,     name: Foxtale,          vertical: beauty, base_url: https://foxtale.in}
+  - {id: deconstruct, name: Deconstruct,      vertical: beauty, base_url: https://thedeconstruct.in}
+  - {id: swissbeauty, name: Swiss Beauty,     vertical: beauty, base_url: https://swissbeauty.in}
+  - {id: juicychem,   name: Juicy Chemistry,  vertical: beauty, base_url: https://juicychemistry.com}
+  - {id: bareanatomy, name: Bare Anatomy,     vertical: beauty, base_url: https://bareanatomy.com}
+  - {id: wow,         name: WOW Skin Science, vertical: beauty, base_url: https://www.buywow.in}
+  - {id: reequil,     name: Re'equil,         vertical: beauty, base_url: https://reequil.com}
+  - {id: earthrhythm, name: Earth Rhythm,     vertical: beauty, base_url: https://earthrhythm.com}
+  - {id: kama,        name: Kama Ayurveda,    vertical: beauty, base_url: https://www.kamaayurveda.com}
+  - {id: arata,       name: Arata,            vertical: beauty, base_url: https://arata.in}
+  # home and kitchen
+  - {id: sleepcompany, name: The Sleep Company, vertical: home, base_url: https://thesleepcompany.in}
+  - {id: ellementry,  name: Ellementry,       vertical: home, base_url: https://www.ellementry.com}
+  - {id: nestasia,    name: Nestasia,         vertical: home, base_url: https://nestasia.in}
+  - {id: decorkart,   name: The Decor Kart,   vertical: home, base_url: https://www.thedecorkart.com}
+  - {id: urbanspace,  name: Urban Space,      vertical: home, base_url: https://urbanspace.in}
+  - {id: borosil,     name: Borosil,          vertical: home, base_url: https://myborosil.com}
+  - {id: wonderchef,  name: Wonderchef,       vertical: home, base_url: https://www.wonderchef.com}
+  - {id: indusvalley, name: The Indus Valley, vertical: home, base_url: https://www.theindusvalley.in}
+  - {id: lifelong,    name: Lifelong,         vertical: home, base_url: https://lifelongindia.com}
+  - {id: agaro,       name: AGARO,            vertical: home, base_url: https://agarolifestyle.com}
+  - {id: cello,       name: Cello,            vertical: home, base_url: https://www.celloworld.com}
+  - {id: signoraware, name: Signoraware,      vertical: home, base_url: https://www.signoraware.com}

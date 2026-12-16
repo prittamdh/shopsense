@@ -28,6 +28,7 @@ class Store:
     id: str
     name: str
     base_url: str
+    vertical: str = "electronics"
 
 
 class ScrapeBlocked(Exception):

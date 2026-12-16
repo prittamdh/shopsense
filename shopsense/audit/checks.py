@@ -18,7 +18,12 @@ KEY_SPECS = {
     "power_bank": ["capacity_mah", "output_watts"],
     "charger": ["output_watts"],
 }
-SPEC_NAMES = {"battery_hours_total": "battery life", "anc": "noise cancellation", "bluetooth_version": "Bluetooth version",
+# Other verticals: the same facets matter across their categories
+VERTICAL_SPECS = {"fashion": ["fabric", "fit", "gender"], "beauty": ["skin_type", "concerns", "key_ingredients", "size_ml_g"],
+                  "home": ["material", "dimensions", "capacity"]}
+SPEC_NAMES = {"fabric": "fabric", "fit": "fit", "gender": "gender", "skin_type": "skin type", "concerns": "concerns",
+              "key_ingredients": "key ingredients", "size_ml_g": "size (ml/g)", "material": "material",
+              "dimensions": "dimensions", "capacity": "capacity","battery_hours_total": "battery life", "anc": "noise cancellation", "bluetooth_version": "Bluetooth version",
               "ip_rating": "water resistance", "driver_mm": "driver size", "output_watts": "wattage",
               "display_inch": "screen size", "display_type": "display type", "battery_days": "battery days",
               "bt_calling": "Bluetooth calling", "capacity_mah": "capacity (mAh)"}
@@ -33,9 +38,17 @@ def _structured_text(p: dict) -> str:
     return " ".join(parts).lower()
 
 
+def specs_for(a: dict) -> list[str]:
+    return KEY_SPECS.get(a.get("category")) or VERTICAL_SPECS.get(a.get("_vertical"), [])
+
+
 def _spec_in_structured(field: str, value, text: str) -> bool:
-    if value in (None, "", False):
+    if value in (None, "", False, []):
         return False
+    if isinstance(value, list):
+        return any(str(v).lower() in text for v in value)
+    if isinstance(value, str) and field not in ("bluetooth_version", "ip_rating", "display_type"):
+        return value.lower() in text
     pats = {"anc": r"\banc\b|noise cancel", "bt_calling": r"calling", "ip_rating": r"ip[x\d]",
             "bluetooth_version": r"bluetooth|bt ?\d", "display_type": re.escape(str(value).lower())}
     if field in pats:
@@ -70,8 +83,8 @@ def catalog_checks(products: list[dict], attrs: dict[str, dict], groups: list[li
     for p in ps:
         a = attrs.get(p["uid"]) or {}
         st = _structured_text(p)
-        for f in KEY_SPECS.get(a.get("category"), []):
-            if a.get(f) not in (None, "", False):
+        for f in specs_for(a):
+            if a.get(f) not in (None, "", False, []):
                 spec_total += 1
                 if not _spec_in_structured(f, a[f], st):
                     spec_hidden += 1
@@ -79,8 +92,8 @@ def catalog_checks(products: list[dict], attrs: dict[str, dict], groups: list[li
     missing_spec = collections.Counter()
     for p in ps:
         a = attrs.get(p["uid"]) or {}
-        for f in KEY_SPECS.get(a.get("category"), []):
-            if a.get(f) is None and f not in ("anc", "bt_calling"):  # absent feature is fine, not a gap
+        for f in specs_for(a):
+            if a.get(f) in (None, []) and f not in ("anc", "bt_calling"):  # absent feature is fine, not a gap
                 missing_spec[SPEC_NAMES[f]] += 1
 
     # same product listed more than once in this store

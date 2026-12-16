@@ -71,3 +71,130 @@ class Attributes(BaseModel):
 class Extraction(BaseModel):
     uid: str
     attributes: Attributes
+
+
+# ---- other verticals ------------------------------------------------------------------------
+# Sizes and colours are NOT asked of the LLM: they come from Shopify variant options by rule
+# (see search.docs.variant_facets), which keeps prompts short and the LLM bill small.
+
+class FashionCategory(str, Enum):
+    tshirt = "tshirt"
+    shirt = "shirt"
+    top = "top"
+    kurta = "kurta"
+    ethnic_set = "ethnic_set"
+    saree = "saree"
+    dress = "dress"
+    jeans = "jeans"
+    trousers = "trousers"
+    shorts = "shorts"
+    skirt = "skirt"
+    jacket = "jacket"
+    sweatshirt_hoodie = "sweatshirt_hoodie"
+    activewear = "activewear"
+    innerwear = "innerwear"
+    sleepwear = "sleepwear"
+    footwear = "footwear"
+    bag = "bag"
+    luggage = "luggage"
+    jewellery = "jewellery"
+    fashion_accessory = "fashion_accessory"
+    other = "other"
+
+
+class FashionAttributes(BaseModel):
+    category: FashionCategory
+    gender: str | None = Field(None, description="men, women, unisex, boys, girls, kids")
+    fabric: str | None = Field(None, description="Main material, e.g. cotton, linen, rayon, polyester, leather")
+    fit: str | None = Field(None, description="slim, regular, relaxed, oversized, skinny...")
+    sleeve: str | None = Field(None, description="half, full, sleeveless, 3/4")
+    neck: str | None = None
+    pattern: str | None = Field(None, description="solid, printed, striped, checked, embroidered...")
+    occasion: list[str] = Field(default_factory=list, description="casual, office, party, festive, wedding, sports, travel")
+    summary: str = Field(..., description="One factual sentence for search, max 30 words")
+
+
+class BeautyCategory(str, Enum):
+    face_wash = "face_wash"
+    serum = "serum"
+    moisturizer = "moisturizer"
+    sunscreen = "sunscreen"
+    toner_mist = "toner_mist"
+    face_mask = "face_mask"
+    lip_care = "lip_care"
+    eye_care = "eye_care"
+    makeup_face = "makeup_face"
+    makeup_eyes = "makeup_eyes"
+    makeup_lips = "makeup_lips"
+    nails = "nails"
+    shampoo = "shampoo"
+    conditioner = "conditioner"
+    hair_oil_serum = "hair_oil_serum"
+    hair_styling = "hair_styling"
+    body_wash_soap = "body_wash_soap"
+    body_lotion = "body_lotion"
+    fragrance = "fragrance"
+    deodorant = "deodorant"
+    shaving_beard = "shaving_beard"
+    supplement = "supplement"
+    kit_combo = "kit_combo"
+    other = "other"
+
+
+class BeautyAttributes(BaseModel):
+    category: BeautyCategory
+    gender: str | None = Field(None, description="men, women, unisex")
+    skin_type: list[str] = Field(default_factory=list, description="oily, dry, combination, sensitive, normal, all")
+    hair_type: list[str] = Field(default_factory=list, description="dry, oily, curly, frizzy, colour-treated, all")
+    concerns: list[str] = Field(default_factory=list, description="acne, pigmentation, dullness, ageing, hairfall, dandruff, tan...")
+    key_ingredients: list[str] = Field(default_factory=list, description="e.g. niacinamide, vitamin c, salicylic acid")
+    spf: float | None = None
+    size_ml_g: float | None = Field(None, description="Net quantity in ml or g of the main item")
+    fragrance_free: bool | None = None
+    vegan: bool | None = None
+    summary: str = Field(..., description="One factual sentence for search, max 30 words")
+
+
+class HomeCategory(str, Enum):
+    bedsheet_bedding = "bedsheet_bedding"
+    mattress_pillow = "mattress_pillow"
+    towel_bath = "towel_bath"
+    curtain = "curtain"
+    rug_carpet = "rug_carpet"
+    cushion = "cushion"
+    decor = "decor"
+    wall_art = "wall_art"
+    lighting = "lighting"
+    furniture = "furniture"
+    storage_organiser = "storage_organiser"
+    cookware = "cookware"
+    dinnerware = "dinnerware"
+    drinkware = "drinkware"
+    kitchen_tool = "kitchen_tool"
+    kitchen_appliance = "kitchen_appliance"
+    home_appliance = "home_appliance"
+    cleaning = "cleaning"
+    garden = "garden"
+    gift_set = "gift_set"
+    other = "other"
+
+
+class HomeAttributes(BaseModel):
+    category: HomeCategory
+    material: str | None = Field(None, description="cotton, stainless steel, ceramic, glass, wood, borosilicate...")
+    room: list[str] = Field(default_factory=list, description="bedroom, living, kitchen, bathroom, dining, office, outdoor")
+    dimensions: str | None = Field(None, description="As stated, e.g. '90x100 inch', '24 cm'")
+    capacity: str | None = Field(None, description="As stated, e.g. '1.5 L', '750 ml', 'serves 4'")
+    pieces: int | None = Field(None, description="Number of pieces in a set")
+    power_watts: float | None = None
+    features: list[str] = Field(default_factory=list, description="Up to 4 stated features: induction safe, dishwasher safe, ...")
+    summary: str = Field(..., description="One factual sentence for search, max 30 words")
+
+
+VERTICALS: dict[str, tuple[type[BaseModel], type[Enum]]] = {
+    "electronics": (Attributes, Category),
+    "fashion": (FashionAttributes, FashionCategory),
+    "beauty": (BeautyAttributes, BeautyCategory),
+    "home": (HomeAttributes, HomeCategory),
+}
+ALL_CATEGORIES = sorted({c.value for _, enum in VERTICALS.values() for c in enum})

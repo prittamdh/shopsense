@@ -30,7 +30,8 @@ def main() -> None:
 
     stores = {s["id"]: s for s in yaml.safe_load(open("config/stores.yaml"))["stores"]}
     catalog = _load(DATA / "catalog.jsonl.gz")
-    attrs = {r["uid"]: r["attributes"] for r in _load(DATA / "extracted.jsonl.gz")}
+    attrs = {r["uid"]: {**r["attributes"], "_vertical": r.get("vertical", "electronics")}
+             for r in _load(DATA / "extracted.jsonl.gz")}
     groups = json.loads((DATA / "groups.json").read_text())["groups"] if (DATA / "groups.json").exists() else []
     present = sorted({p["store"] for p in catalog})
     ids = args.stores or present
@@ -52,7 +53,7 @@ def main() -> None:
         meta = stores.get(sid, {"name": sid, "base_url": ""})
         checks = catalog_checks(prods, attrs, groups)
         audit = {"id": sid, "name": meta["name"], "base_url": meta["base_url"], "date": date, "checks": checks}
-        if searcher is not None:
+        if searcher is not None and sid in searcher.index.stores:
             from shopsense.audit.search_test import search_test
             audit["search"] = search_test(sid, prods, searcher, checks["categories"])
         (OUT / f"{sid}.json").write_text(json.dumps(audit, indent=1, ensure_ascii=False))

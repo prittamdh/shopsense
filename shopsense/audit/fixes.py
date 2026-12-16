@@ -28,6 +28,11 @@ def spec_tags(p: dict) -> list[str]:
             tags.append("Bluetooth Calling")
         elif f in SPEC_LABELS:
             tags.append(SPEC_LABELS[f].format(v))
+    for f in ("gender", "fabric", "fit", "pattern", "material"):
+        if isinstance(p.get(f), str):
+            tags.append(p[f].title())
+    for f in ("skin_type", "concerns", "key_ingredients", "occasion", "room"):
+        tags += [str(v).title() for v in (p.get(f) or [])[:3]]
     tags += [f"For {u.title()}" for u in (p.get("use_cases") or [])[:3]]
     return tags
 
@@ -45,5 +50,5 @@ def fixes_csv(store: str, index) -> str:
         g = index.group_of.get(p["uid"])
         same = [index.by_uid[u]["payload"]["url"].rstrip("/").rsplit("/", 1)[-1]
                 for u in (index.groups[g] if g is not None else []) if u != p["uid"]]
-        w.writerow([handle, p["title"], TYPE_NAMES.get(p["category"], ""), ", ".join(spec_tags(p)), " ".join(same[:10])])
+        w.writerow([handle, p["title"], TYPE_NAMES.get(p["category"], p["category"].replace("_", " ").title()), ", ".join(spec_tags(p)), " ".join(same[:10])])
     return buf.getvalue()

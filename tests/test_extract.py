@@ -171,3 +171,27 @@ def test_groq_token_overflow_is_retryable_not_fatal():
     import pytest
     with pytest.raises(Retryable):
         _check(R())
+
+
+def test_vertical_prompts_and_schemas():
+    from shopsense.extract.extractor import product_prompt_view, system_prompt, _parse_items
+    from shopsense.extract.schema import VERTICALS, ALL_CATEGORIES
+    assert "kurta" in system_prompt("fashion") and "niacinamide" in system_prompt("beauty")
+    assert "tws_earbuds" in ALL_CATEGORIES and "sunscreen" in ALL_CATEGORIES
+    p = {"uid": "s:1", "title": "Linen shirt", "product_type": "", "tags": [], "description": "x" * 2000,
+         "variants": [{"options": {"Size": "M", "Color": "Blue", "Sleeve": "Full"}}]}
+    v = product_prompt_view(p, "fashion")
+    assert v["options"] == ["Sleeve: Full"] and len(v["description"]) == 600   # sizes/colours come from rules
+    ok, err = _parse_items({"items": [{"uid": "s:1", "attributes": {"category": "shirt", "fabric": "linen",
+                                                                   "summary": "Linen shirt."}}]},
+                           {"s:1"}, VERTICALS["fashion"][0])
+    assert ok["s:1"].fabric == "linen" and not err
+
+
+def test_variant_facets_rules():
+    from shopsense.search.docs import facet_line, variant_facets
+    p = {"variants": [{"options": {"Size": "S", "Colour": "Red"}}, {"options": {"Size": "M", "Colour": "Red"}},
+                      {"options": {"Title": "Default Title"}}]}
+    assert variant_facets(p) == {"sizes": ["S", "M"], "colours": ["Red"]}
+    assert facet_line({"fabric": "cotton", "occasion": ["office", "casual"], "fit": None}) == \
+        "fabric: cotton; occasion: office, casual"

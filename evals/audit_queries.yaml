@@ -14,3 +14,26 @@ queries:
   - {q: "fast charging power bank for travel",          expect: {category: [power_bank], text: "fast|pd|w\\b|watt|qc"}}
   - {q: "headphones for long flights",                  expect: {category: [headphones, tws_earbuds], anc: true}}
   - {q: "charger for my iphone",                        expect: {category: [charger, cable], text: "iphone|type-?c|usb-?c|pd|lightning"}}
+  # fashion
+  - {q: "cotton kurta for office",                      expect: {category: [kurta, ethnic_set], text: "cotton"}}
+  - {q: "oversized tshirt for men under 800",           expect: {category: [tshirt], max_price: 800, text: "oversized|relaxed|drop"}}
+  - {q: "linen shirt for summer",                       expect: {category: [shirt], text: "linen"}}
+  - {q: "party wear dress",                             expect: {category: [dress], text: "party|evening|cocktail|sequin|satin"}}
+  - {q: "shaadi ke liye kurta set",                     expect: {category: [ethnic_set, kurta], text: "wedding|festive|embroider|silk|zari"}}
+  - {q: "comfortable sneakers for daily walk",          expect: {category: [footwear], text: "sneaker|walk|running|comfort|knit"}}
+  - {q: "cabin trolley bag",                            expect: {category: [luggage, bag], text: "cabin|trolley"}}
+  # beauty
+  - {q: "sunscreen for oily skin",                      expect: {category: [sunscreen], text: "oily|matte|gel|non-greasy|lightweight"}}
+  - {q: "vitamin c serum under 600",                    expect: {category: [serum], max_price: 600, text: "vitamin c|ascorbic"}}
+  - {q: "face wash for acne",                           expect: {category: [face_wash], text: "acne|salicylic|pimple|breakout|oil"}}
+  - {q: "dandruff wala shampoo",                        expect: {category: [shampoo], text: "dandruff|flake|scalp"}}
+  - {q: "beard oil for patchy beard",                   expect: {category: [shaving_beard], text: "beard"}}
+  - {q: "long lasting matte lipstick",                  expect: {category: [makeup_lips], text: "matte|long|transfer"}}
+  - {q: "hairfall control oil",                         expect: {category: [hair_oil_serum], text: "hair ?fall|hair loss|growth"}}
+  # home
+  - {q: "king size cotton bedsheet",                    expect: {category: [bedsheet_bedding], text: "king"}}
+  - {q: "non stick tawa for induction",                 expect: {category: [cookware], text: "induction"}}
+  - {q: "dinner set for 6 people",                      expect: {category: [dinnerware], text: "6|six|dinner set|18|24|pieces"}}
+  - {q: "steel water bottle for office",                expect: {category: [drinkware], text: "steel|insulated|flask"}}
+  - {q: "blackout curtains for bedroom",                expect: {category: [curtain], text: "blackout|room darkening"}}
+  - {q: "kitchen storage containers airtight",          expect: {category: [storage_organiser], text: "airtight|container|jar"}}

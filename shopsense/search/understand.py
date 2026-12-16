@@ -10,14 +10,14 @@ import json
 
 from pydantic import ValidationError
 
-from shopsense.extract.schema import Category
+from shopsense.extract.schema import ALL_CATEGORIES
 from shopsense.llm import LLM
 from shopsense.search.filters import SearchFilters, parse_price
 
 SYSTEM = f"""Turn a shopping query into search parameters. Return JSON:
 {{"query": "keywords to search, without the budget", "filters": {{...}}}}
 filters fields (omit any the user did not ask for): {json.dumps(SearchFilters.model_json_schema()["properties"])}
-categories must come from: {", ".join(c.value for c in Category)}.
+categories must come from: {", ".join(ALL_CATEGORIES)}.
 Only set a boolean filter (anc, bt_calling) when the user explicitly asks for that feature.
 Convert budgets like "2k", "₹1,500", "under 3000" to numbers."""
 
@@ -27,7 +27,7 @@ def understand(query: str, llm: LLM) -> tuple[str, SearchFilters]:
     try:
         data = llm.complete_json(SYSTEM, query)
         f = SearchFilters(**{k: v for k, v in (data.get("filters") or {}).items() if v is not None})
-        f.categories = [c for c in f.categories if c in Category.__members__]
+        f.categories = [c for c in f.categories if c in ALL_CATEGORIES]
         return (data.get("query") or fallback_q).strip(), f
     except (RuntimeError, ValidationError, AttributeError, TypeError):
         return fallback_q, fallback_f

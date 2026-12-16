@@ -64,6 +64,7 @@ class HybridIndex:
     def __init__(self, docs: list[dict], vectors: np.ndarray, client: QdrantClient | None = None):
         self.docs = docs
         self.by_uid = {d["uid"]: d for d in docs}
+        self.stores = {d["payload"]["store"] for d in docs}
         server = bool(os.getenv("QDRANT_URL")) and client is None
         self.client = client or (QdrantClient(url=os.environ["QDRANT_URL"]) if server else QdrantClient(":memory:"))
         self.collection = COLLECTION

@@ -52,7 +52,7 @@ def render(a: dict, demo_url: str = "") -> str:
            f"<div class='hero'><div class='score {_cls(100 - score, 30, 50)}'>{score}<small>/100</small></div>"
            f"<div><b>Catalog health score</b><div class='muted small'>Weighted from category coverage, filterable specs, "
            "descriptions, duplicate listings, title length and images.</div></div></div>"]
-    if s:
+    if s and s.get("queries"):
         k, ss = s["summary"]["keyword"], s["summary"]["shopsense"]
         out.append(f"<h2>How shoppers' searches go</h2><p>We ran {s['queries']} everyday shopper queries, including Hinglish "
                    "ones, against this catalog two ways: a keyword search like a default store search, and ShopSense's "
