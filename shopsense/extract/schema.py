@@ -22,7 +22,9 @@ def _lenient(cls, data):
         if f is None:
             continue
         ann = str(f.annotation)
-        if isinstance(v, str) and v.strip().lower() in ("", "null", "none", "n/a", "na", "not stated", "unknown"):
+        if v is None and "list" in ann:
+            v = []
+        elif isinstance(v, str) and v.strip().lower() in ("", "null", "none", "n/a", "na", "not stated", "unknown"):
             v = [] if "list" in ann else None
         elif isinstance(v, str) and ("float" in ann or "int" in ann) and "str" not in ann:
             m = re.search(r"-?\d+(?:\.\d+)?", v.replace(",", ""))

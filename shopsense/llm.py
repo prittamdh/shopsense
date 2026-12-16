@@ -119,6 +119,11 @@ class Gemini:
                         self.model, r.text[:120].replace("\n", " "), self._candidates[0])
             self.model = self._candidates.pop(0)
             return self.complete_json(system, prompt)
+        if r.status_code == 429 and "PerDay" in r.text and self._candidates:
+            # free-tier daily quotas are per model: when one is used up, the next model has its own
+            log.warning("Gemini %s daily quota used up, switching to %s", self.model, self._candidates[0])
+            self.model = self._candidates.pop(0)
+            return self.complete_json(system, prompt)
         _check(r)
         return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 
