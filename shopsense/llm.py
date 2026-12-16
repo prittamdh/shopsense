@@ -176,6 +176,9 @@ class OpenAICompatible:
         _check(r)
         ids = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
         self._candidates = rank_openai_models(ids, self.model or None, self.preference)[:8]
+        if self.model and self.model not in self._candidates:
+            # a configured model may be callable without being listed; if it isn't, the 404 walks on
+            self._candidates.insert(0, self.model)
         if not self._candidates:
             raise Fatal(f"no usable chat model among {ids[:30]}")
         self.model, self._resolved = self._candidates[0], True
@@ -234,7 +237,7 @@ def default_providers() -> list[Provider]:
                                           preference=NVIDIA_PREFERENCE, json_mode=False))
     if os.getenv("MISTRAL_API_KEY"):
         providers.append(OpenAICompatible("mistral", "https://api.mistral.ai/v1",
-                                          os.getenv("MISTRAL_MODEL", ""), os.environ["MISTRAL_API_KEY"],
+                                          os.getenv("MISTRAL_MODEL", "mistral-large-2512"), os.environ["MISTRAL_API_KEY"],
                                           preference=MISTRAL_PREFERENCE))
     return providers
 

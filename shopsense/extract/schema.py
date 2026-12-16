@@ -6,7 +6,44 @@ category comes from the model, constrained to this closed list.
 from __future__ import annotations
 
 from enum import Enum
-from pydantic import BaseModel, Field, field_validator
+import re
+
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+
+def _lenient(cls, data):
+    """Models often write '32dB', '42 hours', 'true' or a single string for a list: coerce those
+    instead of rejecting the whole product. Unknown keys are dropped."""
+    if not isinstance(data, dict):
+        return data
+    out = {}
+    for k, v in data.items():
+        f = cls.model_fields.get(k)
+        if f is None:
+            continue
+        ann = str(f.annotation)
+        if isinstance(v, str) and v.strip().lower() in ("", "null", "none", "n/a", "na", "not stated", "unknown"):
+            v = [] if "list" in ann else None
+        elif isinstance(v, str) and ("float" in ann or "int" in ann) and "str" not in ann:
+            m = re.search(r"-?\d+(?:\.\d+)?", v.replace(",", ""))
+            v = (int(float(m.group())) if "int" in ann and "float" not in ann else float(m.group())) if m else None
+        elif isinstance(v, str) and "bool" in ann:
+            v = {"true": True, "yes": True, "false": False, "no": False}.get(v.strip().lower())
+        elif isinstance(v, str) and "list" in ann:
+            v = [x.strip() for x in v.split(",") if x.strip()]
+        elif isinstance(v, (int, float)) and "str" in ann and "float" not in ann and "int" not in ann:
+            v = str(v)
+        if k == "category" and isinstance(v, str):
+            v = v.strip().lower().replace(" ", "_").replace("-", "_")
+        out[k] = v
+    return out
+
+
+class Lenient(BaseModel):
+    @model_validator(mode="before")
+    @classmethod
+    def _coerce(cls, data):
+        return _lenient(cls, data)
 
 
 class Category(str, Enum):
@@ -34,7 +71,7 @@ class Category(str, Enum):
     other = "other"
 
 
-class Attributes(BaseModel):
+class Attributes(Lenient):
     """Every field optional: null means 'not stated', never a guess."""
     category: Category
     brand_model: str | None = Field(None, description="Short model name, e.g. 'Airdopes 141'")
@@ -102,7 +139,7 @@ class FashionCategory(str, Enum):
     other = "other"
 
 
-class FashionAttributes(BaseModel):
+class FashionAttributes(Lenient):
     category: FashionCategory
     gender: str | None = Field(None, description="men, women, unisex, boys, girls, kids")
     fabric: str | None = Field(None, description="Main material, e.g. cotton, linen, rayon, polyester, leather")
@@ -141,7 +178,7 @@ class BeautyCategory(str, Enum):
     other = "other"
 
 
-class BeautyAttributes(BaseModel):
+class BeautyAttributes(Lenient):
     category: BeautyCategory
     gender: str | None = Field(None, description="men, women, unisex")
     skin_type: list[str] = Field(default_factory=list, description="oily, dry, combination, sensitive, normal, all")
@@ -179,7 +216,7 @@ class HomeCategory(str, Enum):
     other = "other"
 
 
-class HomeAttributes(BaseModel):
+class HomeAttributes(Lenient):
     category: HomeCategory
     material: str | None = Field(None, description="cotton, stainless steel, ceramic, glass, wood, borosilicate...")
     room: list[str] = Field(default_factory=list, description="bedroom, living, kitchen, bathroom, dining, office, outdoor")

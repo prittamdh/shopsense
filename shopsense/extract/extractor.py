@@ -86,7 +86,8 @@ def _parse_items(data, expected: set[str], model=Attributes) -> tuple[dict, dict
         try:
             ok[uid] = model.model_validate(item.get("attributes", {}))
         except ValidationError as e:
-            errors[uid] = str(e).splitlines()[0]
+            first = e.errors()[0]
+            errors[uid] = f"{'.'.join(map(str, first['loc']))}: {first['msg']} (got {str(first.get('input'))[:60]!r})"
     for uid in expected - ok.keys() - errors.keys():
         errors[uid] = "missing from response"
     return ok, errors
