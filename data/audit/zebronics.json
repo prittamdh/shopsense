@@ -2,11 +2,11 @@
  "id": "zebronics",
  "name": "Zebronics",
  "base_url": "https://zebronics.com",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "checks": {
   "products": 1876,
   "categories": {
-   "other": 621,
+   "other": 624,
    "speaker": 245,
    "gaming_accessory": 157,
    "cable": 142,
@@ -22,9 +22,8 @@
    "car_accessory": 30,
    "smartwatch": 21,
    "tws_earbuds": 20,
-   "microphone": 14,
-   "neckband": 13,
-   "unknown": 4
+   "microphone": 15,
+   "neckband": 13
   },
   "no_category": {
    "count": 0,
@@ -173,40 +172,40 @@
    "capacity (mAh)": 7
   },
   "duplicates": {
-   "groups": 44,
-   "extra_listings": 52,
-   "pct": 2.8,
+   "groups": 43,
+   "extra_listings": 51,
+   "pct": 2.7,
    "examples": [
     {
      "count": 5,
      "titles": [
       "Zeb S27A (75Hz)",
-      "Zeb S27A (220Hz)",
-      "Zeb S27A (200Hz)"
+      "Zeb S27A (180Hz)",
+      "Zeb S27A (220Hz)"
      ]
     },
     {
      "count": 3,
      "titles": [
       "Zeb EA127 (75Hz)",
-      "Zeb EA127 (165Hz)",
-      "Zeb EA127 (100Hz)"
+      "Zeb EA127 (100Hz)",
+      "Zeb EA127 (165Hz)"
      ]
     },
     {
      "count": 3,
      "titles": [
       "Zeb AC32FHD LED (75Hz)",
-      "Zeb AC32FHD LED (165Hz)",
-      "Zeb AC32FHD LED (220Hz)"
+      "Zeb AC32FHD LED (220Hz)",
+      "Zeb AC32FHD LED (165Hz)"
      ]
     },
     {
      "count": 3,
      "titles": [
-      "Zeb A24FHD LED (75 Hz)",
+      "Zeb A24FHD LED (165Hz)",
       "Zeb A24FHD LED (100Hz)",
-      "Zeb A24FHD LED (165Hz)"
+      "Zeb A24FHD LED (75 Hz)"
      ]
     },
     {
@@ -237,7 +236,7 @@
    "shopsense": {
     "zero_results_pct": 0,
     "useful_pct": 69,
-    "precision@5": 0.489
+    "precision@5": 0.494
    }
   },
   "rows": [
@@ -284,8 +283,8 @@
      "results": 5,
      "relevant": 1,
      "top": [
-      "Zeb Pods K2",
-      "Zeb Sound Bomb 7"
+      "Zeb Pods B31",
+      "Zeb Pods K2"
      ]
     }
    },
@@ -355,7 +354,7 @@
      "relevant": 5,
      "top": [
       "Zeb Boom (Wireless)",
-      "Zeb Thunder Pro"
+      "Zeb Zoom"
      ]
     }
    },
@@ -371,7 +370,7 @@
      "relevant": 0,
      "top": [
       "Zeb Escape 10",
-      "Zeb Boom (Wireless)"
+      "Zeb Duke 2"
      ]
     }
    },
@@ -504,7 +503,7 @@
      "results": 5,
      "relevant": 5,
      "top": [
-      "Zeb EnergiTank 20MR1",
+      "Zeb EnergiPod PB2A",
       "Zeb MB20000R8"
      ]
     }
@@ -521,7 +520,7 @@
      "relevant": 1,
      "top": [
       "Zeb EnergiSafe 10R1",
-      "Zeb EnergiPod PB33"
+      "Zeb EnergiPod PB17"
      ]
     }
    },
@@ -613,7 +612,7 @@
      "relevant": 5,
      "top": [
       "Zeb Dash Plus",
-      "Zeb Dazzle 10"
+      "Zeb Pace 10"
      ]
     }
    },
@@ -642,10 +641,10 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 1,
+     "relevant": 2,
      "top": [
       "Zeb Sound Bomb G1",
-      "Zeb Paradise Plus"
+      "Zeb Evolve"
      ]
     }
    },
@@ -677,7 +676,7 @@
      "relevant": 0,
      "top": [
       "Zeb Bro +",
-      "Zeb Buds 55"
+      "Zeb Buds 60"
      ]
     }
    },
@@ -805,7 +804,7 @@
      "relevant": 3,
      "top": [
       "Zeb EnergiPod",
-      "Zeb EnergiPod PB33"
+      "Zeb EnergiSafe 10R2"
      ]
     }
    },
@@ -821,7 +820,7 @@
      "relevant": 0,
      "top": [
       "Zeb Duke 2",
-      "Zeb Jet"
+      "Zeb Jet Pro"
      ]
     }
    },

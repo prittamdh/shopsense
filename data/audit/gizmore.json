@@ -2,7 +2,7 @@
  "id": "gizmore",
  "name": "Gizmore",
  "base_url": "https://gizmore.in",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "checks": {
   "products": 167,
   "categories": {
@@ -94,7 +94,7 @@
    "shopsense": {
     "zero_results_pct": 0,
     "useful_pct": 94,
-    "precision@5": 0.6
+    "precision@5": 0.594
    }
   },
   "rows": [
@@ -112,7 +112,7 @@
      "relevant": 3,
      "top": [
       "GIZMORE ELITE 852 ANC with 36dB Type-C Fast Charging TWS",
-      "GIZMORE Gizbud 872 ANC Wireless Earbuds, Up to 45dB Noise Cancellation, 45ms Low Latency Gaming, Quad Mic with ENC, Up to 70 Hours Playtime, 13mm Driver, Digital LED Display"
+      "GIZMORE AEROPOD 858 ANC + ENC in Ear TWS With 4 Mic, 50 Hours Playtime"
      ]
     }
    },
@@ -451,8 +451,8 @@
      "results": 5,
      "relevant": 1,
      "top": [
-      "GIZMORE MN225 ROCK High Bass Bluetooth 5.0 in Ear Neckband",
-      "GIZBUD 869 OvalPod TWS Earbuds | 25H Playtime | Smart Touch Controls | Voice Assistant Support | IPX4 Water Resistance | Bluetooth 5.3 Wireless Earbuds"
+      "GIZBUD 869 OvalPod TWS Earbuds | 25H Playtime | Smart Touch Controls | Voice Assistant Support | IPX4 Water Resistance | Bluetooth 5.3 Wireless Earbuds",
+      "GIZMORE MN225 ROCK High Bass Bluetooth 5.0 in Ear Neckband"
      ]
     }
    },
@@ -467,8 +467,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "GIZMORE MN225 BEATS High Bass Bluetooth 5.0 in Ear Neckband",
-      "GIZMORE CURVEPOD 855 In-Ear TWS with Up to 50Hrs Playtime"
+      "GIZMORE CURVEPOD 855 In-Ear TWS with Up to 50Hrs Playtime",
+      "GIZMORE MN225 BEATS High Bass Bluetooth 5.0 in Ear Neckband"
      ]
     }
    },
@@ -535,7 +535,7 @@
      "relevant": 3,
      "top": [
       "GIZMORE AEROPOD 858 ANC + ENC in Ear TWS With 4 Mic, 50 Hours Playtime",
-      "GIZMORE ELITE 852 ANC with 36dB Type-C Fast Charging TWS"
+      "GIZMORE GIZBUD 870 MiniPod Wireless Earbuds with 13mm Driver, Touch Controls"
      ]
     }
    },
@@ -580,7 +580,7 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 4,
+     "relevant": 3,
      "top": [
       "Gizmore X-Tag – Global Item Finder with Sound Reminder, Worldwide Tracking, Out-of-Range Alert, Seamless with Apple Find My Device app | Compatible with iOS 14 & Above",
       "GIZMORE GIZFIT 998 Pulse Z Smart Fitness Band with 60 Days Battery Life 60 days battery life, zinc alloy casing, 100+ sports modes, sleep tracking, 3 ATM water resistance"
@@ -598,8 +598,8 @@
      "results": 5,
      "relevant": 5,
      "top": [
-      "GIZ PD20K48 Ultra-Fast Power Bank 10000mAh, 22.5W Super Slim Portable Charger, Type-C & Micro USB Input, LED Indicator, Lightweight Powerbank for Android & iPhone",
-      "GIZ PD10K22 10000mAh Power Bank with Built-in Type-C & Lightning Cable | 22.5W Fast Charging | Smart Digital Display | Pocket Friendly | 2 Colors"
+      "GIZMORE PD10KP4 10000mAh PD 22W Fast Charging Power Bank",
+      "GIZ PD20K48 Ultra-Fast Power Bank 10000mAh, 22.5W Super Slim Portable Charger, Type-C & Micro USB Input, LED Indicator, Lightweight Powerbank for Android & iPhone"
      ]
     }
    },

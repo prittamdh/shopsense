@@ -2,11 +2,11 @@
  "id": "hammer",
  "name": "Hammer",
  "base_url": "https://hammeronline.in",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "checks": {
   "products": 216,
   "categories": {
-   "smartwatch": 61,
+   "smartwatch": 62,
    "tws_earbuds": 48,
    "other": 19,
    "charger": 15,
@@ -20,8 +20,7 @@
    "gaming_accessory": 4,
    "soundbar": 3,
    "car_accessory": 1,
-   "usb_hub": 1,
-   "unknown": 1
+   "usb_hub": 1
   },
   "no_category": {
    "count": 38,
@@ -97,16 +96,16 @@
    ]
   },
   "hidden_specs": {
-   "found_by_ai": 349,
-   "not_filterable": 319,
-   "pct": 91.4,
+   "found_by_ai": 353,
+   "not_filterable": 322,
+   "pct": 91.2,
    "by_spec": {
     "battery life": 47,
     "Bluetooth calling": 47,
-    "screen size": 44,
+    "screen size": 45,
     "wattage": 32,
-    "Bluetooth version": 31,
-    "battery days": 30
+    "battery days": 31,
+    "Bluetooth version": 31
    }
   },
   "missing_specs": {
@@ -118,9 +117,9 @@
    "screen size": 23
   },
   "duplicates": {
-   "groups": 18,
-   "extra_listings": 19,
-   "pct": 8.8,
+   "groups": 19,
+   "extra_listings": 20,
+   "pct": 9.3,
    "examples": [
     {
      "count": 3,
@@ -178,7 +177,7 @@
    "shopsense": {
     "zero_results_pct": 0,
     "useful_pct": 85,
-    "precision@5": 0.545
+    "precision@5": 0.552
    }
   },
   "rows": [
@@ -212,8 +211,8 @@
      "results": 5,
      "relevant": 3,
      "top": [
-      "Hammer Screen TWS Bluetooth Earbuds with 32 db ANC + ENC and On Case Display",
-      "Hammer KO Pro Truly Wireless Earbuds with Smart Touch Controls"
+      "Hammer KO Pro Truly Wireless Earbuds with Smart Touch Controls",
+      "Hammer Screen TWS Bluetooth Earbuds with 32 db ANC + ENC and On Case Display"
      ]
     }
    },
@@ -263,8 +262,8 @@
      "results": 5,
      "relevant": 5,
      "top": [
-      "Hammer Sting 3 In-Ear Wireless Bluetooth Neckband",
-      "Hammer Splendor Bluetooth Neckband with Magnetic Earbuds & upto 18 Hrs Playtime"
+      "Hammer Splendor Bluetooth Neckband with Magnetic Earbuds & upto 18 Hrs Playtime",
+      "Hammer Sting 3 In-Ear Wireless Bluetooth Neckband"
      ]
     }
    },
@@ -301,8 +300,8 @@
      "results": 5,
      "relevant": 4,
      "top": [
-      "Hammer Bash Max Over The Ear Wireless Bluetooth Headphones With Mic",
-      "Hammer Vibe ENC Bluetooth Gaming Headphone Long Play Time"
+      "Hammer Vibe ENC Bluetooth Gaming Headphone Long Play Time",
+      "Hammer Bash Lite Bluetooth Headphones with Mic and Audio Jack"
      ]
     }
    },
@@ -372,7 +371,7 @@
      "relevant": 0,
      "top": [
       "Hammer Smash Bluetooth Speaker with upto 4H Playtime, 5W RMS Sound & TWS Feature",
-      "Hammer Wave 2 Bluetooth Speaker 20W RMS with Deep Bass, RGB Lights, Dual Pairing (Black)"
+      "Hammer Boom 30W Bluetooth Speaker with RGB Lights and Dual Passive Radiators"
      ]
     }
    },
@@ -390,8 +389,8 @@
      "results": 5,
      "relevant": 4,
      "top": [
-      "HAMMER Drop Sunrise 5W Portable Speaker with Bluetooth 6.0 & Up to 32H Playtime Beige",
-      "HAMMER Drop Go Portable Bluetooth Speaker | 5W RMS Output | Up to 32H Playtime | Beige"
+      "HAMMER Drop Go Portable Bluetooth Speaker | 5W RMS Output | Up to 32H Playtime | Beige",
+      "HAMMER Drop Sunrise 5W Portable Speaker with Bluetooth 6.0 & Up to 32H Playtime Beige"
      ]
     }
    },
@@ -494,7 +493,7 @@
      "relevant": 1,
      "top": [
       "Hammer Gan Charger 65W Type C & USB Port Fast Charger",
-      "Hammer 25W Fast Type C Charger for Samsung and iPhone with PD, PPS Technology Without Cable (Sky Blue)"
+      "Hammer 45W Dual Port Fast Charger for Samsung and iPhone with PD, PPS Technology Without Cable (White)"
      ]
     }
    },
@@ -547,7 +546,7 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 4,
+     "relevant": 5,
      "top": [
       "(Refurbished) Hammer Arcade True Wireless Gaming Bluetooth Earbuds with RGB Lights and 50ms Low latency",
       "HAMMER Airflow Go Earbuds with 80H Playtime, 13mm Titanium Driver, 40ms Gaming Mode (Grey)"
@@ -606,7 +605,7 @@
      "relevant": 5,
      "top": [
       "Hammer Pulse 2.0 with Bluetooth Calling Smart Watch and Activity Tracker",
-      "Hammer Stroke Bluetooth Calling Smartwatch & Hammer KO Pro TWS (Combo)"
+      "Hammer Ace 2.0 Bluetooth Calling Smartwatch & G-Shots Gaming TWS (Combo)"
      ]
     }
    },
@@ -637,8 +636,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "Hammer Aura Air OWS Wireless Open-Ear Earbuds | Clip-On Design | Feather-Light | ENC Quad Mic - Champagne Gold",
-      "Hammer KO Sports Truly Wireless Earbuds With Touch Control"
+      "Hammer Aero max Bluetooth Earbuds & Ace 2.0 Smartwatch (Combo)",
+      "Hammer Aura Air OWS Wireless Open-Ear Earbuds | Clip-On Design | Feather-Light | ENC Quad Mic - Champagne Gold"
      ]
     }
    },
@@ -654,7 +653,7 @@
      "relevant": 3,
      "top": [
       "Hammer Aura Air OWS Wireless Open-Ear Earbuds | Clip-On Design | Feather-Light | ENC Quad Mic - Champagne Gold",
-      "Hammer Cyclone Round Dial Bluetooth Smartwatch & KO Mini Bluetooth Earbuds (Combo)"
+      "Hammer Screen TWS Bluetooth Earbuds with 32 db ANC + ENC and On Case Display"
      ]
     }
    },
@@ -702,7 +701,7 @@
      "relevant": 3,
      "top": [
       "Hammer Fit+ Bluetooth Calling Smart Watch With largest 1.85\" inches Display",
-      "Hammer Fit+ Bluetooth Smart Watch & Stellar TWS Earbuds (Combo)"
+      "Hammer Fit+ Bluetooth Smart Watch & Screen TWS Earbuds (Combo)"
      ]
     }
    },

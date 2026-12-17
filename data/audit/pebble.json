@@ -2,7 +2,7 @@
  "id": "pebble",
  "name": "Pebble",
  "base_url": "https://pebblecart.com",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "checks": {
   "products": 127,
   "categories": {
@@ -126,7 +126,7 @@
    "shopsense": {
     "zero_results_pct": 0,
     "useful_pct": 83,
-    "precision@5": 0.476
+    "precision@5": 0.483
    }
   },
   "rows": [
@@ -208,8 +208,8 @@
      "results": 5,
      "relevant": 5,
      "top": [
-      "Gravity",
-      "Royale Air"
+      "Royale Air",
+      "Gravity"
      ]
     }
    },
@@ -274,8 +274,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "Glide 16",
-      "Glide 20"
+      "POD X1",
+      "Glide 16"
      ]
     }
    },
@@ -291,7 +291,7 @@
      "relevant": 3,
      "top": [
       "Magna 12",
-      "Magna 24SS"
+      "Magna 10"
      ]
     }
    },
@@ -355,7 +355,7 @@
      "relevant": 1,
      "top": [
       "65W Gan Charger",
-      "18W 3A Fast Charger"
+      "20W Ultra Fast PD Charger"
      ]
     }
    },
@@ -389,7 +389,7 @@
      "relevant": 1,
      "top": [
       "PCC38 Car Charger",
-      "18W 3A Fast Charger"
+      "PWC101 Wall Charger"
      ]
     }
    },
@@ -437,10 +437,10 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 1,
+     "relevant": 2,
      "top": [
       "CurveBuds Earbuds",
-      "Luxe Buds X1"
+      "Cyclo Buds"
      ]
     }
    },
@@ -472,7 +472,7 @@
      "relevant": 5,
      "top": [
       "Stella",
-      "Vienna"
+      "Dash"
      ]
     }
    },
@@ -503,8 +503,8 @@
      "results": 5,
      "relevant": 4,
      "top": [
-      "CurveBuds Earbuds",
-      "Luxe Buds X1"
+      "Luxe Buds X1",
+      "CurveBuds Earbuds"
      ]
     }
    },

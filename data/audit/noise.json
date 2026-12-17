@@ -2,7 +2,7 @@
  "id": "noise",
  "name": "Noise",
  "base_url": "https://www.gonoise.com",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "checks": {
   "products": 904,
   "categories": {
@@ -100,15 +100,15 @@
    "screen size": 120
   },
   "duplicates": {
-   "groups": 193,
-   "extra_listings": 411,
-   "pct": 45.5,
+   "groups": 191,
+   "extra_listings": 407,
+   "pct": 45.0,
    "examples": [
     {
      "count": 11,
      "titles": [
-      "Noise Buds N1 Truly Wireless Earbuds",
       "Buds N1 Truly Wireless Earbuds- Deal",
+      "Noise Buds N1 Truly Wireless Earbuds",
       "Noise Buds N1 Truly Wireless Earbuds - Ice Blue"
      ]
     },
@@ -117,7 +117,7 @@
      "titles": [
       "Noise ColorFit Pulse Grand 3 Smart Watch",
       "Noise ColorFit Pulse Grand 3 Smart Watch - Black",
-      "Noise ColorFit Pulse Grand 3 Smart Watch - BLue Tokai"
+      "Noise ColorFit Pulse Grand 3 Smart Watch - Blue Tokai"
      ]
     },
     {
@@ -164,7 +164,7 @@
    "shopsense": {
     "zero_results_pct": 0,
     "useful_pct": 85,
-    "precision@5": 0.571
+    "precision@5": 0.559
    }
   },
   "rows": [
@@ -183,7 +183,7 @@
      "relevant": 5,
      "top": [
       "Buds X ANC Truly Wireless Earbuds",
-      "Noise Air Buds Pro 2 ANC Earbuds - Partner Exclusive"
+      "Noise Air Buds Pro 2 ANC Earbud"
      ]
     }
    },
@@ -265,10 +265,10 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 3,
+     "relevant": 2,
      "top": [
-      "Noise Airwave Max 5 Headphone - Unidays",
-      "Noise Pure Pods Open Ear Headphones- HDFC CC EXCLUSIVE"
+      "Noise Pure Pods Open Ear Headphones- HDFC CC EXCLUSIVE",
+      "Noise Master Buds Max Wireless Headphone - REF"
      ]
     }
    },
@@ -284,10 +284,10 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 3,
+     "relevant": 2,
      "top": [
       "Noise TWO Wireless Headphone - Deal",
-      "Noise Airwave Max 2 Wireless Headphone"
+      "Noise Buds Mini Truly Wireless Earbuds"
      ]
     }
    },
@@ -325,7 +325,7 @@
      "relevant": 5,
      "top": [
       "NoiseFit Fuse Plus Smartwatch",
-      "NoiseFit Halo 3 Smartwatch"
+      "NoiseFit Halo Plus Smartwatch - Aditya Birla"
      ]
     }
    },
@@ -360,7 +360,7 @@
      "relevant": 1,
      "top": [
       "Noise Zest 3W Wireless Speaker",
-      "Noise Zest 5W Wireless Speaker - Partner Exclusive"
+      "Noise Zest 5W Wireless Speaker"
      ]
     }
    },
@@ -373,7 +373,7 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 4,
+     "relevant": 3,
      "top": [
       "Noise Zest 5W Wireless Speaker",
       "Noise Zest 3W Wireless Speaker"
@@ -389,7 +389,7 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 3,
+     "relevant": 2,
      "top": [
       "Noise Zest 5W Wireless Speaker - Partner Exclusive",
       "Noise Vibe 5W Wireless Speaker"
@@ -458,7 +458,7 @@
      "relevant": 2,
      "top": [
       "Noise Magsafe Qi2 Powerbank - Deal",
-      "Noise Power Series 10000 mAh Wireless Magsafe Qi2 Powerbank"
+      "Noise Power Series 10000 mAh Wireless Magsafe Powerbank"
      ]
     }
    },
@@ -474,10 +474,10 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 2,
+     "relevant": 3,
      "top": [
       "Noise GaN Chargers & 65W Charging Cable Combo",
-      "Noise GaN Chargers"
+      "65w 1 Meter Non Magnetic Charging Cable - Deal"
      ]
     }
    },
@@ -495,8 +495,8 @@
      "results": 5,
      "relevant": 2,
      "top": [
-      "Noise 100W USB-C to USB-C Braided Cable",
-      "Noise Chord 100 Type-C Wired Earphone"
+      "Noise 100W USB-C to USB-C Braided Cable - Non magnetic / Black",
+      "Power Charger - Deal"
      ]
     }
    },
@@ -514,8 +514,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "Power Charger - Deal",
-      "Noise REP Charger"
+      "Noise REP Charger",
+      "Noise 20w Power Charger"
      ]
     }
    },
@@ -530,7 +530,7 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "Noise Power 7 in 1 USB Hub - Super Saver",
+      "Noise Power 7 in 1 USB Hub - Deal",
       "Noise 100W USB-C to USB-C Braided Cable - Non magnetic / Black"
      ]
     }
@@ -603,8 +603,8 @@
      "results": 5,
      "relevant": 5,
      "top": [
-      "NoiseFit Crew Go Smartwatch - Deal",
-      "Noise ColorFit Quad Call Smartwatch Super Savers"
+      "Noise ColorFit Quad Call Smartwatch Super Savers",
+      "NoiseFit Force Smartwatch - Aditya Birla"
      ]
     }
    },
@@ -635,8 +635,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "Noise Buds Play Truly Wireless Earbuds - ABHI Marketplace",
-      "Noise Buds Play V2 Truly Wireless Bluetooth Earbuds - OS"
+      "Noise Buds Pop Truly Wireless Bluetooth Earbuds - OS",
+      "Noise Buds Play Truly Wireless Earbuds - ABHI Marketplace"
      ]
     }
    },
@@ -665,7 +665,7 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 3,
+     "relevant": 4,
      "top": [
       "Noise Air Clips OWS Open Ear Headphone - ABHI Marketplace",
       "Noise Air Clips V2 Wireless Open Ear Earbuds"
@@ -731,7 +731,7 @@
      "results": 5,
      "relevant": 3,
      "top": [
-      "Noise Master Buds Max Wireless Headphone - REF",
+      "Noise Master Buds Max Wireless Headphone - ABHI Marketplace",
       "Noise Airwave Max XR Wireless Headphone - ABHI Marketplace"
      ]
     }
@@ -750,7 +750,7 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "Noise 10k mAh Wireless Magsafe Qi2 Powerbank - Black",
+      "Noise REP Charger",
       "Combo - Noise Power Charger and 1 Meter Non Magnetic Charging Cable - Black"
      ]
     }

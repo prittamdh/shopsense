@@ -2,7 +2,7 @@
  "id": "crossbeats",
  "name": "Crossbeats",
  "base_url": "https://crossbeats.com",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "checks": {
   "products": 84,
   "categories": {
@@ -210,8 +210,8 @@
      "results": 5,
      "relevant": 3,
      "top": [
-      "Armour Pro",
-      "Nexus Pro"
+      "Nexus Pro",
+      "Armour Pro"
      ]
     }
    },
@@ -261,8 +261,8 @@
      "results": 5,
      "relevant": 3,
      "top": [
-      "Blaze 24W Soundbar",
-      "Blaze Soundbar Remote"
+      "Blaze Soundbar Remote",
+      "Blaze 24W Soundbar"
      ]
     }
    },
@@ -415,8 +415,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "Muse",
-      "Arc Buds"
+      "Arc Buds",
+      "Muse"
      ]
     }
    },

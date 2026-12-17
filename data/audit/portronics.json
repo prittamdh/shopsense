@@ -2,7 +2,7 @@
  "id": "portronics",
  "name": "Portronics",
  "base_url": "https://www.portronics.com",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "checks": {
   "products": 793,
   "categories": {
@@ -187,7 +187,7 @@
    "shopsense": {
     "zero_results_pct": 0,
     "useful_pct": 94,
-    "precision@5": 0.735
+    "precision@5": 0.729
    }
   },
   "rows": [
@@ -221,7 +221,7 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 4,
+     "relevant": 5,
      "top": [
       "Twins Sleep A1",
       "Harmonics Twins 28"
@@ -439,7 +439,7 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 5,
+     "relevant": 4,
      "top": [
       "Power Shutter 20K",
       "Luxcell MagClick 10K"
@@ -461,7 +461,7 @@
      "relevant": 5,
      "top": [
       "Adapto 65A",
-      "Car Power 65"
+      "Adapto 65B"
      ]
     }
    },
@@ -498,8 +498,8 @@
      "results": 5,
      "relevant": 5,
      "top": [
-      "Car Power 80",
-      "Car Power 14"
+      "Car Power 14",
+      "Car Power 80"
      ]
     }
    },
@@ -534,7 +534,7 @@
      "relevant": 5,
      "top": [
       "Toad one",
-      "Toad 23"
+      "Toad 13"
      ]
     }
    },
@@ -590,7 +590,7 @@
      "relevant": 1,
      "top": [
       "Harmonics Twins 32",
-      "Conch Theta A"
+      "Harmonics Twins S11"
      ]
     }
    },
@@ -608,8 +608,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "Harmonics Twins S7",
-      "Harmonics Twins S6"
+      "Harmonics Twins S6",
+      "Harmonics Twins S7"
      ]
     }
    },
@@ -670,10 +670,10 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 2,
+     "relevant": 1,
      "top": [
       "Harmonics Twins 31",
-      "Twins 29"
+      "Harmonics Twins 30"
      ]
     }
    },

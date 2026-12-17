@@ -2,7 +2,7 @@
  "id": "fireboltt",
  "name": "Fire-Boltt",
  "base_url": "https://www.fireboltt.com",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "checks": {
   "products": 278,
   "categories": {
@@ -65,20 +65,12 @@
    "screen size": 2
   },
   "duplicates": {
-   "groups": 43,
-   "extra_listings": 210,
-   "pct": 75.5,
+   "groups": 47,
+   "extra_listings": 134,
+   "pct": 48.2,
    "examples": [
     {
-     "count": 19,
-     "titles": [
-      "Glitz - Gold",
-      "Glitz - Black",
-      "Glitz - Onyx Gold"
-     ]
-    },
-    {
-     "count": 15,
+     "count": 14,
      "titles": [
       "Brillia Pro - Gold SS",
       "Brillia Pro - Silver SS",
@@ -86,27 +78,35 @@
      ]
     },
     {
-     "count": 12,
+     "count": 9,
      "titles": [
-      "Ninja Blaze - Onyx Gold",
-      "Ninja Blaze - Onyx Black",
-      "Ninja Blaze - Rose Quartz"
+      "Glitz - Gold",
+      "Glitz - Black",
+      "Glitz - Champagne"
      ]
     },
     {
-     "count": 12,
+     "count": 7,
      "titles": [
-      "Ninja Ring Amoled - Wine",
-      "Ninja Ring Amoled - Ash Grey",
-      "Ninja Ring Amoled - Hot Pink"
+      "Ninja Call Pro Plus - Blue",
+      "Ninja Call Pro Plus - Wine",
+      "Ninja Call Pro Plus - Pink"
      ]
     },
     {
-     "count": 11,
+     "count": 7,
      "titles": [
-      "Legacy Nova Mist Jade",
-      "Legacy Nova Earth Brown",
-      "Legacy Nova Midnight Black"
+      "Ninja Phantom - Black Smoke",
+      "Ninja Phantom - Frost White",
+      "Ninja Phantom - Stealth Navy"
+     ]
+    },
+    {
+     "count": 6,
+     "titles": [
+      "Phoenix Aura - Slate Grey",
+      "Phoenix Aura - Rosé Metal",
+      "Phoenix Aura - White Rosé"
      ]
     }
    ]
@@ -116,7 +116,7 @@
    "pct": 100.0,
    "feed_hides_stock": true
   },
-  "score": 66
+  "score": 67
  },
  "search": {
   "queries": 15,
@@ -145,7 +145,7 @@
      "relevant": 0,
      "top": [
       "FirePods Aero Fit- Copper Orange",
-      "FirePods Aero Drift TWS - Lilac"
+      "FirePods Aero Fit- Frost Ruby"
      ]
     }
    },
@@ -160,8 +160,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "FirePods Aero Fit- Storm Blue",
-      "FirePods Aero Drift TWS - Lilac"
+      "FirePods Aero TWS - Blue",
+      "FirePods Aero Fit- Storm Blue"
      ]
     }
    },
@@ -208,8 +208,8 @@
      "results": 5,
      "relevant": 5,
      "top": [
-      "Ninja Ring Amoled - Revan Black",
-      "Ninja Ring Amoled - Obsidian Flex"
+      "Ninja Ring Amoled - Silver Link",
+      "Ninja Ring Amoled - Ash Grey"
      ]
     }
    },
@@ -240,8 +240,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "FirePods Aero TWS - Dark Grey",
-      "FirePods Aero Drift TWS - Midnight Black"
+      "FirePods  Aero TWS - Black",
+      "FirePods Aero Drift TWS - Midnight Navy"
      ]
     }
    },
@@ -256,8 +256,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "FirePods Aero Fit- Copper Orange",
-      "FirePods Aero Luxe"
+      "FirePods Aero Fit- Silk Gold",
+      "FirePods Aero TWS - Blue"
      ]
     }
    },
@@ -272,8 +272,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "FirePods Aero Fit- Storm Blue",
-      "FirePods Aero Pro TWS - Pearl"
+      "FirePods Aero Pro TWS - Pearl",
+      "FirePods Aero Pro TWS - Blue"
      ]
     }
    },
@@ -289,7 +289,7 @@
      "relevant": 5,
      "top": [
       "Brillia - Blue",
-      "Phoenix - Black"
+      "Rise Force - Soft Rose"
      ]
     }
    },
@@ -321,7 +321,7 @@
      "relevant": 5,
      "top": [
       "FirePods Aero Lite - Brown",
-      "FirePods Aero Luxe"
+      "FirePods Aero Lite - Sage"
      ]
     }
    },
@@ -337,7 +337,7 @@
      "relevant": 0,
      "top": [
       "FirePods Aero Fit- Storm Blue",
-      "Phoenix Air - Titan Silver"
+      "Phoenix Air - Midnight Sapphire"
      ]
     }
    },
@@ -368,7 +368,7 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "FirePods Aero Clip- Sandstone Beige",
+      "FirePods Aero Lite - Blue",
       "FirePods Aero Lite - Sage"
      ]
     }

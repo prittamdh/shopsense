@@ -2,13 +2,13 @@
  "id": "ambrane",
  "name": "Ambrane",
  "base_url": "https://ambraneindia.com",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "checks": {
   "products": 585,
   "categories": {
-   "power_bank": 109,
+   "power_bank": 110,
    "cable": 98,
-   "charger": 91,
+   "charger": 92,
    "other": 90,
    "tws_earbuds": 36,
    "car_accessory": 36,
@@ -18,9 +18,8 @@
    "speaker": 14,
    "mouse": 9,
    "usb_hub": 8,
-   "gaming_accessory": 5,
+   "gaming_accessory": 6,
    "headphones": 4,
-   "unknown": 3,
    "keyboard": 3,
    "watch_strap": 3,
    "soundbar": 2,
@@ -40,7 +39,7 @@
    [
     "power_bank",
     {
-     "(blank)": 105,
+     "(blank)": 106,
      "Polymer Power Bank": 3,
      "Power bank": 1
     }
@@ -48,7 +47,7 @@
    [
     "charger",
     {
-     "(blank)": 89,
+     "(blank)": 90,
      "wall Charger": 1,
      "Chargers": 1
     }
@@ -70,12 +69,12 @@
    ]
   },
   "hidden_specs": {
-   "found_by_ai": 495,
-   "not_filterable": 493,
+   "found_by_ai": 496,
+   "not_filterable": 494,
    "pct": 99.6,
    "by_spec": {
     "wattage": 163,
-    "capacity (mAh)": 92,
+    "capacity (mAh)": 93,
     "battery life": 67,
     "Bluetooth version": 50,
     "water resistance": 30,
@@ -83,7 +82,7 @@
    }
   },
   "missing_specs": {
-   "wattage": 53,
+   "wattage": 55,
    "water resistance": 43,
    "driver size": 43,
    "capacity (mAh)": 16,
@@ -99,8 +98,8 @@
      "count": 3,
      "titles": [
       "Ambrane 22mm Silicone Strap (Curve)",
-      "Ambrane 22mm Silicone Strap (Square)",
-      "Ambrane 22mm Silicone Strap (Rugged)"
+      "Ambrane 22mm Silicone Strap (Rugged)",
+      "Ambrane 22mm Silicone Strap (Square)"
      ]
     },
     {
@@ -121,9 +120,9 @@
     {
      "count": 3,
      "titles": [
+      "PP-102 Black",
       "PP-102 Green",
-      "PP-102 White",
-      "PP-102 Black"
+      "PP-102 White"
      ]
     },
     {
@@ -153,7 +152,7 @@
    "shopsense": {
     "zero_results_pct": 0,
     "useful_pct": 82,
-    "precision@5": 0.576
+    "precision@5": 0.571
    }
   },
   "rows": [
@@ -184,8 +183,8 @@
      "results": 5,
      "relevant": 3,
      "top": [
-      "Dots Dew",
-      "Dots XS O"
+      "Dots XS O",
+      "Dots Dew"
      ]
     }
    },
@@ -200,8 +199,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "NeoBuds 33",
-      "Dots 38"
+      "Dots 38",
+      "NeoBuds 33"
      ]
     }
    },
@@ -216,8 +215,8 @@
      "results": 5,
      "relevant": 5,
      "top": [
-      "Stringz 65",
-      "Stringz 47 Green"
+      "Stringz 47 Green",
+      "Stringz 65"
      ]
     }
    },
@@ -282,8 +281,8 @@
      "results": 5,
      "relevant": 5,
      "top": [
-      "Wise Crest",
-      "Wise Roam"
+      "Wise Roam",
+      "Wise Crest"
      ]
     }
    },
@@ -315,7 +314,7 @@
      "relevant": 5,
      "top": [
       "Sphere",
-      "Flex"
+      "Ease"
      ]
     }
    },
@@ -360,7 +359,7 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 3,
+     "relevant": 2,
      "top": [
       "BT-83",
       "Evoke Wave"
@@ -394,8 +393,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "AeroSync PB 10",
-      "Aerosync PB 5A"
+      "Aerosync PB 5A",
+      "AeroSync PB 10"
      ]
     }
    },
@@ -480,7 +479,7 @@
      "relevant": 5,
      "top": [
       "SliQ 3",
-      "SliQ-2 Wireless"
+      "SliQ"
      ]
     }
    },
@@ -525,7 +524,7 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 3,
+     "relevant": 4,
      "top": [
       "NeoBuds 29",
       "ANB-110"
@@ -576,7 +575,7 @@
      "relevant": 1,
      "top": [
       "Trendz 11",
-      "BassBand Pro Black"
+      "BassBand Pro Blue"
      ]
     }
    },
@@ -589,7 +588,7 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 2,
+     "relevant": 1,
      "top": [
       "Dots XS M",
       "Dots XS R"
@@ -621,7 +620,7 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 1,
+     "relevant": 2,
      "top": [
       "Dots Dew",
       "Ambrane AERO Smart Voice Assistant Enabled Around The Ear True Wireless Earbuds (ATW-20, Black)"
@@ -669,7 +668,7 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 5,
+     "relevant": 4,
      "top": [
       "Aerosync Quad",
       "PP-30 Pro"
@@ -703,8 +702,8 @@
      "results": 5,
      "relevant": 2,
      "top": [
-      "WC-38",
-      "AeroSync"
+      "AeroSync",
+      "WC-38"
      ]
     }
    }

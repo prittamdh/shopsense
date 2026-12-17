@@ -2,7 +2,7 @@
  "id": "amkette",
  "name": "Amkette",
  "base_url": "https://amkette.com",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "checks": {
   "products": 339,
   "categories": {
@@ -74,8 +74,8 @@
     {
      "count": 3,
      "titles": [
-      "EvoFox Katana X2 FS Wired Mechanical Gaming Keyboard (White)",
       "EvoFox Katana X2 FS Wired Mechanical Gaming Keyboard (Black)",
+      "EvoFox Katana X2 FS Wired Mechanical Gaming Keyboard (White)",
       "EvoFox Katana X2 FS Wired Mechanical Gaming Keyboard with Red Switch (Black)"
      ]
     },
@@ -227,8 +227,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "EvoFox Hyperion 3.5mm + USB-C Wired Headphone",
-      "EvoFox Hyperion 7.1 USB A+C Wired Headphone"
+      "EvoFox Hyperion 7.1 USB A+C Wired Headphone",
+      "EvoFox Hyperion 3.5mm + USB-C Wired Headphone"
      ]
     }
    },
@@ -243,8 +243,8 @@
      "results": 5,
      "relevant": 3,
      "top": [
-      "Amkette Trubeats M11 Type C Wired Earphones",
-      "Amkette Trubeats M15 Type C Wired Earphones"
+      "EvoFox Aurora USB Gaming Wired Over Ear Headphones",
+      "Amkette Trubeats M11 Type C Wired Earphones"
      ]
     }
    },
@@ -276,7 +276,7 @@
      "relevant": 4,
      "top": [
       "Pocket FM Bluetooth Speaker",
-      "Pocket Mate Bluetooth with FM"
+      "Battery of Trubeats Pocket FM Bluetooth Speaker"
      ]
     }
    },
@@ -447,8 +447,8 @@
      "results": 5,
      "relevant": 5,
      "top": [
-      "Amkette Hush Pro Byte Slim Bluetooth Wireless Mouse",
-      "Hush Pro Go Silent Wireless Mouse"
+      "Hush Pro Hexa Silent Wireless Mouse",
+      "Hush Pro Edge Wireless Mouse"
      ]
     }
    },
@@ -511,8 +511,8 @@
      "results": 5,
      "relevant": 0,
      "top": [
-      "Amkette Trubeats M15 Type C Wired Earphones",
-      "Amp Urban X9 Bluetooth Earphones"
+      "Amp Urban X9 Bluetooth Earphones",
+      "Amkette Trubeats M15 Type C Wired Earphones"
      ]
     }
    },
@@ -560,7 +560,7 @@
      "relevant": 1,
      "top": [
       "Air Budz X50 TWS Earbuds",
-      "Amkette Trubeats M15 Type C Wired Earphones"
+      "Air Budz X20 TWS Earbuds"
      ]
     }
    },
@@ -624,7 +624,7 @@
      "relevant": 0,
      "top": [
       "EvoFox Aurora USB Gaming Wired Over Ear Headphones",
-      "EvoFox Hyperion 3.5mm + USB-C Wired Headphone"
+      "EvoFox Hyperion Fabric Ear Pads"
      ]
     }
    },

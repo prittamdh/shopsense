@@ -2,7 +2,7 @@
  "id": "boult",
  "name": "Boult",
  "base_url": "https://www.boultaudio.com",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "checks": {
   "products": 367,
   "categories": {
@@ -72,47 +72,48 @@
    "battery life": 11
   },
   "duplicates": {
-   "groups": 59,
-   "extra_listings": 198,
-   "pct": 54.0,
+   "groups": 65,
+   "extra_listings": 178,
+   "pct": 48.5,
    "examples": [
-    {
-     "count": 15,
-     "titles": [
-      "Earl Ivory White",
-      "Earl Ivory White..",
-      "Earl Sapphire Blue"
-     ]
-    },
-    {
-     "count": 10,
-     "titles": [
-      "Mustang® Official Collab Fort Apex Orange..",
-      "Mustang® Official Collab Fort Apex Orange_..",
-      "Mustang® Official Collab Fort Apex Orange_._"
-     ]
-    },
     {
      "count": 10,
      "titles": [
       "Mustang® Official Collab - Sprint Mach Yellow",
       "Mustang® Official Collab - Sprint Nitro Green",
-      "Mustang® Official Collab - Sprint Mach Yellow_.."
+      "Mustang® Official Collab - Sprint Mach Yellow..."
      ]
     },
     {
-     "count": 10,
+     "count": 8,
      "titles": [
-      "Raven Ice Mint",
-      "Raven Champagne",
-      "Tenet Neon Green"
+      "Earl Ivory White",
+      "Earl Ivory White..",
+      "Earl Ivory White_._"
      ]
     },
     {
-     "count": 9,
+     "count": 8,
      "titles": [
-      "Tuff Hawk",
-      "Tuff Hawk..."
+      "Droid Blue_ANC",
+      "Droid Blue ANC_",
+      "Droid Green ANC_"
+     ]
+    },
+    {
+     "count": 8,
+     "titles": [
+      "Saber",
+      "Saber_._",
+      "Saber_.."
+     ]
+    },
+    {
+     "count": 7,
+     "titles": [
+      "Mustang® Official Collab - Torq",
+      "Mustang® Official Collab - Torq Green",
+      "Mustang® Official Collab - Torq Silver"
      ]
     }
    ]
@@ -134,8 +135,8 @@
    },
    "shopsense": {
     "zero_results_pct": 0,
-    "useful_pct": 84,
-    "precision@5": 0.594
+    "useful_pct": 87,
+    "precision@5": 0.619
    }
   },
   "rows": [
@@ -167,7 +168,7 @@
      "relevant": 5,
      "top": [
       "Spektra Olive Green ANC",
-      "Spektra Olive Green ANC 1.8k"
+      "Spektra Olive Green ANC 2k"
      ]
     }
    },
@@ -198,8 +199,8 @@
      "results": 5,
      "relevant": 2,
      "top": [
-      "XO Pro Wired Earphones",
-      "Mustang® Buzz Wired Earphone"
+      "Mustang® Buzz Wired Earphone",
+      "XO Pro Wired Earphones"
      ]
     }
    },
@@ -231,10 +232,10 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 1,
+     "relevant": 2,
      "top": [
       "Anchor..",
-      "Spektra Red ANC_._"
+      "Spektra Red ANC 2k"
      ]
     }
    },
@@ -252,7 +253,7 @@
      "relevant": 3,
      "top": [
       "Flex",
-      "Soniq"
+      "Q"
      ]
     }
    },
@@ -271,7 +272,7 @@
      "relevant": 5,
      "top": [
       "Dire",
-      "Drift 2"
+      "Drift+"
      ]
     }
    },
@@ -289,8 +290,8 @@
      "results": 5,
      "relevant": 5,
      "top": [
-      "Mustang® Official Collab Stallion Ignite Gold",
-      "Mustang® Official Collab - Racer Black Blaze"
+      "Mustang® Official Collab - Racer Black Blaze",
+      "Mustang® Official Collab Stallion Ignite Gold"
      ]
     }
    },
@@ -306,7 +307,7 @@
      "relevant": 5,
      "top": [
       "Mustang Official Collab Nerve Ignition Black.",
-      "Mustang® Official Collab Stallion Ignite Gold"
+      "Mustang® Official Collab – Sensus Electric Blue 4k"
      ]
     }
    },
@@ -367,10 +368,10 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 2,
+     "relevant": 3,
      "top": [
-      "BassBox X400",
-      "BassBox X440"
+      "BassBox X440",
+      "BassBox X120"
      ]
     }
    },
@@ -385,8 +386,8 @@
      "results": 5,
      "relevant": 2,
      "top": [
-      "BassBox X120",
-      "Bassbox Q60"
+      "Bassbox Q60",
+      "BassBox X120"
      ]
     }
    },
@@ -451,8 +452,8 @@
      "results": 5,
      "relevant": 5,
      "top": [
-      "Cyborg",
-      "Z40 Pro"
+      "Xena Pro",
+      "Cyborg"
      ]
     }
    },
@@ -467,8 +468,8 @@
      "results": 5,
      "relevant": 2,
      "top": [
-      "K60",
-      "Klarity1"
+      "Klarity1",
+      "K60"
      ]
     }
    },
@@ -503,7 +504,7 @@
      "relevant": 5,
      "top": [
       "Drift 2",
-      "Thrux GPS Tracker Smartwatch"
+      "Dire"
      ]
     }
    },
@@ -516,10 +517,10 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 3,
+     "relevant": 4,
      "top": [
       "GXCharge",
-      "Mustang TuneX 102"
+      "ZCharge"
      ]
     }
    },
@@ -566,8 +567,8 @@
      "results": 5,
      "relevant": 3,
      "top": [
-      "K60",
-      "Striker Buds"
+      "Striker Buds",
+      "K60"
      ]
     }
    },
@@ -596,10 +597,10 @@
     },
     "shopsense": {
      "results": 5,
-     "relevant": 0,
+     "relevant": 1,
      "top": [
-      "Coup Hunter Green..",
-      "Tuff Hawk..."
+      "Tuff Hawk...",
+      "SlimX Midnight Silver"
      ]
     }
    },
@@ -630,7 +631,7 @@
      "results": 5,
      "relevant": 2,
      "top": [
-      "Anchor...",
+      "Anchor..",
       "Anchor"
      ]
     }
@@ -647,7 +648,7 @@
      "relevant": 0,
      "top": [
       "Ampvault V10",
-      "Mustang® Official Collab – Sensus Electric Blue_._"
+      "Mustang® Official Collab – Sensus Electric Blue_.."
      ]
     }
    }
